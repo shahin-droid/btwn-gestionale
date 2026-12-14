@@ -81,6 +81,7 @@ Per ogni richiesta:
   Impianti per l'arredo · Rilievo e offerta definitiva · Ordine merce 💶 40% · Saldo e consegna 💶 saldo prima dell'uscita · Chiusura), ognuno con chi
   lo segue (`lvChi`, se manca il responsabile del binario quelli della commessa) e le sue rate (`lvRate`). Solo vista: le fasi di `WF_PRIVATO` restano.
   TGO senza arredo: "Arredi non attivo, si può proporre più avanti". B2B: restano le 5 macro-fasi.
+  Con le varianti gli **impianti** stanno nel lavoro Varianti e li segue chi fa le varianti (confermato dal titolare 14/12/2026); senza varianti stanno negli Arredi.
 - **Pagina "Oggi"** (titolare 14/12/2026, in cima alla Panoramica, `oggiPanel`): In ritardo · Da fare entro oggi · Appuntamenti di oggi (anche Outlook) ·
   In attesa di altri, e il **memo veloce** (`memoVeloce`: scrivi e Invio = to-do tuo di oggi).
 - **Primo filtro B2B o B2C** (titolare 14/12/2026): nell'elenco Commesse "Tutti · B2C · privati · B2B · promotori" (`ui.filtroTipo`, ricordato per
