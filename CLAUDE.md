@@ -90,6 +90,8 @@ Per ogni richiesta:
   chiede modifiche = si riapre la progettazione, `c.aqRev` rev. 2, 3…, poi "Rimanda progetto e preventivo") → **firmati** (`aq_schede1`) → **materiale
   inviato al cantiere** (`aq_invio`) → finiture, cantiere e verbale. Gruppi nel lavoro Varianti: Progetto varianti 💶 · Presentazione e firma · Invio al
   cantiere · Step 2 finiture · Cantiere e verifica. Migrazione una tantum `c.aqVar2` (chi aveva già le schede firmate ha i passaggi nuovi fatti).
+  Confermato dal titolare (14/12/2026): il passaggio D.L. resta (si aspettano ancora risposte dalla D.L.); dopo la firma restano finiture (step 2),
+  controllo in cantiere e verbale, perché la proprietà paga lo 0,2% proprio per verificare che il cantiere lavori sui disegni che mandiamo.
   **Perimetro dell'accordo quadro** (`k.aq.perimetro`, in `formAQ` "Fin dove seguiamo i clienti"): 'lavori' (di base, fino al verbale come TGO) o
   'esecutivi' (fino agli esecutivi di cantiere: `varWF` toglie i passaggi di cantiere `AQ_CANTIERE`, anche dalle attività). Commesse AQ senza
   responsabile delle varianti: `respVarB` = chi segue la commessa (migrazione all'apertura).
