@@ -96,6 +96,13 @@ Per ogni richiesta:
   'esecutivi' (fino agli esecutivi di cantiere: `varWF` toglie i passaggi di cantiere `AQ_CANTIERE`, anche dalle attività). Commesse AQ senza
   responsabile delle varianti: `respVarB` = chi segue la commessa (migrazione all'apertura).
   Con le varianti gli **impianti** stanno nel lavoro Varianti e li segue chi fa le varianti (confermato dal titolare 14/12/2026); senza varianti stanno negli Arredi.
+- **Fasi arredo B2C nel percorso vero** (titolare 14/12/2026, solo nomi: gli id restano): Presentazione · offerta di massima → **Offerta di massima
+  firmata · acconto 20%** (`firma`, `acconto`) → **Impianti per l'arredo** (dopo l'acconto, prima del rilievo; campo "servono all'impresa entro"
+  sulla riga `impianti` = `c.impEntro`: i promemoria scadono 4/2/0 gg prima per `imp_fatto`/`imp_prog`/`impianti`, `IMP_GG`, in `mk`) → Rilievo →
+  **Offerta definitiva (post rilievo)** → Ordine (rata 60% del definitivo − acconto) → Merce in magazzino (saldo prima dell'uscita) → Consegna.
+- **Home Book scontato se il cliente compra l'arredo** (titolare 14/12/2026: di solito sì, non sempre): è il "ritorno" Home Book già presente
+  (Configura → Condizioni: `hbRitorno` % o `hbRitornoFisso`, soglia `hbSoglia`; scalato nell'offerta arredi come credito). Si vede nella scheda
+  Home Book dei lavori (`hbScontoRiga`: importo, soglia, se è già nell'offerta); se non si fa, si mette 0.
 - **Pagina "Oggi"** (titolare 14/12/2026, in cima alla Panoramica, `oggiPanel`): In ritardo · Da fare entro oggi · Appuntamenti di oggi (anche Outlook) ·
   In attesa di altri, e il **memo veloce** (`memoVeloce`: scrivi e Invio = to-do tuo di oggi).
 - **Primo filtro B2B o B2C** (titolare 14/12/2026): nell'elenco Commesse "Tutti · B2C · privati · B2B · promotori" (`ui.filtroTipo`, ricordato per
