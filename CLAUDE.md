@@ -600,6 +600,9 @@ Per ogni richiesta:
   Varianti → Arredi e Home Book → Marketing, Voucher, Partnership brand. **TGO ≠ Blossom**: in TGO la proprietà ci incarica delle varianti dei
   suoi clienti (niente arredo né Home Book; l'arredo solo per le prese; Home Book e arredi eventualmente proposti dopo da noi, e si aggiungono
   alla commessa); in Blossom/OIKOS la proprietà segnala il cliente e lui sceglie varianti, Home Book e arredi.
+  **Il gestionale è la base di lavoro** (titolare 14/12/2026): si sta lì la maggior parte del tempo e si esce verso gli altri programmi;
+  agenda, memo, scadenze e attività devono stare dentro, con le cose scadute ben in vista. Fasi del cliente arredo B2C ipotizzate dal titolare
+  (da decidere): contatto, raccolta osservazioni, progetto, preventivo, offerta, contratto accettato, rilievo, ordine merce, consegna.
   Verifica sulle 113 commesse (11/12/2026): le regole d'ingaggio iniziali sono 5 (servizi + chi fa il progetto, contratti, accordo sopra,
   fonte dei documenti, chi paga — quest'ultima comanda i soldi, non i passaggi); spiegano 90 percorsi su 113. Le altre differenze sono scelte prese
   durante il lavoro (esito del primo incontro AQ, difetti nel verbale, pianta di massima): restano dentro il loro blocco, non si chiedono all'inizio.
