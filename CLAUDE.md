@@ -84,6 +84,12 @@ Per ogni richiesta:
   **Lavoro Varianti** (titolare 14/12/2026): in cima il modo, "Scelte dal cliente" (privati, OIKOS, Blossom) o "Per incarico della proprietà"
   (TGO: accordo quadro, fee acquirente e proprietà, perimetro); fasi `LV_VAR` (Brief · Progetto e costi 💶 serve la fee incassata · Firma del cliente ·
   Esecutivi all'impresa · Cantiere e verifica) e per l'AQ `LV_VAR_AQ` (Step 1 varianti 💶 dopo la fee · Step 2 finiture · Cantiere e verifica).
+  **Percorso varianti TGO** (titolare 14/12/2026): contatto → fissa l'incontro → contratto per mail firmato prima → incontro: capitolato presentato e
+  osservazioni raccolte (`aq_inc1`) → se fa varianti fattura e incasso della fee → **progetta varianti e preventivo** (`aq_prog`; D.L. per fattibilità
+  e prezzi `aq_dl` facoltativo) → **fissa call o showroom** (`aq_pres_app`) → **presentazione** (`aq_pres`, pulsante "Presentato" `A.aqPres`: tutto ok /
+  chiede modifiche = si riapre la progettazione, `c.aqRev` rev. 2, 3…, poi "Rimanda progetto e preventivo") → **firmati** (`aq_schede1`) → **materiale
+  inviato al cantiere** (`aq_invio`) → finiture, cantiere e verbale. Gruppi nel lavoro Varianti: Progetto varianti 💶 · Presentazione e firma · Invio al
+  cantiere · Step 2 finiture · Cantiere e verifica. Migrazione una tantum `c.aqVar2` (chi aveva già le schede firmate ha i passaggi nuovi fatti).
   **Perimetro dell'accordo quadro** (`k.aq.perimetro`, in `formAQ` "Fin dove seguiamo i clienti"): 'lavori' (di base, fino al verbale come TGO) o
   'esecutivi' (fino agli esecutivi di cantiere: `varWF` toglie i passaggi di cantiere `AQ_CANTIERE`, anche dalle attività). Commesse AQ senza
   responsabile delle varianti: `respVarB` = chi segue la commessa (migrazione all'apertura).
