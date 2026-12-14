@@ -589,6 +589,10 @@ Per ogni richiesta:
   "Accordo" nella scheda del brand, non una commessa. Marketing: lo segue il titolare, mark-up deciso ogni volta. Voucher: trasporto e
   montaggio a carico dell'acquirente, nel preventivo con la cifra data dalla squadra di montaggio. **Service** = trasporto e montaggio per chi
   compra arredi (privati, acquirenti in cantiere, Design Pack), non legato al rivenditore: a vista fattura, **al costo oppure con un mark-up deciso caso per caso** (titolare 14/12/2026).
+  **Rivenditore partner** (titolare 14/12/2026, es. Bellosi, MO1950): partner interno, non cliente. Da lui compriamo la merce dei brand che
+  non sono nostri partner (es. cucine Veneta Cucine con Bellosi) con il suo sconto d'acquisto (il progetto lo fa lui: dal suo listino e sconto
+  dedicato si ricava il costo) e il servizio di trasporto e montaggio, che rivendiamo al cliente. Gli paghiamo costo merce + costo trasporto e
+  montaggio + una parte del margine del lavoro (finora 50%).
   Verifica sulle 113 commesse (11/12/2026): le regole d'ingaggio iniziali sono 5 (servizi + chi fa il progetto, contratti, accordo sopra,
   fonte dei documenti, chi paga — quest'ultima comanda i soldi, non i passaggi); spiegano 90 percorsi su 113. Le altre differenze sono scelte prese
   durante il lavoro (esito del primo incontro AQ, difetti nel verbale, pianta di massima): restano dentro il loro blocco, non si chiedono all'inizio.
