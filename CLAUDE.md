@@ -100,6 +100,9 @@ Per ogni richiesta:
   firmata · acconto 20%** (`firma`, `acconto`) → **Impianti per l'arredo** (dopo l'acconto, prima del rilievo; campo "servono all'impresa entro"
   sulla riga `impianti` = `c.impEntro`: i promemoria scadono 4/2/0 gg prima per `imp_fatto`/`imp_prog`/`impianti`, `IMP_GG`, in `mk`) → Rilievo →
   **Offerta definitiva (post rilievo)** → Ordine (rata 60% del definitivo − acconto) → Merce in magazzino (saldo prima dell'uscita) → Consegna.
+  **Montaggio** (titolare 14/12/2026): il preventivo della squadra si chiede col progetto completo, quando il cliente dice sì all'offerta di massima
+  (`log_prev`, `log_off`), ma **al cliente il costo del montaggio si dice solo con l'arredo definitivo**; dopo il rilievo, se gli arredi cambiano, si
+  rivede e si decide se scontarlo (`ril_mont`, facoltativo, anche nel cruscotto post-rilievo).
 - **Home Book scontato se il cliente compra l'arredo** (titolare 14/12/2026: di solito sì, non sempre): è il "ritorno" Home Book già presente
   (Configura → Condizioni: `hbRitorno` % o `hbRitornoFisso`, soglia `hbSoglia`; scalato nell'offerta arredi come credito). Si vede nella scheda
   Home Book dei lavori (`hbScontoRiga`: importo, soglia, se è già nell'offerta); se non si fa, si mette 0.
