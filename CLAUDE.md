@@ -296,7 +296,8 @@ Per ogni richiesta:
 - **Totali che vede il cliente nell'offerta** (titolare 14/12/2026, `p.vistaTot`, `VISTE_TOT`, `totaliOfferta`; menu "Totali:" accanto a "Offerta cliente"
   e in Impostazioni del preventivo): Solo il totale · **Offerta prodotto + offerta servizi + totale** · **Differenziale di listino per voce** + prodotto +
   servizi + totale (solo personalizzazioni, di base per loro) · **Totale listino + totale offerta chiavi in mano** (trasporto e montaggio compresi).
-  Nel Design Pack il prezzo riservato del pack conta come prodotto; i servizi sono il montaggio extra e le altre righe servizio.
+  Nel Design Pack il prezzo riservato si divide in **quota prodotto e quota servizi** (titolare 14/12/2026, come Branda Castiglioni): `dpMontPack` =
+  trasporto e montaggio del pack (righe "Trasporto e montaggio", in proporzione se l'offerta è a mano, IVA esclusa) va nei servizi insieme al montaggio extra; il resto, upgrade compreso, è prodotto.
 - **Rate dell'acquirente separate per appartamento** (`rateUnita`, piano "Fornitura privati" 20/40/40): all'accettazione
   della personalizzazione ogni acquirente ha le sue rate, legate all'unità e intestate a lui (`dpCliente`, `dpSlot`).
   Eccezione voluta a "un solo piano per commessa". Una revisione accettata aggiorna le rate non fatturate; se una parte è
