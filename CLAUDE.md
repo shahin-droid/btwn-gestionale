@@ -592,7 +592,8 @@ Per ogni richiesta:
   **Rivenditore partner** (titolare 14/12/2026, es. Bellosi, MO1950): partner interno, non cliente. Da lui compriamo la merce dei brand che
   non sono nostri partner (es. cucine Veneta Cucine con Bellosi) con il suo sconto d'acquisto (il progetto lo fa lui: dal suo listino e sconto
   dedicato si ricava il costo) e il servizio di trasporto e montaggio, che rivendiamo al cliente. Gli paghiamo costo merce + costo trasporto e
-  montaggio + una parte del margine del lavoro (finora 50%).
+  montaggio + una parte del margine del lavoro (finora 50%). Resta anche il caso inverso con MO1950 (merce comprata col nostro sconto e
+  rifatturata a lui, "Service per rivenditore" in Economia): per ora si fa ancora (titolare 14/12/2026).
   Verifica sulle 113 commesse (11/12/2026): le regole d'ingaggio iniziali sono 5 (servizi + chi fa il progetto, contratti, accordo sopra,
   fonte dei documenti, chi paga — quest'ultima comanda i soldi, non i passaggi); spiegano 90 percorsi su 113. Le altre differenze sono scelte prese
   durante il lavoro (esito del primo incontro AQ, difetti nel verbale, pianta di massima): restano dentro il loro blocco, non si chiedono all'inizio.
