@@ -383,11 +383,15 @@ function eventoCommessa(c,ev){let n=0;S.rate.filter(r=>r.commessaId===c.id&&r.st
 
 /* Rate della commessa: un solo piano per commessa. Ogni offerta accettata (o sua revisione) aggiorna la sua quota sulle rate esistenti invece di crearne di nuove. */
 function rateCommessa(c,p,netto){const pk=p.piano||'privati',pl=pianoGet(pk);if(!pl)return;const key=p.titolo||p.id;const ov=parsePerc(p.ratePerc,pl.rate.length);let nuove=0;
-  pl.rate.forEach(([perc0,desc,quando,trigger],ri)=>{const perc=ov?ov[ri]:perc0;const amt=Math.round(netto*perc)/100;
+  /* Conguaglio (titolare 14/12/2026): se una rata è già tutta fatturata (es. acconto 20% sul preventivo di massima) e la nuova revisione cambia il totale,
+     la differenza passa alla rata successiva del piano (es. acconto all'ordine), senza una rata "(integrazione)". Solo l'ultima rata crea l'integrazione. */
+  let riporto=0;
+  pl.rate.forEach(([perc0,desc,quando,trigger],ri)=>{const perc=ov?ov[ri]:perc0;const amt=Math.round(netto*perc)/100+riporto;riporto=0;
     const slot=S.rate.filter(r=>r.commessaId===c.id&&!r.unitaId&&(r.trigger||'')===(trigger||'')&&String(r.descrizione||'').replace(/ \(integrazione\)$/,'')===desc);
     slot.forEach(r=>{if(!r.qp){const x=S.preventivi.find(y=>y.commessaId===c.id&&Math.abs(prevCalc(y).netto-(+r.base||0))<1);r.qp={[x?(x.titolo||x.id):'_']:+r.importo||0}}});
     const tgt=slot.filter(r=>r.stato==='Prevista').slice(-1)[0];
     const coperto=slot.filter(r=>r!==tgt).reduce((a,r)=>a+(+(r.qp[key])||0),0);const resto=Math.round((amt-coperto)*100)/100;
+    if(!tgt&&slot.length&&ri<pl.rate.length-1){if(Math.abs(resto)>=1)riporto=resto;return}
     if(tgt){tgt.qp[key]=resto;tgt.importo=Math.round(Object.values(tgt.qp).reduce((a,v)=>a+(+v||0),0)*100)/100;tgt.perc=perc;tgt.base=tgt.perc?Math.round(tgt.importo/tgt.perc*10000)/100:tgt.base}
     else if(!slot.length||Math.abs(resto)>=1){let scad='';if(trigger==='firma')scad=today();S.rate.push({id:uid(),commessaId:c.id,unitaId:'',descrizione:slot.length?desc+' (integrazione)':desc,quando,perc,base:netto,trigger:trigger||'',importo:resto,scadenza:scad,stato:'Prevista',qp:{[key]:resto}});nuove++}});
   return nuove}

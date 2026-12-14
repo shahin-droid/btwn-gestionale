@@ -609,6 +609,12 @@ Per ogni richiesta:
   **prima che la merce esca dal magazzino** → montaggio. **Impianti per l'arredo** del cliente: si danno all'impresa dal progetto firmato col
   preventivo di massima, **prima del rilievo** (al rilievo si rilevano pareti e impianti fatti). Diverso dagli impianti di un cantiere AQ (TGO):
   servono all'impresa per tutte le unità, anche senza progetto arredo; stanno nel lavoro Varianti.
+  **Acconto 20%** (titolare 14/12/2026): serve a vincolare il cliente e anticipare la cassa, **resta sempre a BTWN**; è il 20% del totale definitivo
+  post rilievo: la rata prima dell'ordine = 60% del nuovo totale − acconto già pagato, saldo = 40% del nuovo totale (`rateCommessa`: una rata già
+  tutta fatturata passa la differenza alla rata dopo, `riporto`; niente "(integrazione)" tranne sull'ultima). **Impianti per l'arredo** possono partire
+  già dal progetto di massima (impianti al centro delle basi: c'è margine se la cucina cambia un poco); la data la dà l'impresa ("entro quando servono
+  all'impresa", da lì il promemoria). Fasi arredo B2C proposte il 14/12: Contatto · Contratti dei servizi · Brief e documenti · Progetto e preventivo ·
+  Offerta di massima (firma + 20%) · Impianti per l'arredo · Rilievo e offerta definitiva (40%) · Ordine merce · Saldo e consegna · Chiusura.
   Verifica sulle 113 commesse (11/12/2026): le regole d'ingaggio iniziali sono 5 (servizi + chi fa il progetto, contratti, accordo sopra,
   fonte dei documenti, chi paga — quest'ultima comanda i soldi, non i passaggi); spiegano 90 percorsi su 113. Le altre differenze sono scelte prese
   durante il lavoro (esito del primo incontro AQ, difetti nel verbale, pianta di massima): restano dentro il loro blocco, non si chiedono all'inizio.
