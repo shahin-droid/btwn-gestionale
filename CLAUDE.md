@@ -603,6 +603,12 @@ Per ogni richiesta:
   **Il gestionale è la base di lavoro** (titolare 14/12/2026): si sta lì la maggior parte del tempo e si esce verso gli altri programmi;
   agenda, memo, scadenze e attività devono stare dentro, con le cose scadute ben in vista. Fasi del cliente arredo B2C ipotizzate dal titolare
   (da decidere): contatto, raccolta osservazioni, progetto, preventivo, offerta, contratto accettato, rilievo, ordine merce, consegna.
+  **Soldi del privato** (titolare 14/12/2026, già così nel codice: `privati` 20/40/40, `TRIG_STEP`): 1) servizi scelti (varianti e/o Home Book) →
+  contratto → firma → fattura → incasso; 2) progetto → il cliente firma il **preventivo di massima** e paga l'**acconto 20%**; 3) rilievo →
+  riprogettazione → nuova offerta firmata → fattura prima dell'ordine (40%) → ordine; 4) merce in magazzino → fattura di **saldo**, incassato
+  **prima che la merce esca dal magazzino** → montaggio. **Impianti per l'arredo** del cliente: si danno all'impresa dal progetto firmato col
+  preventivo di massima, **prima del rilievo** (al rilievo si rilevano pareti e impianti fatti). Diverso dagli impianti di un cantiere AQ (TGO):
+  servono all'impresa per tutte le unità, anche senza progetto arredo; stanno nel lavoro Varianti.
   Verifica sulle 113 commesse (11/12/2026): le regole d'ingaggio iniziali sono 5 (servizi + chi fa il progetto, contratti, accordo sopra,
   fonte dei documenti, chi paga — quest'ultima comanda i soldi, non i passaggi); spiegano 90 percorsi su 113. Le altre differenze sono scelte prese
   durante il lavoro (esito del primo incontro AQ, difetti nel verbale, pianta di massima): restano dentro il loro blocco, non si chiedono all'inizio.
