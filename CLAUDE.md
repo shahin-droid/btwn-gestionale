@@ -563,6 +563,19 @@ Per ogni richiesta:
   verificare con Matteo e Alberto prima di toccare il codice. Poi: scheda "Regole del gioco" + "Adesso" in cima alla commessa, cruscotto
   Oggi / Settimana / In attesa di altri, semafori soldi e documenti, modelli veri. Regola: ogni nuovo tipo di lavoro = nuovo modello fatto con
   i blocchi esistenti, mai passaggi aggiunti alle commesse degli altri.
+  **Clienti e lavori** (titolare 14/12/2026, artifact "Clienti e lavori BTWN"): la commessa diventerà la cartella del cliente con dentro
+  i **lavori** (Marketing e comunicazione, Home Book, Varianti, Arredi, Leve commerciali arredo, Fornitura semplice, Service), ognuno col suo
+  percorso, contratto, rate e responsabile. **B2B = promotore** (sviluppatore, fondo, SGR, imprenditore): ci chiede marketing per il lancio
+  (sito, render, materiale), varianti, leve commerciali con l'arredo (voucher, Design Pack a capitolato o in vendita) o ci segnala i clienti.
+  Varianti in cantiere: chi paga, modalità, percentuali e **perimetro** (solo clienti fino agli esecutivi di cantiere, oppure anche la fase lavori
+  fino al verbale come TGO) si decidono ogni volta nell'accordo quadro. **B2C, tre strade**: privato da cantiere (regole del cantiere: DWG dal
+  cantiere, varianti se il cantiere non le offre, Home Book, arredo, capitolato finiture con il cliente), privato diretto (documenti da lui o dal
+  suo architetto, Home Book scontato se compra l'arredo, progetto su carta, rilievo quando rilevabile, offerta finale), privato da architetto o
+  segnalatore (parliamo con architetto e cliente, firma e acquisto sempre del cliente; impianti della casa all'architetto, noi solo quelli per
+  l'arredo, dati dopo firma di progetto + preventivo arredi e incasso della prima fattura).
+  **Fee di segnalazione** (architetto, segnalatore, anche cantiere): percentuale sugli **arredi** che riduce il nostro margine (per tenere il
+  margine obiettivo non si fa quello sconto al cliente: offerta = costo ÷ (1 − margine − fee)); si paga **a fine lavori, con tutto incassato**,
+  contro la **fattura di segnalazione** ricevuta, ed entra nei costi della commessa. Ancora da realizzare nel gestionale.
   Verifica sulle 113 commesse (11/12/2026): le regole d'ingaggio iniziali sono 5 (servizi + chi fa il progetto, contratti, accordo sopra,
   fonte dei documenti, chi paga — quest'ultima comanda i soldi, non i passaggi); spiegano 90 percorsi su 113. Le altre differenze sono scelte prese
   durante il lavoro (esito del primo incontro AQ, difetti nel verbale, pianta di massima): restano dentro il loro blocco, non si chiedono all'inizio.
