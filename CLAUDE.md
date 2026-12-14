@@ -583,6 +583,11 @@ Per ogni richiesta:
   all'acquirente, oppure ne paga una parte e l'acquirente il resto (es. 5k + 5k = buono da 10k a listino).
   **Brand partner**: i brand con gli accordi vecchi pagano una fee a BTWN per essere partner, regolata dal loro accordo quadro (con sconti dedicati e
   termini); ai nuovi oggi non si chiede. Chi segue (per ora): titolare capo commessa, Matteo arredi, Alberto varianti, TGO ad Alberto.
+  Accordo di partnership tipo (uno per brand, contenuti riservati: mai nel repo): durata 1 anno con rinnovo automatico e disdetta 6 mesi prima;
+  corrispettivo annuale fatturato alla firma e a ogni rinnovo; sconto standard e sconto per campioni/showroom/Project House; listino bloccato
+  alla firma dell'accordo quadro B2B e del progetto del cliente; RiBa con fido; premi a fatturato da verificare entro il 31/03. Proposta: sezione
+  "Accordo" nella scheda del brand, non una commessa. Marketing: lo segue il titolare, mark-up deciso ogni volta. Voucher: trasporto e
+  montaggio a carico dell'acquirente, nel preventivo con la cifra data dalla squadra di montaggio.
   Verifica sulle 113 commesse (11/12/2026): le regole d'ingaggio iniziali sono 5 (servizi + chi fa il progetto, contratti, accordo sopra,
   fonte dei documenti, chi paga — quest'ultima comanda i soldi, non i passaggi); spiegano 90 percorsi su 113. Le altre differenze sono scelte prese
   durante il lavoro (esito del primo incontro AQ, difetti nel verbale, pianta di massima): restano dentro il loro blocco, non si chiedono all'inizio.
