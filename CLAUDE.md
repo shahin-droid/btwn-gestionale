@@ -306,6 +306,14 @@ Per ogni richiesta:
   la scadenza di anno in anno (`ctrFineEff`, disdetta = scadenza − preavviso), premio a fatturato con avviso a febbraio-marzo "da verificare entro il
   31/03" (`ctrPremioVer` = anno verificato), listino bloccato (`ctrListino`), fido RiBa (`ctrFido`). Contenuti veri degli accordi mai nel repo.
 
+### Fee di segnalazione (titolare 14/12/2026)
+- Commessa privata, scheda Pagamenti, riquadro "Fee di segnalazione" (`segnPanel`, `c.segnFee` = {chi, tipo architetto/segnalatore/cantiere, perc}):
+  % sugli **arredi** dell'ultima offerta accettata (non servizi, trasporto, montaggio: `segnBase`). Riduce il margine: nel preventivo card "Dopo la fee
+  di segnalazione" e il "→ x%" (`scMaxMargine(r,p)`) usa margine obiettivo + fee, cioè offerta = costo ÷ (1 − margine − fee).
+- Stati (`segnCalc`): matura a fine lavori (Chiusa o `finito`) **con tutto incassato** → avviso all'amministratore "chiedi la fattura di segnalazione"
+  → "Fattura ricevuta" (numero, data, imponibile) → "Pagata". Entra in `costiCommessa` (`segn`), una volta sola anche se la fattura è caricata tra
+  le fatture fornitori della commessa con lo stesso numero.
+
 ### Cantieri convenzionati · segnalazioni (titolare 03/12/2026)
 - Cantiere dove lo sviluppatore **segnala gratis** gli acquirenti; noi offriamo varianti, Home Book e arredi, **ognuno con il suo contratto**
   (`contratti:'separati'`). Niente capitolati né formule commerciali. Dati in `S.cantieri` (`formCantiere`, vista `#/cantiere/<id>` `vCantiere`,
