@@ -44,6 +44,9 @@ Per ogni richiesta:
 ## Regole decise dal titolare (rispettale sempre)
 
 ### Interfaccia
+- **Si carica e il sistema legge** (titolare 14/12/2026, regola generale): dove entra un documento (fatture, contratti, preventivi, estratti conto…)
+  ci deve sempre essere il caricamento del file (PDF, XML, Excel, foto) con lettura automatica dei dati, da controllare prima di salvare; mai solo
+  campi da scrivere a mano. Per le fatture c'è `leggiUnaFattura` (XML/p7m → PDF noti → parole chiave → Claude con `sample`).
 - **Nomi dei clienti sempre in MAIUSCOLO.**
 - **Commesse dei clienti di cantiere** (titolare 04/12/2026): nome = sigla del cantiere + unità + cliente, es. "TGO 10.05.25 · ROSSI MARIO",
   "OIKOS B32 · ROSSI" (`nomeCantNuovo`, le commesse vecchie si rinominano da sole all'apertura; anche `aqCrea` e "+ Cliente segnalato").
@@ -313,6 +316,9 @@ Per ogni richiesta:
 - Stati (`segnCalc`): matura a fine lavori (Chiusa o `finito`) **con tutto incassato** → avviso all'amministratore "chiedi la fattura di segnalazione"
   → "Fattura ricevuta" (numero, data, imponibile) → "Pagata". Entra in `costiCommessa` (`segn`), una volta sola anche se la fattura è caricata tra
   le fatture fornitori della commessa con lo stesso numero.
+- **Non sempre c'è** (titolare 14/12/2026): si imposta solo dove serve; senza percentuale non cambia niente.
+- "Fattura ricevuta" ha il caricamento della fattura (PDF, XML, p7m, foto) e la legge da sola (`leggiUnaFattura`): numero, data, imponibile,
+  avvisa se è diversa dalla fee prevista; il file resta allegato alla commessa (tipo FATTURA SEGNALAZIONE).
 
 ### Cantieri convenzionati · segnalazioni (titolare 03/12/2026)
 - Cantiere dove lo sviluppatore **segnala gratis** gli acquirenti; noi offriamo varianti, Home Book e arredi, **ognuno con il suo contratto**
