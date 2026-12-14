@@ -292,6 +292,20 @@ Per ogni richiesta:
   con preliminare e adesione, lo sviluppatore paga [6.000] € + IVA" + riga "Quindi: scadenza…". Promemoria all'amministratore
   30 giorni prima se la soglia non è raggiunta; scaduto → to-do e "Crea la rata del forfait".
 
+### Marketing, voucher, partnership dei brand (titolare 14/12/2026)
+- **Marketing e comunicazione** (servizio B2B, `WF_B2B.mk`): analisi del lavoro con il promotore (`mk_brief`) → brief alla società di produzione
+  (`mk_forn_brief`) → suo preventivo (`mk_forn_prev`) → preventivo su carta BTWN con il mark-up (`mk_prev`) → firma + prima rata → bozze → revisioni
+  (2-3 giri) → consegna → ultima rata; società di produzione pagata a fasi (`mk_forn_pag`, facoltativo). Tabella Lavori con "Costo produzione" e
+  margine; riquadro `mkSoldi`: mark-up % (`c.mkMarkup`, "Applica il mark-up" = prezzo = costo × (1 + mark-up)), pagamento a fasi `c.mkPag`
+  (`MK_PIANI` 60/40 o 40/30/30) e "Crea / Aggiorna le rate" (rate con `mk:1`; non tocca rate già fatturate).
+- **Voucher** (Leve commerciali, formula voucher, `vchBox`): valore a listino della sola merce (`c.vchValore`), quanto paga il promotore (`c.vchProm`)
+  e quanto l'acquirente (`c.vchAcq`, 0 se è un regalo), quanti voucher (`c.vchNum`); calcola incasso, sconto sul listino, costo merce con lo sconto
+  d'acquisto medio e margine. Trasporto e montaggio esclusi: li paga l'acquirente nel suo preventivo con la cifra della squadra.
+- **Partnership dei brand** (scheda del brand, riquadro "Accordo di partnership" se c'è un corrispettivo): corrispettivo annuale (`ctrFee`) fatturato
+  alla firma e a ogni rinnovo (`ctrFeeFatt`, anno di accordo `ctrAnno`: avviso all'amministratore "da fatturare"), rinnovo automatico che porta avanti
+  la scadenza di anno in anno (`ctrFineEff`, disdetta = scadenza − preavviso), premio a fatturato con avviso a febbraio-marzo "da verificare entro il
+  31/03" (`ctrPremioVer` = anno verificato), listino bloccato (`ctrListino`), fido RiBa (`ctrFido`). Contenuti veri degli accordi mai nel repo.
+
 ### Cantieri convenzionati · segnalazioni (titolare 03/12/2026)
 - Cantiere dove lo sviluppatore **segnala gratis** gli acquirenti; noi offriamo varianti, Home Book e arredi, **ognuno con il suo contratto**
   (`contratti:'separati'`). Niente capitolati né formule commerciali. Dati in `S.cantieri` (`formCantiere`, vista `#/cantiere/<id>` `vCantiere`,
