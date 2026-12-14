@@ -657,6 +657,12 @@ Per ogni richiesta:
   dedicato si ricava il costo) e il servizio di trasporto e montaggio, che rivendiamo al cliente. Gli paghiamo costo merce + costo trasporto e
   montaggio + una parte del margine del lavoro (finora 50%). Resta anche il caso inverso con MO1950 (merce comprata col nostro sconto e
   rifatturata a lui, "Service per rivenditore" in Economia): per ora si fa ancora (titolare 14/12/2026).
+  **Fatto nel gestionale (14/12/2026)**: nel preventivo "Rivenditore partner" + quota (`quotaRiv`, 50%) che vale di base sul margine di **tutto
+  il lavoro** (merce, non il montaggio); si può scegliere "solo la merce comprata da lui" (`quotaRivSu='sua'`, anche nella commessa). Righe con
+  "Chi acquista" = Rivenditore (`acquista:'Partner'`) → **ordine al rivenditore** (`ordK`/`ordOk`: fornitore = rivenditore, `o.viaRiv`, nota con i
+  brand) con la sua **conferma d'ordine** da caricare e verificare come gli altri ordini. Il suo progetto arriva come PDF con disegni e listato pezzi:
+  "Importa → Listato pezzi" con "Merce comprata tramite il rivenditore" e lo sconto d'acquisto su quella merce (`scRiv`, vuoto = scheda del brand,
+  sconto "tramite rivenditore"). Merce e montaggio si pagano sulle sue fatture man mano: nel Conto rivenditore "Sue fatture ricevute" vs da pagare.
   **Decisioni del 14/12/2026** (artifact "Percorsi dei lavori BTWN": partenza comune + lavori affiancati, ognuno in 4 tappe: accordo e soldi,
   preparazione, esecuzione, chiusura): **rate per lavoro**, viste insieme in Pagamenti, schema definito per tipo di lavoro; **Service** = blocco
   dentro Arredi e Fornitura semplice; **ordine di lavoro**: struttura (con interruttore per tornare indietro e **primo filtro B2B o B2C**) →
