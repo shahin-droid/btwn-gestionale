@@ -286,6 +286,13 @@ Per ogni richiesta:
   prodotti del Design Pack di partenza. Nella personalizzazione le righe del pack ricordano il valore di partenza
   (`listinoPack`, `qtaPack`, `scAcqPack`): se cambi listino o quantità di una voce (es. K1 + componenti = +5.000) il
   differenziale si calcola da solo.
+- **Differenze voce per voce nella personalizzazione** (titolare 14/12/2026): la voce del pack non si sovrascrive. "Sostituisci" sulla riga di
+  capitolato (`A.sostRiga`) la lascia come riferimento (esclusa, grigia "sostituita") e aggiunge sotto la voce nuova collegata (`r.sost` = id della voce
+  del pack); le voci in più sono righe nuove ("aggiunta", da 0), quelle tolte restano a favore del cliente (non si rimborsano). `persVoci`/`persVociHtml`:
+  tabella listino nel pack → listino nuovo → differenza, nel preventivo e nell'offerta al cliente ("Differenze rispetto al Design Pack", solo listini,
+  mai il prezzo per voce). Eliminando la voce nuova torna quella del pack. Differenziale totale → sconto → upgrade.
+  **Montaggio extra** (`A.montExtra`, riga servizio `montExtra`): nessuna formula, si stima (es. 500–600 €, "stima da confermare") e poi si scrive la
+  quotazione della squadra (costo e prezzo al cliente). Si somma al totale da pagare.
 - **Rate dell'acquirente separate per appartamento** (`rateUnita`, piano "Fornitura privati" 20/40/40): all'accettazione
   della personalizzazione ogni acquirente ha le sue rate, legate all'unità e intestate a lui (`dpCliente`, `dpSlot`).
   Eccezione voluta a "un solo piano per commessa". Una revisione accettata aggiorna le rate non fatturate; se una parte è
