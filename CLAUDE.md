@@ -291,8 +291,12 @@ Per ogni richiesta:
   del pack); le voci in più sono righe nuove ("aggiunta", da 0), quelle tolte restano a favore del cliente (non si rimborsano). `persVoci`/`persVociHtml`:
   tabella listino nel pack → listino nuovo → differenza, nel preventivo e nell'offerta al cliente ("Differenze rispetto al Design Pack", solo listini,
   mai il prezzo per voce). Eliminando la voce nuova torna quella del pack. Differenziale totale → sconto → upgrade.
-  **Montaggio extra** (`A.montExtra`, riga servizio `montExtra`): nessuna formula, si stima (es. 500–600 €, "stima da confermare") e poi si scrive la
-  quotazione della squadra (costo e prezzo al cliente). Si somma al totale da pagare.
+  **Montaggio extra** (`A.montExtra`, riga servizio `montExtra`; scelta C del titolare 14/12/2026): nessuna formula, si scrive a mano la quotazione
+  della squadra (costo e prezzo al cliente); se non è ancora arrivata si può mettere una stima spuntando "È una stima". Si somma al totale da pagare.
+- **Totali che vede il cliente nell'offerta** (titolare 14/12/2026, `p.vistaTot`, `VISTE_TOT`, `totaliOfferta`; menu "Totali:" accanto a "Offerta cliente"
+  e in Impostazioni del preventivo): Solo il totale · **Offerta prodotto + offerta servizi + totale** · **Differenziale di listino per voce** + prodotto +
+  servizi + totale (solo personalizzazioni, di base per loro) · **Totale listino + totale offerta chiavi in mano** (trasporto e montaggio compresi).
+  Nel Design Pack il prezzo riservato del pack conta come prodotto; i servizi sono il montaggio extra e le altre righe servizio.
 - **Rate dell'acquirente separate per appartamento** (`rateUnita`, piano "Fornitura privati" 20/40/40): all'accettazione
   della personalizzazione ogni acquirente ha le sue rate, legate all'unità e intestate a lui (`dpCliente`, `dpSlot`).
   Eccezione voluta a "un solo piano per commessa". Una revisione accettata aggiorna le rate non fatturate; se una parte è
