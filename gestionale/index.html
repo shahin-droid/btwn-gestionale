@@ -258,7 +258,10 @@ const conPianta=c=>!!c&&c.pianta===true&&c.tipo==='Privato'&&!isAQ(c)&&conVar(c)
 function piantaDecidi(c){if(c.pianta!=null||c.tipo!=='Privato'||isAQ(c)||!conVar(c)||!conArr(c)||!(c.servizi||[]).length)return false;const st=c.steps||{};const ri=wfPrivato(c).findIndex(p=>p.id==='raccolta')+1;c.pianta=!(st.prog_interna||st.imp_prog||st.var_invio||st.accetta||(ri>0&&c.fase>ri));return true}
 const PE_PRES=['pe_pres',"Presenta al cliente il progetto architettonico e idrico con l'arredo di massima (call o di persona, insieme)"],PE_OK=['pe_ok',"Il cliente ha confermato e firmato pianta e arredo di massima (in call o per mail): si parte con elettrico e preventivo arredi"];
 const WF_VAR_PIANTA={...WF_VAR_PRIV,st:[WF_VAR_PRIV.st[0],['pe_dwg',"Aggiorna il DWG: muri, porte e impianto idrico (scrivi la data di consegna: chi fa l'arredo parte da lì)"],PE_PRES,PE_OK,['imp_prog',"Disegna il progetto elettrico sulla pianta confermata, tenendo conto degli arredi"],...WF_VAR_PRIV.st.slice(3)]};
-const varWF=c=>isAQ(c)?(c.aqEsito==='novar'?WF_VAR_AQ_NOVAR:WF_VAR_AQ):conPianta(c)?WF_VAR_PIANTA:WF_VAR_PRIV;
+/* Perimetro dell'accordo quadro (titolare 14/12/2026): 'esecutivi' = seguiamo i clienti fino agli esecutivi di cantiere, senza la fase dei lavori. */
+const AQ_CANTIERE=['var_coord','var_pronto','var_verifica','var_difformita','var_diff_ok','aq_verbale'];
+const aqPerimetro=c=>{const K=isAQ(c)&&cantiereDi(c);return K&&K.aq&&K.aq.perimetro==='esecutivi'?'esecutivi':'lavori'};
+const varWF=c=>{if(!isAQ(c))return conPianta(c)?WF_VAR_PIANTA:WF_VAR_PRIV;const W=c.aqEsito==='novar'?WF_VAR_AQ_NOVAR:WF_VAR_AQ;return aqPerimetro(c)==='esecutivi'?{...W,st:W.st.filter(x=>!AQ_CANTIERE.includes(x[0]))}:W};
 const VAR_KEYS=WF_VAR_PRIV.st.map(x=>x[0]);const isVarKey=(c,k)=>conVar(c)&&varWF(c).st.some(x=>x[0]===k);
 const faseById=(c,id)=>id==='varianti'&&conVar(c)?varWF(c):wfFor(c).find(x=>x.id===id);
 const FASI_PRIV_TUTTE=WF_PRIVATO.map(x=>x.f);
@@ -570,6 +573,8 @@ function render(){
   uiSet({hash:location.hash||'#/dashboard'});
   {let m=0;S.commesse.forEach(c=>{const n=nomeCantNuovo(c);if(n){c.nome=n;m++}});if(m)save()}
   /* AQ: nuovo ordine del primo contatto (11/12/2026), una volta sola: chi ha già l'incontro fatto ha anche l'incontro fissato */
+  /* TGO: chi segue le varianti = chi segue la commessa, se manca (titolare 14/12/2026: TGO ad Alberto) */
+  {let m=0;S.commesse.forEach(c=>{if(!isAQ(c)||c.aqProp||[].concat(c.respVarB||[]).filter(id=>S.users.some(u=>u.id===id)).length)return;const r=respIds(c);if(r.length){c.respVarB=r.slice();m++}});if(m)save()}
   {let m=0;S.commesse.forEach(c=>{if(!isAQ(c)||c.aqApp2)return;const st=c.steps=c.steps||{};if(st.var_accordo&&!st.aq_inc1&&c.aqEsito!=='novar')st.aq_inc1=st.var_accordo;if(st.aq_inc1&&!st.aq_app)st.aq_app=st.aq_inc1;c.aqApp2=1;m++});if(m)save()}
   {let m=0;const OLD=['op_contatto','op_present','op_capitolato','op_doc','op_capitolati','op_progetti','op_offerta','op_accordo',...WF_PACK.slice(WF_PACK.findIndex(x=>x.id==='op_personal')).map(x=>x.id)];S.commesse.forEach(c=>{if(c.wfpk2||c.tipo==='Privato'||wfFor(c)!==WF_PACK)return;const id=OLD[(c.fase||1)-1];if(id){const ni=WF_PACK.findIndex(x=>x.id===id);if(ni>=0)c.fase=ni+1}c.wfpk2=1;m++});if(m)save()}
   if(S.rilCantiere){let n=0;S.commesse.forEach(c=>{if(c.tipo==='Privato'&&c.stato==='Attiva'&&rilDaMaster(c,'Data del cantiere '+siglaCantiere(c)))n++});if(n)save()}
@@ -1053,13 +1058,14 @@ function vCantiereAQ(k){const A=k.aq=k.aq||{};const prop=cliente(A.propId||k.svi
       ${T.propDa?`<div class="subtle" style="padding:10px 16px">Ancora da fatturare alla proprietà: <b>${eur2(T.propDa)} + IVA</b> su ${T.propDaN} unità vendute.</div>`:''}</div>
   </div></div>`}
 function formAQ(k){const A=k.aq=k.aq||{};const C=A.consegne||{};const EDI=[...new Set((k.unita||[]).map(u=>String(u.ed||'')).filter(Boolean))].sort((a,b)=>a-b);
-  openForm({title:'Accordo con la proprietà · '+k.nome,okLabel:'Salva',values:{propId:A.propId||k.sviluppatoreId||'',pCli:A.pCli,pProp:A.pProp,firmato:A.firmato||'',finDal:A.finDal||'',penali:A.penali||'',note:A.note||'',...Object.fromEntries(EDI.map(e=>['c'+e,C[e]||'']))},
+  openForm({title:'Accordo con la proprietà · '+k.nome,okLabel:'Salva',values:{propId:A.propId||k.sviluppatoreId||'',perimetro:A.perimetro||'lavori',pCli:A.pCli,pProp:A.pProp,firmato:A.firmato||'',finDal:A.finDal||'',penali:A.penali||'',note:A.note||'',...Object.fromEntries(EDI.map(e=>['c'+e,C[e]||'']))},
     intro:'Le percentuali valgono per tutte le unità: la fee dell\'acquirente e quella della proprietà si calcolano dal prezzo di vendita scritto su ogni unità.',
     fields:[{k:'propId',l:'Proprietà (a chi si fattura la sua fee)',type:'select',opts:[{v:'',l:'— scegli —'},...S.clienti.filter(x=>!isPriv(x.tipo)).sort((a,b)=>a.nome.localeCompare(b.nome)).map(x=>({v:x.id,l:x.nome}))]},{k:'firmato',l:'Accordo quadro firmato il',type:'date'},
+      {k:'perimetro',l:'Fin dove seguiamo i clienti',type:'select',wide:true,opts:[{v:'lavori',l:'Anche la fase dei lavori, fino al verbale di fine lavori (come TGO)'},{v:'esecutivi',l:'Solo i clienti, fino alla consegna degli esecutivi di cantiere'}]},
       {k:'pCli',l:'Fee acquirente (% del prezzo, + IVA)',type:'number'},{k:'pProp',l:'Fee proprietà (% del prezzo, + IVA)',type:'number'},{k:'finDal',l:'Step 2 (scelta finiture) si gestisce dal',type:'date'},
       ...EDI.map(e=>({k:'c'+e,l:'Consegna prevista edificio '+e,type:'date'})),
       {k:'penali',l:'Penali per il ritardo di consegna',type:'textarea',wide:true,ph:'es. da definire con accordo transitorio'},{k:'note',l:'Note',type:'textarea',wide:true}],
-    onSave:o=>{Object.assign(A,{propId:o.propId||'',pCli:+o.pCli||0,pProp:+o.pProp||0,firmato:o.firmato||'',finDal:o.finDal||'',penali:o.penali||'',note:o.note||'',consegne:Object.fromEntries(EDI.map(e=>[e,o['c'+e]||'']))});if(o.propId)k.sviluppatoreId=o.propId;save();render.keepScroll=true;render()}})}
+    onSave:o=>{Object.assign(A,{propId:o.propId||'',perimetro:o.perimetro==='esecutivi'?'esecutivi':'lavori',pCli:+o.pCli||0,pProp:+o.pProp||0,firmato:o.firmato||'',finDal:o.finDal||'',penali:o.penali||'',note:o.note||'',consegne:Object.fromEntries(EDI.map(e=>[e,o['c'+e]||'']))});if(o.propId)k.sviluppatoreId=o.propId;save();render.keepScroll=true;render()}})}
 function formUnitaAQ(k,cod){const nuova=!unitaCant(k,cod);const u=unitaCant(k,cod)||{cod:'',aq:1};const c=aqComm(u);const sec=t=>({type:'html',wide:true,html:`<div class="wide" style="grid-column:1/-1;font-weight:700;margin-top:8px;border-bottom:1px solid var(--line);padding-bottom:3px">${t}</div>`});
   const FF=S.fatture.filter(f=>!/credito/i.test(f.tipo||'')&&+f.totale>0).sort((a,b)=>b.data.localeCompare(a.data));const A=k.aq||{};
   const fopt=[{v:'',l:'— nessuna —'},...FF.filter(f=>f.clienteId===A.propId||f.id===u.fattPropId).map(f=>({v:f.id,l:`n. ${f.numero} del ${fd(f.data)} · ${eur2(f.imponibile)} + IVA`}))];
@@ -1199,6 +1205,8 @@ function vnPercorso(c,wfDone,wfTot){const W=wfFor(c);const M=VN_MACRO.map(([n,id
    le fasi di sempre: nessun dato cambia. Arredi nelle fasi decise il 14/12; i cancelli dei soldi sono segnati con 💶. */
 const LV_START=[['Contatto',['contatto']],['Contratti dei servizi',['homebook']],['Brief e documenti',['dwg','raccolta','incarredo']]];
 const LV_ARR=[['Progetto e preventivo',['progettazione']],['Offerta di massima',['presentazione','firma'],'firma + acconto 20%'],['Impianti per l\'arredo',['impianti']],['Rilievo e offerta definitiva',['rilievo','postrilievo']],['Ordine merce',['ordine'],'40% prima dell\'ordine'],['Saldo e consegna',['magazzino','consegna'],'saldo prima dell\'uscita'],['Chiusura',['verbale','ripristino','finito']]];
+const LV_VAR=[['Brief',['var_richieste']],['Progetto e costi',['imp_fatto','pe_dwg','pe_pres','pe_ok','imp_prog','var_prev','var_invio','var_modifiche','var_agg'],'serve la fee incassata'],['Firma del cliente',['var_firma']],['Esecutivi all\'impresa',['var_impresa']],['Cantiere e verifica',['var_coord','var_pronto','var_verifica','var_difformita','var_diff_ok']]];
+const LV_VAR_AQ=[['Step 1 · varianti',['aq_dl','aq_schede1'],'dopo la fee incassata'],['Step 2 · finiture',['aq_finiture','aq_extra']],['Cantiere e verifica',['var_coord','var_verifica','var_difformita','var_diff_ok','aq_verbale']]];
 function lvGruppi(c,G){const W=wfFor(c);const cur=c.fase-1;const fin=cur>=W.length-1&&faseCompleta(c,W.length-1);
   return G.map(([n,ids,soldi])=>{const I=W.map((ph,i)=>ids.includes(ph.id)?i:-1).filter(i=>i>=0);if(!I.length)return null;const isCur=I.includes(cur)&&!fin,done=fin||I.every(i=>i<cur);
     return{n,soldi,I,st:isCur?'c':done?(I.every(i=>faseCompleta(c,i))?'d':'x'):'',fasi:I.map(i=>W[i].f)}}).filter(Boolean)}
@@ -1207,8 +1215,11 @@ function lvRate(c,tr){const R=S.rate.filter(r=>r.commessaId===c.id&&!r.unitaId&&
 function lvChi(ids,c){ids=[].concat(ids||[]).filter(id=>S.users.some(u=>u.id===id));if(!ids.length&&c)ids=respIds(c);const n=ids.map(nomeU).filter(x=>x!=='—').join(', ');return n?`<small>${esc(n)}</small>`:'<small style="color:#b04c45">nessuno</small>'}
 function vnLavori(c,wfDone,wfTot){const W=wfFor(c);const cur=c.fase-1;const st=lvGruppi(c,LV_START);const steps=c.steps||{};
   const C=[];
-  if(conVar(c)){const V=varWF(c),req=V.st.filter(x=>!x[2]||steps[x[0]]),fatti=req.filter(x=>steps[x[0]]).length;const pr=V.st.find(x=>!x[2]&&!steps[x[0]]);
-    C.push(`<div class="lv-card"><h4>Varianti ${lvChi(c.respVarB,c)}</h4><div class="lv-now">${pr?(isAQ(c)&&!aqVarOk(c)&&!fatti?'Parte dopo la fee incassata':'Ora: '+esc(pr[1].split(':')[0].split('?')[0])):'Tutti i passaggi fatti'}</div><div class="vn-bar"><i style="width:${req.length?Math.round(fatti/req.length*100):0}%"></i></div><div class="lv-soldi">${fatti} di ${req.length} passaggi</div>${lvRate(c,['varianti'])}</div>`)}
+  if(conVar(c)){const V=varWF(c),req=V.st.filter(x=>!x[2]||steps[x[0]]),fatti=req.filter(x=>steps[x[0]]).length;const ids=V.st.map(x=>x[0]);
+    const K=cantiereDi(c),aq=isAQ(c);const modo=aq?`Per incarico della proprietà${K?' · accordo quadro '+esc(K.nome):''}${K&&K.aq&&(K.aq.pCli||K.aq.pProp)?` · fee acquirente ${String(K.aq.pCli||0).replace('.',',')}%, proprietà ${String(K.aq.pProp||0).replace('.',',')}%`:''}${aqPerimetro(c)==='esecutivi'?' · fino agli esecutivi di cantiere':' · fino al verbale'}`:'Scelte dal cliente'+(K?' · cantiere '+esc(K.nome):'');
+    const G=(aq?LV_VAR_AQ:LV_VAR).map(([n,k,soldi])=>({n,soldi,k:k.filter(x=>ids.includes(x))})).filter(g=>g.k.length);ids.forEach(x=>{if(!G.some(g=>g.k.includes(x))&&G.length){const i=V.st.findIndex(y=>y[0]===x);let gi=0;G.forEach((g,j)=>{if(g.k.some(y=>V.st.findIndex(z=>z[0]===y)<i))gi=j});G[gi].k.push(x)}});
+    const fatto=g=>g.k.every(x=>steps[x]||(V.st.find(y=>y[0]===x)||[])[2]);let curG=G.findIndex(g=>!fatto(g));const parte=aq&&!aqVarOk(c)&&!fatti;
+    C.push(`<div class="lv-card"><h4>Varianti ${lvChi(c.respVarB,c)}</h4><div class="lv-soldi" style="margin-top:2px">${modo}</div><div class="lv-now">${parte?'Parte dopo la fee incassata':curG<0?'Tutti i passaggi fatti':'Ora: <b>'+esc(G[curG].n)+'</b>'}</div><div class="lv-fasi">${G.map((g,j)=>`<div class="lv-f ${fatto(g)?'d':j===curG&&!parte?'c':''}" title="${esc(g.k.map(x=>(V.st.find(y=>y[0]===x)||[])[1]).filter(Boolean).join(' · '))}">${esc(g.n)}${g.soldi?`<em>💶 ${esc(g.soldi)}</em>`:''}</div>`).join('')}</div><div class="lv-soldi">${fatti} di ${req.length} passaggi</div>${lvRate(c,['varianti'])}</div>`)}
   if(conHB(c)&&(c.servizi||[]).includes('Interior / Home Book')){const hs=[['hb_firma','Contratto firmato'],['hb_pagato','Fee incassata'],['hb_pres','Presentazione pronta'],['presentato','Presentato al cliente']].filter(([k])=>W.some(ph=>wfSteps(c,ph).some(x=>x[0]===k)));
     C.push(`<div class="lv-card"><h4>Home Book ${lvChi(c.respArr,c)}</h4><div class="lv-fasi">${hs.map(([k,t])=>`<div class="lv-f ${steps[k]?'d':''}">${esc(t)}<em>${steps[k]?'fatto':''}</em></div>`).join('')}</div>${lvRate(c,['hb'])}</div>`)}
   if(conArr(c)&&(!isAQ(c)||aqConArr(c))){const A=lvGruppi(c,LV_ARR);const a=A.find(g=>g.st==='c');const prima=A.length&&A[0].I[0]>cur;

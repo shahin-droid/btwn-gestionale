@@ -81,6 +81,12 @@ Per ogni richiesta:
   Impianti per l'arredo · Rilievo e offerta definitiva · Ordine merce 💶 40% · Saldo e consegna 💶 saldo prima dell'uscita · Chiusura), ognuno con chi
   lo segue (`lvChi`, se manca il responsabile del binario quelli della commessa) e le sue rate (`lvRate`). Solo vista: le fasi di `WF_PRIVATO` restano.
   TGO senza arredo: "Arredi non attivo, si può proporre più avanti". B2B: restano le 5 macro-fasi.
+  **Lavoro Varianti** (titolare 14/12/2026): in cima il modo, "Scelte dal cliente" (privati, OIKOS, Blossom) o "Per incarico della proprietà"
+  (TGO: accordo quadro, fee acquirente e proprietà, perimetro); fasi `LV_VAR` (Brief · Progetto e costi 💶 serve la fee incassata · Firma del cliente ·
+  Esecutivi all'impresa · Cantiere e verifica) e per l'AQ `LV_VAR_AQ` (Step 1 varianti 💶 dopo la fee · Step 2 finiture · Cantiere e verifica).
+  **Perimetro dell'accordo quadro** (`k.aq.perimetro`, in `formAQ` "Fin dove seguiamo i clienti"): 'lavori' (di base, fino al verbale come TGO) o
+  'esecutivi' (fino agli esecutivi di cantiere: `varWF` toglie i passaggi di cantiere `AQ_CANTIERE`, anche dalle attività). Commesse AQ senza
+  responsabile delle varianti: `respVarB` = chi segue la commessa (migrazione all'apertura).
   Con le varianti gli **impianti** stanno nel lavoro Varianti e li segue chi fa le varianti (confermato dal titolare 14/12/2026); senza varianti stanno negli Arredi.
 - **Pagina "Oggi"** (titolare 14/12/2026, in cima alla Panoramica, `oggiPanel`): In ritardo · Da fare entro oggi · Appuntamenti di oggi (anche Outlook) ·
   In attesa di altri, e il **memo veloce** (`memoVeloce`: scrivi e Invio = to-do tuo di oggi).
