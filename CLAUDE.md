@@ -75,6 +75,16 @@ Per ogni richiesta:
   passaggio `vnVai`), **In attesa di altri** (`VN_ATTESA`: firme del cliente, squadra, brand, merce, conferme), **Percorso** in 5 macro-fasi (`VN_MACRO`)
   + binario varianti, chiuso; "Vedi tutto il percorso" (`ui.vnPerc`) apre il workflow di sempre. In vista nuova barra delle fasi e "Assegnate a parte"
   in alto sono nascoste (`vn-hide`). Nessun dato cambia: è solo un altro modo di mostrare la commessa.
+- **Lavori affiancati** (titolare 14/12/2026, commesse private): nella vista nuova al posto delle 5 macro-fasi c'è **Partenza comune**
+  (`LV_START`: Contatto · Contratti dei servizi · Brief e documenti) e un riquadro per **lavoro** (`vnLavori`): Varianti (binario, passaggio attuale),
+  Home Book (contratto, fee, presentazione), **Arredi** nelle fasi `LV_ARR` (Progetto e preventivo · Offerta di massima 💶 firma + acconto 20% ·
+  Impianti per l'arredo · Rilievo e offerta definitiva · Ordine merce 💶 40% · Saldo e consegna 💶 saldo prima dell'uscita · Chiusura), ognuno con chi
+  lo segue (`lvChi`, se manca il responsabile del binario quelli della commessa) e le sue rate (`lvRate`). Solo vista: le fasi di `WF_PRIVATO` restano.
+  TGO senza arredo: "Arredi non attivo, si può proporre più avanti". B2B: restano le 5 macro-fasi.
+- **Pagina "Oggi"** (titolare 14/12/2026, in cima alla Panoramica, `oggiPanel`): In ritardo · Da fare entro oggi · Appuntamenti di oggi (anche Outlook) ·
+  In attesa di altri, e il **memo veloce** (`memoVeloce`: scrivi e Invio = to-do tuo di oggi).
+- **Primo filtro B2B o B2C** (titolare 14/12/2026): nell'elenco Commesse "Tutti · B2C · privati · B2B · promotori" (`ui.filtroTipo`, ricordato per
+  persona); nella nuova commessa la prima scelta è "B2C · Cliente privato" o "B2B · Promotore".
 - **Le tue attività** (cruscotto, `mieAttivita`): di base solo quelle entro `ORIZZONTE` (5 gg) e le scadute; il pulsante "Mostra anche quelle
   più avanti" (`ui.attAvanti`, titolare 02/12/2026) apre la sezione "Più avanti" per portarsi avanti con il lavoro. I **to-do** (`S.todo`) sono
   promemoria liberi (a mano, ripetuti, avvisi); le attività si calcolano dal workflow e spariscono facendo il passaggio.
@@ -611,8 +621,8 @@ Per ogni richiesta:
   servono all'impresa per tutte le unità, anche senza progetto arredo; stanno nel lavoro Varianti.
   **Acconto 20%** (titolare 14/12/2026): serve a vincolare il cliente e anticipare la cassa, **resta sempre a BTWN**; è il 20% del totale definitivo
   post rilievo: la rata prima dell'ordine = 60% del nuovo totale − acconto già pagato, saldo = 40% del nuovo totale (`rateCommessa`: una rata già
-  tutta fatturata passa la differenza alla rata dopo, `riporto`; niente "(integrazione)" tranne sull'ultima). **Impianti per l'arredo** possono partire
-  già dal progetto di massima (impianti al centro delle basi: c'è margine se la cucina cambia un poco); la data la dà l'impresa ("entro quando servono
+  tutta fatturata passa la differenza alla rata dopo, `riporto`; niente "(integrazione)" tranne sull'ultima). **Impianti per l'arredo**: progetto di massima → il cliente
+  lo firma → paga l'acconto → escono gli impianti (impianti al centro delle basi: c'è margine se poi la cucina cambia un poco); la data la dà l'impresa ("entro quando servono
   all'impresa", da lì il promemoria). Fasi arredo B2C proposte il 14/12: Contatto · Contratti dei servizi · Brief e documenti · Progetto e preventivo ·
   Offerta di massima (firma + 20%) · Impianti per l'arredo · Rilievo e offerta definitiva (40%) · Ordine merce · Saldo e consegna · Chiusura.
   Verifica sulle 113 commesse (11/12/2026): le regole d'ingaggio iniziali sono 5 (servizi + chi fa il progetto, contratti, accordo sopra,
