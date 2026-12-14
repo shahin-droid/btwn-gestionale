@@ -576,6 +576,13 @@ Per ogni richiesta:
   **Fee di segnalazione** (architetto, segnalatore, anche cantiere): percentuale sugli **arredi** che riduce il nostro margine (per tenere il
   margine obiettivo non si fa quello sconto al cliente: offerta = costo ÷ (1 − margine − fee)); si paga **a fine lavori, con tutto incassato**,
   contro la **fattura di segnalazione** ricevuta, ed entra nei costi della commessa. Ancora da realizzare nel gestionale.
+  **Marketing e comunicazione** (render, sito, materiale per il lancio): lo produce una società esterna nostra; noi analizziamo il lavoro, riceviamo
+  il materiale, facciamo il brief, prendiamo il suo preventivo e lo rifacciamo su carta BTWN con un **mark-up** → firma del cliente → produzione con
+  revisioni (2-3 giri) → consegne. Pagamento **a fasi** (es. 60% alla firma e 40% alla consegna, oppure 40/30/30); il fornitore lo paghiamo a fasi.
+  **Voucher** (leva commerciale): buono da X € a listino merce, trasporto e montaggio esclusi; il promotore lo compra da noi scontato e lo regala
+  all'acquirente, oppure ne paga una parte e l'acquirente il resto (es. 5k + 5k = buono da 10k a listino).
+  **Brand partner**: i brand con gli accordi vecchi pagano una fee a BTWN per essere partner, regolata dal loro accordo quadro (con sconti dedicati e
+  termini); ai nuovi oggi non si chiede. Chi segue (per ora): titolare capo commessa, Matteo arredi, Alberto varianti, TGO ad Alberto.
   Verifica sulle 113 commesse (11/12/2026): le regole d'ingaggio iniziali sono 5 (servizi + chi fa il progetto, contratti, accordo sopra,
   fonte dei documenti, chi paga — quest'ultima comanda i soldi, non i passaggi); spiegano 90 percorsi su 113. Le altre differenze sono scelte prese
   durante il lavoro (esito del primo incontro AQ, difetti nel verbale, pianta di massima): restano dentro il loro blocco, non si chiedono all'inizio.
