@@ -671,6 +671,20 @@ Per ogni richiesta:
   Le commesse dei clienti ereditano tutto. **Niente fee diversa per singolo cliente**: le regole si decidono all'inizio, nell'accordo.
   La **fee della proprietà resta in una commessa** (legata alle unità vendute e gestite da noi, pagata dalla proprietà: per noi è ricavo).
   Nuova commessa con il modello come prima domanda: approvata dal titolare (da preparare e far vedere prima di metterla in uso).
+  **Nuova commessa = tipo di lavoro** (titolare 15/12/2026: "a noi arriva un lavoro, non un cliente"; il cliente può essere B2B, B2C o partire B2B e
+  diventare B2C). Prima domanda della finestra (`MODELLI`, `c.modello`): A Privato · B Cliente da cantiere (convenzionato: si propongono i servizi) ·
+  G Fornitura · D Gestione varianti cantiere (B2B: crea il cantiere con accordo quadro, `formCantiere(null,'aq')`) · E Leve commerciali con l'arredo
+  (Design Pack o voucher) · F Servizi B2B (marketing, analisi, configuratore). **Niente modello C nella finestra**: i clienti di un cantiere AQ nascono
+  dentro il lavoro D (scheda del cantiere "+ Cliente" `formClienteAQ`, o "Crea le commesse"), con le regole dell'accordo; poi Home Book e arredi si
+  aggiungono nella stessa commessa come per un privato (`aqAttivaArredo`). Nella commessa del cliente AQ "Questa unità rende" (`aqRendeRiga`): fee del
+  cliente + fee della proprietà (fatturata solo nella commessa della proprietà). Cliente da cantiere: nome "SIGLA UNITÀ · COGNOME" già alla creazione.
+  **Scheda cantiere** (15/12/2026): Regole del gioco, "Proprietà, impresa e referenti" (`refCantPanel`), documenti comuni caricati nella cartella
+  OneDrive del cantiere (`docCantPanel`, `cantSp`, 00_DOCUMENTI CANTIERE). Capitolato finiture: per ora PDF; più avanti selezionabile (report del configuratore).
+  **Chi paga il Design Pack** (titolare 15/12/2026, `c.dpChiPaga`, `DP_CHI`, in `dpCalc`): tutto lo sviluppatore (pack nel prezzo della casa, quota =
+  offerta) · una quota lo sviluppatore e il resto il cliente (di base, come Branda Castiglioni, `u.dpQuota`) · tutto il cliente (lo conferma o lo
+  personalizza). In tutti i casi chi personalizza paga a BTWN la differenza di listino scontata. Voucher: es. 10k di listino regalati, venduti allo
+  sviluppatore al 30% di sconto (paga 7k).
+  **Importi sempre IVA esclusa** (titolare 15/12/2026, regola generale): a schermo la cifra + IVA, sotto in piccolo l'IVA inclusa.
   **Clienti e lavori** (titolare 14/12/2026, artifact "Clienti e lavori BTWN"): la commessa diventerà la cartella del cliente con dentro
   i **lavori** (Marketing e comunicazione, Home Book, Varianti, Arredi, Leve commerciali arredo, Fornitura semplice, Service), ognuno col suo
   percorso, contratto, rate e responsabile. **B2B = promotore** (sviluppatore, fondo, SGR, imprenditore): ci chiede marketing per il lancio
