@@ -597,8 +597,16 @@ Per ogni richiesta:
   proposto dal nome e dalla cartella (`spIndovina`), modificabile, oppure "decido dopo" / "non è un documento del lavoro" / "collegalo col suo
   nome"; con Conferma (`spOrdineEsegui`) crea le sottocartelle, **rinomina** col nome standard (`nomeDoc`, + brand se nella sottocartella del
   brand, " 2" se il nome c'è già) e **sposta** nella sottocartella giusta (`sharepoint_rename_item`, `sharepoint_move_item`), collega ai
-  Documenti (`daOneDrive`) e spunta i passaggi del tipo (`spPassiDi`). Mai rate. Da fare dopo: leggere il contenuto (conferme d'ordine, fatture)
-  e il controllo su tutte le commesse dalla Panoramica.
+  Documenti (`daOneDrive`) e spunta i passaggi del tipo (`spPassiDi`). Mai rate. Le fatture tengono il loro nome dopo il tipo (COGNOME_FATTURA_nome originale).
+- **Lettura del contenuto da OneDrive** (titolare 15/12/2026): `read_resource` sul file (`file:///driveId/id`) dà il testo di PDF, Word, Excel, XML
+  senza scaricarlo (niente limite di 1 MB). Dopo "Metti in ordine" la finestra "Documenti da leggere" (`spLeggiForm`); poi "Leggi"/"Rileggi" sui
+  documenti OneDrive in Documenti (`spLeggi`, tipi `SP_LEGGIBILI`): **conferma d'ordine** → `caricaConferma(c,ordine,…,{txt,doc})` sull'ordine del
+  brand nel nome (`o.confermaSpUrl`, `confermaFileId='sp:'+id`); **fattura** (tipo FATTURA) → XML o PDF noto con `caricaFattureSmart` (la ricevuta si
+  collega alla commessa, `SP.legaComm`), altrimenti finestra con i dati letti (`leggiUnaFattura`) salvata tra le fatture dei fornitori della commessa;
+  **fattura di segnalazione** → finestra "Fattura ricevuta" già compilata. Sempre da controllare prima di salvare, mai incassi. I `.p7m` si caricano a mano.
+- **Controllo di tutte le cartelle** (Panoramica, riquadro "Cartelle OneDrive", `spTuttePanel`): commesse collegate attive (o chiuse con soldi aperti),
+  file nuovi da sistemare con "Metti in ordine", sottocartelle mancanti e cartelle non lette a tendina. Parte da solo una volta al giorno alla prima
+  apertura della Panoramica (`spControlloMattino`, chiave `btwn-spcheck-<utente>`) e a mano con "Controlla OneDrive" (`spControllaTutte`).
 
 ## Pubblicare il gestionale in un nuovo account (es. Claude Team BTWN)
 
@@ -722,7 +730,7 @@ Per ogni richiesta:
 
 - Gestione e configurazione della **nuova commessa B2B / cantiere**: Design Pack per appartamento fatto (26/11/2026);
   rate per acquirente fatte. Da capire con l'uso come gestire le revisioni della personalizzazione (rev. 2).
-- File messi a mano su OneDrive: fatto "Metti in ordine la cartella" (15/12/2026); restano la lettura del contenuto e il controllo su tutte le commesse.
+- File messi a mano su OneDrive: fatti "Metti in ordine", lettura del contenuto e controllo dalla Panoramica (15/12/2026): da provare con le cartelle vere.
 - Pagamenti "una riga per rata": far validare al titolare dopo qualche settimana d'uso.
 - Varianti in cantiere (situazione C): prima versione fatta come cantiere con accordo quadro varianti (03/12/2026); to-do nel cruscotto per le unità da fare.
 - Ricaricare nel Team le skill (profilo BTWN, prontuari Lema/Flou/Gervasoni) se non ancora fatto.
