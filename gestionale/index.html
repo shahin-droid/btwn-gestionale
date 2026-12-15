@@ -985,9 +985,43 @@ function formCantiere(k){const nuovo=!k;k=k||{id:uid(),nome:'',sigla:'',unita:[]
       k.unita=k.unita||[];un.forEach(cod=>{if(!unitaCant(k,cod))k.unita.push({cod})});S.cantieri=S.cantieri||[];if(nuovo)S.cantieri.push(k);save();setTimeout(()=>go('#/cantiere/'+k.id),0)}});
   setTimeout(()=>{const t=document.querySelector('dialog[open] [name=unitaTxt]');if(t&&!t.value)t.value=(k.unita||[]).map(u=>u.cod).join(', ')},50)}
 function formDocCant(k,key){const D=(k.docs=k.docs||{})[key]||{};const lab=(DOC_CANT.find(x=>x[0]===key)||[key,key])[1];
-  openForm({title:lab+' · '+k.nome,okLabel:'Salva',values:{...D},intro:'Documento comune a tutto il cantiere: si chiede una volta sola allo sviluppatore o alla direzione lavori e vale per tutti i clienti.',
+  const up={};openForm({title:lab+' · '+k.nome,okLabel:'Salva',values:{...D},intro:`Documento comune a tutto il cantiere: si chiede una volta sola allo sviluppatore o alla direzione lavori e vale per tutti i clienti.
+      <div class="doc-row" style="margin-top:10px"><label class="doc-slot" style="width:auto;min-width:240px;padding:0 14px"><span id="dcLbl">${ic('upload')} ${D.nome?'Sostituisci il file':'Carica il file (PDF, DWG, Excel…)'}</span><input type="file" id="dcIn" hidden></label><span id="dcSt" class="muted" style="font-size:12px">${D.nome?esc(D.nome):''}</span></div>
+      <div class="subtle" style="margin-top:6px">${(S.azienda||{}).sp&&MCP?'Il file va nella cartella del cantiere su OneDrive, così lo vede tutto il team.':'Il file resta su questo dispositivo: per condividerlo mettilo su OneDrive e incolla qui sotto il link.'}</div>`,
     fields:[{k:'rich',l:'Richiesto il',type:'date'},{k:'ric',l:'Ricevuto il',type:'date'},{k:'link',l:'Dove si trova (cartella OneDrive o link)',wide:true},{k:'nota',l:'Nota',type:'textarea',wide:true}],
-    onSave:o=>{k.docs[key]={rich:o.rich||'',ric:o.ric||'',link:o.link||'',nota:o.nota||''};save();render.keepScroll=true;render()}})}
+    onSave:o=>{k.docs[key]=Object.assign({},{fileId:D.fileId||'',nome:D.nome||''},up.f?{fileId:up.id||'',nome:up.nome}:{},{rich:o.rich||'',ric:o.ric||(up.f?today():''),link:o.link||'',nota:o.nota||''});save();render.keepScroll=true;render()}});
+  setTimeout(()=>{const inp=document.getElementById('dcIn');if(!inp)return;inp.addEventListener('change',async()=>{const f=inp.files[0];if(!f)return;const st=document.getElementById('dcSt');const ext=(f.name.match(/\.[^.]+$/)||[''])[0];
+    up.f=f;up.nome=`${k.sigla||String(k.nome).toUpperCase()}_${lab.toUpperCase().replace(/[\/:*?"<>|]+/g,' ').replace(/\s+/g,' ').trim()}${ext}`;document.getElementById('dcLbl').textContent=f.name;st.textContent='Salvo il file…';
+    const set=(n,v)=>{const el=document.querySelector(`dialog[open] [name=${n}]`);if(el&&v){el.value=v;el.style.background='#fff7d6'}};set('ric',today());
+    try{up.id=await putFile(f,up.nome)}catch(e){}
+    if(MCP&&(S.azienda||{}).sp){if(f.size>1048576){st.innerHTML=`Salvato su questo dispositivo. È oltre 1 MB: trascinalo tu nella cartella del cantiere su OneDrive (00_DOCUMENTI CANTIERE) e incolla il link.`;return}
+      try{const sp=await cantSp(k);const dir=await spCartellaDoc(k,'00_DOCUMENTI CANTIERE');const url=await spCaricaFile(k,dir,f,up.nome);set('link',url);st.innerHTML=`✓ ${esc(up.nome)} caricato nella cartella del cantiere su OneDrive (${esc(sp.nome)} › 00_DOCUMENTI CANTIERE)`}
+      catch(e){st.innerHTML=`Salvato su questo dispositivo; su OneDrive non è riuscito (${esc(erroreMcp(e))}): incolla il link a mano.`}}
+    else st.textContent='✓ '+up.nome+' salvato su questo dispositivo'})},80)}
+/* Scheda cantiere (titolare 15/12/2026): il cantiere è il contenitore con dati, proprietà, impresa, referenti, regole del gioco, documenti comuni,
+   unità e clienti. I documenti comuni si caricano (PDF) e vanno nella cartella del cantiere su OneDrive, così li vede tutto il team. */
+const REF_CANT=[['comm','Commerciale / vendite'],['impresa','Impresa'],['dl','Direzione lavori'],['amm','Amministrazione']];
+function refCant(k){const R=k.ref=k.ref||{};if(!R.comm&&(k.referente||k.refTel||k.refEmail))R.comm={nome:k.referente||'',tel:k.refTel||'',email:k.refEmail||''};return R}
+function refCantPanel(k){const R=refCant(k);const sv=cliente(k.sviluppatoreId),im=cliente(k.impresaId),pr=k.aq&&cliente(k.aq.propId);
+  const riga=(l,x)=>`<div class="mini-row"><div><b>${l}</b><div class="subtle">${x}</div></div></div>`;
+  return`<div class="panel"><div class="panel-head"><h2>Proprietà, impresa e referenti</h2><button class="small ghost" data-act="cantRef" data-id="${k.id}">Modifica</button></div><div class="mini-list">
+    ${pr?riga('Proprietà',esc(pr.nome)):''}${riga(k.aq?'Sviluppatore / commercializzazione':'Sviluppatore',sv?esc(sv.nome):'<span class="muted">da indicare</span>')}${riga('Impresa',im?esc(im.nome):'<span class="muted">da indicare</span>')}
+    ${REF_CANT.map(([key,l])=>{const x=R[key]||{};return x.nome||x.tel||x.email?riga('Referente · '+l,[esc(x.nome||''),x.tel?`<a href="tel:${esc(x.tel)}">${esc(x.tel)}</a>`:'',x.email?`<a href="mailto:${esc(x.email)}">${esc(x.email)}</a>`:''].filter(Boolean).join(' · ')):''}).join('')}</div></div>`}
+function formRefCant(k){const R=refCant(k);const v={impresaId:k.impresaId||'',sviluppatoreId:k.sviluppatoreId||''};REF_CANT.forEach(([key])=>['nome','tel','email'].forEach(f=>v[key+'_'+f]=(R[key]||{})[f]||''));
+  const az=[{v:'',l:'— scegli —'},...S.clienti.filter(x=>!isPriv(x.tipo)).sort((a,b)=>a.nome.localeCompare(b.nome)).map(x=>({v:x.id,l:x.nome}))];
+  openForm({title:'Proprietà, impresa e referenti · '+k.nome,okLabel:'Salva',values:v,intro:'Valgono per tutto il cantiere: li vedono tutti i clienti del cantiere e chi li segue. Le aziende si scelgono dalla rubrica (B2B).',
+    fields:[{k:'sviluppatoreId',l:k.aq?'Sviluppatore / commercializzazione':'Sviluppatore',type:'select',opts:az},{k:'impresaId',l:'Impresa',type:'select',opts:az},
+      ...REF_CANT.flatMap(([key,l])=>[{k:key+'_nome',l:'Referente '+l.toLowerCase()},{k:key+'_tel',l:'Telefono'},{k:key+'_email',l:'Email',type:'email'}])],
+    onSave:o=>{k.sviluppatoreId=o.sviluppatoreId||'';k.impresaId=o.impresaId||'';REF_CANT.forEach(([key])=>{const x={nome:o[key+'_nome']||'',tel:o[key+'_tel']||'',email:o[key+'_email']||''};if(x.nome||x.tel||x.email)R[key]=x;else delete R[key]});
+      if(R.comm){k.referente=R.comm.nome;k.refTel=R.comm.tel;k.refEmail=R.comm.email}save();render.keepScroll=true;render()}})}
+function docCantPanel(k){return`<div class="panel"><div class="panel-head"><h2>Documenti comuni del cantiere</h2><span class="subtle">si caricano una volta sola e valgono per tutti i clienti</span></div><div class="mini-list">${DOC_CANT.map(([key,lab])=>{const D=(k.docs||{})[key]||{};const F=D.fileId&&FILES.get(D.fileId);const url=D.link||(F&&F.url);
+    return`<div class="mini-row"><div><b>${lab}</b><div class="subtle">${D.ric?'✓ ricevuto il '+fd(D.ric):D.rich?'richiesto il '+fd(D.rich)+' · da ricevere':'da chiedere'}${url?` · <a href="${esc(url)}" target="_blank" rel="noopener">${esc(D.nome||'apri')}</a>`:''}${D.nota?' · '+esc(D.nota):''}</div></div><button class="small ${D.ric?'ghost':''}" data-act="cantDoc" data-id="${k.id}" data-k="${key}">${D.ric?'Modifica':ic('upload')+'Carica'}</button></div>`}).join('')}</div>
+    ${S.rilCantiere&&k.sigla&&S.rilCantiere[k.sigla]?`<div class="subtle" style="padding:10px 16px">Casa rilevabile (data del cantiere): <b>${fd(S.rilCantiere[k.sigla].data)}</b>${S.rilCantiere[k.sigla].confermata?' · confermata':''}</div>`:''}</div>`}
+/* cartella del cantiere su OneDrive, dentro la cartella dei lavori: si cerca per nome o sigla, se manca si crea */
+async function cantSp(k){if(k.sp&&k.sp.id)return k.sp;const R=(S.azienda||{}).sp;if(!MCP||!R)return null;const it=spParse(await m365('read_resource',{uri:`file:///${R.driveId}/${R.id}`})).filter(x=>x.dir);
+  const N=[k.nome,k.sigla].filter(Boolean).map(x=>String(x).toUpperCase().trim());let f=it.find(x=>N.includes(x.name.toUpperCase().trim()))||it.find(x=>N.some(n=>n.length>2&&x.name.toUpperCase().includes(n)));
+  if(!f){const r=await m365('sharepoint_create_folder',{driveId:R.driveId,parentItemId:R.id,name:String(k.nome).toUpperCase().trim()});const x=spJson(r)[0]||{};f={id:x.id||String(x.uri||'').split('/').pop(),name:String(k.nome).toUpperCase().trim()}}
+  k.sp={driveId:R.driveId,id:f.id,nome:f.name,webUrl:spUrl(R.webUrl,[f.name])};save();return k.sp}
 function formUnitaCant(k,cod){const u=unitaCant(k,cod)||{cod};
   openForm({title:'Unità '+u.cod+' · '+k.nome,okLabel:'Salva',values:{...u},intro:'Se il DWG di questa unità è arrivato, il cliente che ci abita lo eredita: il passaggio "Documenti della casa" si spunta da solo.',
     fields:[{k:'tipologia',l:'Tipologia',ph:'es. TRILO'},{k:'piano',l:'Piano'},{k:'dwg',l:'DWG dell\'unità ricevuto il',type:'date'},{k:'link',l:'Dove si trova il DWG',wide:true},{k:'nota',l:'Nota',type:'textarea',wide:true}],
@@ -1008,8 +1042,13 @@ function vCantiere(id){const k=(S.cantieri||[]).find(x=>x.id===id);if(!k)return`
         <td>${tagStato(c.stato)}<small>${c.stato==='Contatto'?'nuovo contatto':esc(fasiFor(c)[c.fase-1]||'')}${conVar(c)&&!(c.steps||{}).var_firma&&c.stato!=='Contatto'?' · varianti in corso':''}</small></td>
         <td class="amount right-txt">${n.tutto?eur(n.tutto):'—'}</td><td class="amount right-txt">${n.inc?eur(n.inc):'—'}</td><td><small style="${a&&a.ritardo>0?'color:var(--red)':''}">${a?esc(a.t):''}</small></td></tr>`}).join('')}</tbody></table></div>`:empty('users','Nessun cliente segnalato','Quando lo sviluppatore vi manda un nome, premi "Cliente segnalato".')}</div>
   <div class="grid-main"><div>
-    <div class="panel"><div class="panel-head"><h2>Documenti comuni del cantiere</h2><span class="subtle">si chiedono una volta sola</span></div><div class="mini-list">${DOC_CANT.map(([key,lab])=>{const D=(k.docs||{})[key]||{};return`<div class="mini-row"><div><b>${lab}</b><div class="subtle">${D.ric?'✓ ricevuto il '+fd(D.ric):D.rich?'richiesto il '+fd(D.rich)+' · da ricevere':'da chiedere'}${D.link?` · <a href="${esc(D.link)}" target="_blank" rel="noopener">apri</a>`:''}${D.nota?' · '+esc(D.nota):''}</div></div><button class="small ghost" data-act="cantDoc" data-id="${k.id}" data-k="${key}">${D.ric?'Modifica':'Aggiorna'}</button></div>`}).join('')}</div>
-      ${S.rilCantiere&&k.sigla&&S.rilCantiere[k.sigla]?`<div class="subtle" style="padding:10px 16px">Casa rilevabile (data del cantiere): <b>${fd(S.rilCantiere[k.sigla].data)}</b>${S.rilCantiere[k.sigla].confermata?' · confermata':''}</div>`:''}</div>
+    <div class="panel"><div class="panel-head"><h2>Regole del gioco</h2><button class="small ghost" data-act="cantModifica" data-id="${k.id}">Modifica</button></div><div class="panel-body" style="line-height:1.6">
+      <div class="subtle" style="margin-bottom:6px">Modello <b>Cliente da cantiere</b>: valgono per tutti i clienti segnalati da questo cantiere.</div>
+      <div>• Lo sviluppatore${sv?' ('+esc(sv.nome)+')':''} ci <b>segnala gratis</b> gli acquirenti: nessuna fee, nessun capitolato.</div>
+      <div>• Ogni cliente sceglie i suoi servizi (varianti, Home Book, arredi), <b>ognuno con il suo contratto</b>; paga il cliente.</div>
+      <div>• Documenti della casa dal cantiere: il cliente eredita il DWG della sua unità. Ricevuti: ${DOC_CANT.filter(([x])=>((k.docs||{})[x]||{}).ric).map(([,l])=>esc(l)).join(', ')||'<span class="muted">nessuno ancora</span>'}.</div>
+      ${k.note?`<div class="subtle" style="margin-top:6px">${esc(k.note)}</div>`:''}</div></div>
+    ${docCantPanel(k)}${refCantPanel(k)}
   </div><div>
     <div class="panel"><div class="panel-head"><h2>Unità</h2><button class="small" data-act="cantUnita" data-id="${k.id}">${ic('plus')}Unità</button></div>${(k.unita||[]).length?`<div class="table-wrap dp-scroll" style="max-height:360px"><table><thead><tr><th>Unità</th><th>Tipologia</th><th>DWG</th><th>Cliente</th></tr></thead><tbody>${k.unita.slice().sort((a,b)=>String(a.cod).localeCompare(String(b.cod),undefined,{numeric:true})).map(u=>{const c=occupata(u.cod);const cl=c&&cliente(c.clienteId);return`<tr><td><button class="link" data-act="cantUnita" data-id="${k.id}" data-k="${esc(u.cod)}"><b>${esc(u.cod)}</b></button></td><td>${esc(u.tipologia||'—')}</td><td>${u.dwg?'✓ '+fd(u.dwg):'<span class="muted">—</span>'}</td><td>${c?`<button class="link" data-act="nav" data-h="#/commessa/${c.id}">${esc(cl?cl.nome:c.nome)}</button>`:'<span class="muted">libera</span>'}</td></tr>`}).join('')}</tbody></table></div>`:empty('grid','Nessuna unità','Aggiungile da Modifica o con + Unità.')}</div>
   </div></div>
@@ -1085,14 +1124,19 @@ function vCantiereAQ(k){const A=k.aq=k.aq||{};const prop=cliente(A.propId||k.svi
         <td><small>${prossimo(u)}${u.attesa?`<br><span style="color:#a4661b">${esc(u.attesa)}</span>`:''}</small></td>
         <td class="right-txt">${aqFeeCell(k,u)}</td><td class="right-txt">${aqPropCell(k,u)}</td><td>${arCell(u)}</td></tr>`}).join('')}</tbody></table></div>`:empty('grid','Nessuna unità','Cambia filtro o aggiungi le unità.')}</div>
   <div class="grid-main"><div>
-    <div class="panel"><div class="panel-head"><h2>Accordo quadro con la proprietà</h2><button class="small ghost" data-act="aqAccordo" data-id="${k.id}">Modifica</button></div><div class="panel-body" style="line-height:1.6">
+    <div class="panel"><div class="panel-head"><h2>Regole del gioco · accordo quadro con la proprietà</h2><button class="small ghost" data-act="aqAccordo" data-id="${k.id}">Modifica</button></div><div class="panel-body" style="line-height:1.6">
+      <div class="subtle" style="margin-bottom:6px">Modello <b>Gestione varianti cantiere</b>: valgono per tutti i clienti del cantiere, decise all'inizio. Le commesse dei clienti le ereditano.</div>
+      <div>• Ci incarica: <b>${prop?esc(prop.nome):'proprietà da indicare'}</b>${A.firmato?', accordo firmato il '+fd(A.firmato):', <span style="color:var(--red)">accordo non ancora firmato</span>'}.</div>
+      <div>• Fin dove seguiamo i clienti: <b>${A.perimetro==='esecutivi'?'fino agli esecutivi di cantiere':'fino al verbale di fine lavori'}</b>.</div>
+      <div>• Percorso del cliente: contatto → incontro fissato → contratto varianti firmato prima dell'incontro → incontro (fa varianti / no / ci pensa) → fee fatturata e incassata → progetto varianti → presentazione e firma → materiale al cantiere${A.perimetro==='esecutivi'?'':' → finiture → controllo in cantiere → verbale'}.</div>
       <div>• Acquirente: <b>${String(A.pCli||0).replace('.',',')}% + IVA</b> del prezzo di vendita, pagato a BTWN alla firma dell'accordo varianti (solo se chiede varianti).</div>
       <div>• Proprietà: <b>${String(A.pProp||0).replace('.',',')}% + IVA</b> del prezzo di vendita di <b>tutte</b> le unità vendute, anche a capitolato: consulenza fino al verbale di fine lavori.</div>
       ${cons?`<div>• Consegne previste nell'accordo: ${cons}.</div>`:''}${A.finDal?`<div>• Step 2 (finiture) da gestire dal ${fd(A.finDal)}: prima di quella data niente to-do sulle finiture.</div>`:''}
       <div>• Penali per il ritardo di consegna: ${A.penali?esc(A.penali):'<span class="muted">non indicate</span>'}</div>
       ${A.note?`<div class="subtle" style="margin-top:6px">${esc(A.note)}</div>`:''}
+      <div>• Documenti comuni ricevuti: ${DOC_CANT.filter(([x])=>((k.docs||{})[x]||{}).ric).map(([,l])=>esc(l)).join(', ')||'<span class="muted">nessuno ancora</span>'}.</div>
       ${pc?`<div style="margin-top:8px"><button class="small" data-act="nav" data-h="#/commessa/${pc.id}/pagamenti">${ic('euro')}Commessa della proprietà: rate e fatture</button></div>`:''}</div></div>
-    <div class="panel"><div class="panel-head"><h2>Documenti comuni del cantiere</h2><span class="subtle">si chiedono una volta sola</span></div><div class="mini-list">${DOC_CANT.map(([key,lab])=>{const D=(k.docs||{})[key]||{};return`<div class="mini-row"><div><b>${lab}</b><div class="subtle">${D.ric?'✓ ricevuto il '+fd(D.ric):D.rich?'richiesto il '+fd(D.rich)+' · da ricevere':'da chiedere'}${D.link?` · <a href="${esc(D.link)}" target="_blank" rel="noopener">apri</a>`:''}${D.nota?' · '+esc(D.nota):''}</div></div><button class="small ghost" data-act="cantDoc" data-id="${k.id}" data-k="${key}">${D.ric?'Modifica':'Aggiorna'}</button></div>`}).join('')}</div></div>
+    ${docCantPanel(k)}${refCantPanel(k)}
   </div><div>
     <div class="panel"><div class="panel-head"><h2>Fatture alla proprietà${prop?' · '+esc(prop.nome):''}</h2></div>${FP.length?`<div class="table-wrap"><table class="t-compatta"><thead><tr><th>N.</th><th>Data</th><th>Descrizione</th><th class="right-txt">Totale</th><th>Incasso</th></tr></thead><tbody>${FP.map(f=>`<tr><td><b>${esc(f.numero)}</b></td><td>${fd(f.data)}</td><td><small>${esc((((f.righe||[])[0]||{}).descr||f.causale||'').slice(0,90))}…</small></td><td class="amount right-txt">${eur2(f.totale)}</td><td>${incassoFattCell(f)}</td></tr>`).join('')}</tbody></table></div>`:empty('file','Nessuna fattura alla proprietà','')}
       ${T.propDa?`<div class="subtle" style="padding:10px 16px">Ancora da fatturare alla proprietà: <b>${eur2(T.propDa)} + IVA</b> su ${T.propDaN} unità vendute.</div>`:''}</div>
@@ -4288,6 +4332,7 @@ const A={
   fattureCliente:d=>{lastAct={act:'editCliente',data:{id:d.id}};formCliente(cliente(d.id))},
   fatAnno:d=>{ui.fatAnno=d.v;render.keepScroll=true;render()},
   cantNuovo:()=>formCantiere(),cantModifica:d=>formCantiere((S.cantieri||[]).find(x=>x.id===d.id)),
+  cantRef:d=>{const k=(S.cantieri||[]).find(x=>x.id===d.id);if(k)formRefCant(k)},
   cantDoc:d=>{const k=(S.cantieri||[]).find(x=>x.id===d.id);if(k)formDocCant(k,d.k)},cantUnita:d=>{const k=(S.cantieri||[]).find(x=>x.id===d.id);if(k)formUnitaCant(k,d.k||'')},
   aqAccordo:d=>{const k=(S.cantieri||[]).find(x=>x.id===d.id);if(k)formAQ(k)},aqUnita:d=>{const k=(S.cantieri||[]).find(x=>x.id===d.id);if(k)formUnitaAQ(k,d.k||'')},
   rqFil:d=>{ui.rqStato=d.v;render.keepScroll=true;render()},rqApri:d=>rqScheda(d.id),rqNuova:()=>formRichiestaMano(),rqCampagna:d=>formCampagna(d.id),rqControlla:()=>rqControlla(true),
