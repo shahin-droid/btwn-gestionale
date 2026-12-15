@@ -664,6 +664,8 @@ Per ogni richiesta:
   verificare con Matteo e Alberto prima di toccare il codice. Poi: scheda "Regole del gioco" + "Adesso" in cima alla commessa, cruscotto
   Oggi / Settimana / In attesa di altri, semafori soldi e documenti, modelli veri. Regola: ogni nuovo tipo di lavoro = nuovo modello fatto con
   i blocchi esistenti, mai passaggi aggiunti alle commesse degli altri.
+  **Nomi dei modelli** (titolare 15/12/2026): A Privato · B Cliente da cantiere · C Privato in cantiere Varianti (TGO) · D Commessa B2B che ci
+  incarica del servizio varianti (proprietà) · E B2B Design Pack · F Servizi B2B · G Fornitura arredi già scelti.
   **Clienti e lavori** (titolare 14/12/2026, artifact "Clienti e lavori BTWN"): la commessa diventerà la cartella del cliente con dentro
   i **lavori** (Marketing e comunicazione, Home Book, Varianti, Arredi, Leve commerciali arredo, Fornitura semplice, Service), ognuno col suo
   percorso, contratto, rate e responsabile. **B2B = promotore** (sviluppatore, fondo, SGR, imprenditore): ci chiede marketing per il lancio
