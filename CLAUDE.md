@@ -666,6 +666,11 @@ Per ogni richiesta:
   i blocchi esistenti, mai passaggi aggiunti alle commesse degli altri.
   **Nomi dei modelli** (titolare 15/12/2026): A Privato · B Cliente da cantiere · C Privato in cantiere Varianti (TGO) · D Commessa B2B che ci
   incarica del servizio varianti (proprietà) · E B2B Design Pack · F Servizi B2B · G Fornitura arredi già scelti.
+  **Gestione varianti cantiere** (titolare 15/12/2026): TGO è un cantiere, non una commessa. La scheda del cantiere è il contenitore: dati del
+  cantiere, proprietà, impresa, referenti, accordo quadro, regole del gioco, documenti comuni (capitolato finiture ecc.), unità, futuri clienti.
+  Le commesse dei clienti ereditano tutto. **Niente fee diversa per singolo cliente**: le regole si decidono all'inizio, nell'accordo.
+  La **fee della proprietà resta in una commessa** (legata alle unità vendute e gestite da noi, pagata dalla proprietà: per noi è ricavo).
+  Nuova commessa con il modello come prima domanda: approvata dal titolare (da preparare e far vedere prima di metterla in uso).
   **Clienti e lavori** (titolare 14/12/2026, artifact "Clienti e lavori BTWN"): la commessa diventerà la cartella del cliente con dentro
   i **lavori** (Marketing e comunicazione, Home Book, Varianti, Arredi, Leve commerciali arredo, Fornitura semplice, Service), ognuno col suo
   percorso, contratto, rate e responsabile. **B2B = promotore** (sviluppatore, fondo, SGR, imprenditore): ci chiede marketing per il lancio
