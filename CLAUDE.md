@@ -161,6 +161,13 @@ Per ogni richiesta:
 - **Fatture e verifica incassi vanno all'amministratore** (passaggi `hb_fatt`, `hb_pagato`,
   `var_fatt`, `var_pagato` assegnati via `respStep`); si possono passare a un collega.
 - La fee varianti è legata al binario varianti, l'Home Book alla fase Home Book.
+- **Rate per lavoro** (titolare 15/12/2026): ogni rata appartiene a un lavoro (`lavoroRata`, `LAVORI_RATA`: Home Book · Varianti · Arredi ·
+  Design Pack · Leve commerciali · Marketing · Altri servizi), dal trigger e dalla commessa (hb, varianti, `mk`, unità/Design Pack, privato o
+  fornitura = Arredi, fee proprietà AQ = Varianti), oppure scelto a mano nella rata (`r.lavoro`). In Pagamenti un riquadro per lavoro
+  (`rateLavori`, `lavoroRateBox`: valore, fatturato, incassato, da incassare, prossima rata, "Manca un pagamento" del solo lavoro); in cima il
+  totale della commessa. **Home Book e varianti si pagano alla firma del loro contratto** (il servizio si paga prima, poi ci si attiva); la fee
+  varianti del privato è cifra o % decisa caso per caso. Con l'incarico unico restano **due rate** (Home Book e varianti), anche in un'unica fattura.
+  La **fee di segnalazione** è un costo della commessa: nel riquadro Arredi (`segnCosto`), con il pannello sotto.
 
 ### Chi segue la commessa
 - **Capo commessa** (`c.capo`): primo contatto con il cliente, fase 1.
