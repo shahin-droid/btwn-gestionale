@@ -1845,6 +1845,66 @@ async function spCartellaDoc(c,nome){c.sp.dirs=c.sp.dirs||{};if(c.sp.dirs[nome])
 async function spCopiaDoc(c,file,nome,tipo){if(!MCP||!c||!c.sp)return null;const dir=cartellaPerTipo(tipo);if(!dir)return null;
   if(file.size>1048576){toast(`${nome}: oltre 1 MB, trascinalo tu in ${dir} su OneDrive`);return{dir,grande:1}}
   try{const id=await spCartellaDoc(c,dir);const url=await spCaricaFile(c,id,file,nome);delete SP.cache[id];return{dir,url}}catch(e){toast(`${nome}: non copiato su OneDrive (${erroreMcp(e)})`);return null}}
+
+/* ===== Metti in ordine la cartella OneDrive (titolare 15/12/2026) =====
+   Guarda solo dentro la cartella della commessa (principale + sottocartelle standard o con i nomi vecchi, un livello in più per 03_PROGETTO e
+   08_ORDINI per brand), trova i file nuovi, propone tipo, nome standard, sottocartella e passaggio da spuntare; si confermano e il gestionale
+   crea le sottocartelle mancanti, rinomina, sposta e collega ai Documenti. Mai fuori dalla cartella della commessa, mai rate. */
+const spStd=n=>{const N=String(n||'').toUpperCase().trim();return SP_SOTTO.find(x=>x===N)||Object.keys(ALIAS_CARTELLE).find(k=>ALIAS_CARTELLE[k].includes(N))||''};
+const spPassiDi=(c,tp)=>{const ks=[];wfFor(c).forEach(ph=>wfSteps(c,ph).forEach(x=>{if(STEP_DOC[x[0]]&&docStep(c,x[0])===tp&&!ks.includes(x[0]))ks.push(x[0])}));return ks};
+const spTipi=()=>[...new Set([...Object.values(STEP_DOC),...DOC_TIPI])];
+function spIndovina(c,f){const N=String(f.name||'').toUpperCase().replace(/\.[A-Z0-9]{2,5}$/,'').replace(/[_.\-]+/g,' ');const T=spTipi();
+  let t=T.filter(x=>N.includes(x)).sort((a,b)=>b.length-a.length)[0]||'';const firm=/FIRMAT/.test(N);
+  if(t&&firm&&!/FIRMAT/.test(t)&&T.includes(t+' FIRMATO'))t=t+' FIRMATO';if(t)return t;const d=f.std;
+  if(/CONTRATT|INCARIC|ACCORD/.test(N)){if(/VARIANT/.test(N))return firm?'ACCORDO VARIANTI FIRMATO':'ACCORDO VARIANTI';if(/HOME ?BOOK/.test(N))return firm?(c.contratti==='separati'?'ACCORDO HOME BOOK FIRMATO':'CONTRATTO INCARICO FIRMATO'):'ACCORDO HOME BOOK';
+    if(d==='00_INCARICO')return firm?'CONTRATTO INCARICO FIRMATO':'CONTRATTO INCARICO';if(d==='04_OFFERTA'&&firm)return'CONTRATTO FINALE FIRMATO'}
+  if(/CONFERMA|CONF ?ORD|ORDER CONFIRM|AB\b/.test(N)||d==='08_ORDINI')return'CONFERMA ORDINE';
+  if(d==='07_RILIEVO'||/RILIEV/.test(N))return'RILIEVO';if(/VERBAL/.test(N))return'VERBALE FINE LAVORI';if(/SCHED.*MONTAG/.test(N))return'SCHEDE MONTAGGIO';
+  if(/\.DWG$/i.test(f.name)&&(d==='01_DOCUMENTI CASA'||!d))return'PLANIMETRIA DWG';if(/HOME ?BOOK/.test(N))return'HOME BOOK';if(/PRESENTAZ/.test(N))return'PRESENTAZIONE';
+  if(/PREVENTIV/.test(N))return'PREVENTIVO';if(/ESECUTIV/.test(N))return'ESECUTIVI CANTIERE';return''}
+async function spScan(c){const ls=async id=>spParse(await m365('read_resource',{uri:`file:///${c.sp.driveId}/${id}`}));
+  const root=await ls(c.sp.id),files=[],dirs={},nomi={};const add=(x,cart,std,path,dirId)=>{files.push({id:x.id,driveId:x.driveId||c.sp.driveId,name:x.name,size:x.size,cart,std,path,dirId});(nomi[dirId]=nomi[dirId]||[]).push(x.name.toUpperCase())};
+  root.filter(x=>!x.dir).forEach(x=>add(x,'','',[],c.sp.id));
+  for(const d of root.filter(x=>x.dir)){const std=spStd(d.name);if(!std)continue;if(!dirs[std]||d.name.toUpperCase()===std)dirs[std]={id:d.id,name:d.name};if(std==='_ARCHIVIO')continue;
+    const it=await ls(d.id);it.filter(x=>!x.dir).forEach(x=>add(x,d.name,std,[d.name],d.id));
+    if(std==='03_PROGETTO'||std==='08_ORDINI')for(const b of it.filter(x=>x.dir)){const it2=await ls(b.id);it2.filter(x=>!x.dir).forEach(x=>add(x,d.name+' › '+b.name,std,[d.name,b.name],b.id))}}
+  const noti=new Set((c.files||[]).map(f=>f.spId).filter(Boolean)),nomiNoti=new Set((c.files||[]).map(f=>String(f.nome||'').toUpperCase())),visti=(c.sp.visti=c.sp.visti||{});
+  let auto=0;files.forEach(f=>{if(!visti[f.id]&&!noti.has(f.id)&&nomiNoti.has(f.name.toUpperCase())){visti[f.id]=1;auto++}});if(auto)save();
+  const nuovi=files.filter(f=>!visti[f.id]&&!noti.has(f.id));return{nuovi,dirs,nomi,mancano:spSotto(c).filter(x=>!dirs[x]),il:Date.now()}}
+SP.scan={};
+function spScanAvvia(c,forza){if(!MCP||!c.sp||(!forza&&SP.scan[c.id]))return;SP.scan[c.id]={loading:1};spScan(c).then(r=>{SP.scan[c.id]=r}).catch(e=>{SP.scan[c.id]={err:erroreMcp(e)}}).finally(()=>{render.keepScroll=true;render()})}
+function spScanBox(c){const R=SP.scan[c.id];if(!R){spScanAvvia(c);return''}
+  if(R.loading)return'<p class="subtle" style="margin:0 0 8px;font-size:12px">Controllo la cartella del lavoro…</p>';
+  if(R.err)return`<p class="subtle" style="margin:0 0 8px;font-size:12px">Controllo della cartella non riuscito (${esc(R.err)}). <button class="link" data-act="spOrdine" data-id="${c.id}">Riprova</button></p>`;
+  const n=R.nuovi.length,m=R.mancano.length;if(!n&&!m)return`<p class="subtle" style="margin:0 0 8px;font-size:12px">✓ Cartella in ordine: nessun file nuovo da sistemare. <button class="link" data-act="spOrdine" data-id="${c.id}">Controlla di nuovo</button></p>`;
+  return`<div class="note" style="margin:0 0 10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span>${n?`<b>${n} ${n===1?'file nuovo':'file nuovi'}</b> messi a mano nella cartella`:''}${n&&m?' · ':''}${m?`<b>${m} ${m===1?'sottocartella mancante':'sottocartelle mancanti'}</b>`:''}</span><button class="primary small" data-act="spOrdine" data-id="${c.id}" data-apri="1">Metti in ordine</button></div>`}
+function spProposta(c,R,f,tipo){if(!tipo||tipo==='_no'||tipo==='')return null;const altro=tipo==='_altro';const dest=altro?f.std:(cartellaPerTipo(tipo)||f.std);
+  const tieni=(dest==='03_PROGETTO'||dest==='08_ORDINI')&&f.std===dest&&f.path.length>1;let nome=altro?f.name:nomeDoc(c,tipo+(tieni?' '+String(f.path[f.path.length-1]).toUpperCase():''),f.name);
+  const destId=tieni?f.dirId:dest?(R.dirs[dest]||{}).id||'nuova:'+dest:c.sp.id;const occ=(R.nomi[destId]||[]).filter(x=>x!==f.name.toUpperCase());
+  if(occ.includes(nome.toUpperCase())){const m=nome.match(/^(.*?)(\.[^.]+)?$/);let i=2;while(occ.includes((m[1]+' '+i+(m[2]||'')).toUpperCase()))i++;nome=m[1]+' '+i+(m[2]||'')}
+  const path=tieni?f.path:dest?[(R.dirs[dest]||{}).name||dest]:[];return{nome,dest,destId,path,sposta:destId!==f.dirId,rinomina:nome!==f.name,passi:altro?[]:spPassiDi(c,tipo)}}
+function spOrdineForm(c){const R=SP.scan[c.id];if(!R||R.loading||R.err)return;const T=spTipi();
+  const stepT=k=>{let t='';wfFor(c).forEach(ph=>wfSteps(c,ph).forEach(x=>{if(x[0]===k)t=x[1]}));return String(t).replace(/<[^>]+>/g,'').slice(0,60)};
+  const prev=(f,tp)=>{const P=spProposta(c,R,f,tp);if(tp==='_no')return'<span class="subtle">non è un documento del lavoro: non lo chiedo più</span>';if(!P)return'<span class="subtle">lo lascio com\'è e te lo richiedo la prossima volta</span>';
+    return`→ <b>${esc([...P.path,P.nome].join(' / '))}</b>${!P.sposta&&!P.rinomina?' <span class="subtle">(nome e posto già giusti)</span>':''}${P.passi.length?`<br><small>spunta: ${P.passi.map(k=>esc(stepT(k))).join(' · ')}${P.passi.every(k=>c.steps&&c.steps[k])?' (già fatto)':''}</small>`:''}`};
+  const righe=R.nuovi.map((f,i)=>{const g=spIndovina(c,f);return`<tr><td style="max-width:220px"><b style="word-break:break-all">${esc(f.name)}</b><br><small class="subtle">${esc(f.cart||'cartella principale')}</small></td><td><select name="sp_t_${i}" data-sp="${i}" style="max-width:230px">${[{v:'',l:'— decido dopo —'},{v:'_no',l:'Non è un documento del lavoro'},{v:'_altro',l:'Altro: collegalo col suo nome'},...T.map(t=>({v:t,l:t.charAt(0)+t.slice(1).toLowerCase()}))].map(o=>`<option value="${esc(o.v)}"${o.v===g?' selected':''}>${esc(o.l)}</option>`).join('')}</select></td><td id="sp_p_${i}" style="font-size:12px">${prev(f,g)}</td></tr>`}).join('');
+  openForm({title:'Metti in ordine la cartella del lavoro',okLabel:'Conferma',
+    intro:`Ho guardato solo dentro <b>${esc(c.sp.nome)}</b>. ${R.mancano.length?`Creo le sottocartelle che mancano: <b>${R.mancano.map(esc).join(', ')}</b>. `:''}${R.nuovi.length?`Per ogni file nuovo scegli che documento è (la proposta viene dal nome e dalla cartella): con "Conferma" lo rinomino col nome standard, lo sposto nella sottocartella giusta, lo collego ai Documenti della commessa e spunto il passaggio che lo chiede. I pagamenti non si toccano.`:''}`,
+    fields:[{k:'_h',type:'html',wide:true,html:R.nuovi.length?`<div class="table-wrap"><table><thead><tr><th>File</th><th>Che documento è</th><th>Cosa faccio</th></tr></thead><tbody>${righe}</tbody></table></div>`:''}],
+    onSave:()=>{const sc=[...document.querySelectorAll('#mf select[data-sp]')].map(s=>[+s.dataset.sp,s.value]);spOrdineEsegui(c,R,sc)}});
+  $('#mf').addEventListener('change',e=>{const s=e.target.closest('select[data-sp]');if(!s)return;const i=+s.dataset.sp;$('#sp_p_'+i).innerHTML=prev(R.nuovi[i],s.value)})}
+async function spOrdineEsegui(c,R,scelte){const err=[];let fatti=0,passi=0;const visti=(c.sp.visti=c.sp.visti||{});toast('Metto in ordine la cartella…');
+  for(const nome of R.mancano){try{const r=await m365('sharepoint_create_folder',{driveId:c.sp.driveId,parentItemId:c.sp.id,name:nome});const x=spJson(r)[0]||{};R.dirs[nome]={id:x.id||String(x.uri||'').split('/').pop(),name:nome}}catch(e){err.push(nome+': '+erroreMcp(e))}}
+  for(const [i,tp] of scelte){const f=R.nuovi[i];if(!tp)continue;if(tp==='_no'){visti[f.id]=1;continue}const P=spProposta(c,R,f,tp);if(!P)continue;
+    if(String(P.destId).startsWith('nuova:')){const d=R.dirs[P.dest];if(!d){err.push(f.name+': manca la cartella '+P.dest);continue}P.destId=d.id}
+    try{if(P.sposta)await m365('sharepoint_move_item',{driveId:f.driveId,itemId:f.id,destinationParentItemId:P.destId,...(P.rinomina?{newName:P.nome}:{})});
+      else if(P.rinomina)await m365('sharepoint_rename_item',{driveId:f.driveId,itemId:f.id,newName:P.nome});
+      (R.nomi[P.destId]=R.nomi[P.destId]||[]).push(P.nome.toUpperCase());const url=spUrl(c.sp.webUrl,[...P.path,P.nome]);(c.files=c.files||[]).push({nome:P.nome,tipo:tp==='_altro'?'File':tp,data:today(),url,spId:f.id,spUrl:url,daOneDrive:1});visti[f.id]=1;fatti++;
+      c.steps=c.steps||{};P.passi.forEach(k=>{if(!c.steps[k]){c.steps[k]=today();passi++;if(STEP_EVENTO[k])eventoCommessa(c,STEP_EVENTO[k])}});
+      delete SP.cache[f.dirId];delete SP.cache[P.destId]}catch(e){err.push(f.name+': '+erroreMcp(e))}}
+  delete SP.cache[c.sp.id];save();SP.scan[c.id]=null;spScanAvvia(c,true);render.keepScroll=true;render();
+  if(err.length)openForm({title:'Qualcosa non è andato',values:{},intro:`${fatti?`Sistemati ${fatti} file${passi?`, spuntati ${passi} passaggi`:''}. `:''}Non riuscito:<br>${err.map(esc).join('<br>')}<br><br>Se dice che manca il permesso, apri la pagina dentro Claude con Microsoft 365 collegato e accetta i permessi per rinominare e spostare i file.`,fields:[],onSave:()=>{}});
+  else toast(`Fatto: ${fatti} file sistemati${passi?`, ${passi} passaggi spuntati`:''}${R.mancano.length?`, ${R.mancano.length} sottocartelle create`:''}`)}
 function spPanel(c){const az=S.azienda||{};
   if(!MCP)return`<div class="panel"><div class="panel-head"><h2>Cartella del lavoro (OneDrive)</h2></div><div class="panel-body subtle">Il collegamento alle cartelle dei lavori su OneDrive funziona nella pagina aperta dentro Claude, con Microsoft 365 collegato.</div></div>`;
   if(!az.sp)return`<div class="panel"><div class="panel-head"><h2>Cartella del lavoro (OneDrive)</h2></div><div class="panel-body"><p class="subtle" style="margin-top:0">Collega una volta la cartella dove tenete tutti i lavori (es. Between Group › General › LAVORO): poi ogni commessa si aggancia alla sua sottocartella.</p><button class="primary small" data-act="spRoot">${ic('folder')}Collega la cartella dei lavori</button></div></div>`;
@@ -1853,7 +1913,7 @@ function spPanel(c){const az=S.azienda||{};
   const L=SP.cache[cur.id];if(!L)spLista(c.sp.driveId,cur.id);
   const head=`<div class="panel"><div class="panel-head"><h2>Cartella del lavoro (OneDrive)</h2><div class="actions"><a class="small" href="${urlCur}" target="_blank" rel="noopener" style="text-decoration:none"><button type="button" class="small">${ic('arrow')}Apri su OneDrive</button></a><label class="small" style="display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:9px;padding:7px 10px;cursor:pointer;font-weight:600;background:#fff">${ic('upload')}Carica qui<input type="file" multiple data-change="spUpload" data-id="${c.id}" data-dir="${cur.id}" style="display:none"></label><button class="small ghost" data-act="spAggiorna" data-id="${c.id}" data-dir="${cur.id}" title="Aggiorna">↻</button><button class="small ghost" data-act="spScollega" data-id="${c.id}">Scollega</button></div></div>`;
   const dirs=L&&L.items?L.items.filter(x=>x.dir):[],fl=L&&L.items?L.items.filter(x=>!x.dir):[];
-  return`${head}<div class="panel-body"><div class="sp-nav" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px"><span class="subtle"><button class="link" data-act="spVai" data-id="${c.id}" data-n="0">${esc(c.sp.nome)}</button>${pila.map((x,i)=>` › <button class="link" data-act="spVai" data-id="${c.id}" data-n="${i+1}">${esc(x.name)}</button>`).join('')}</span>
+  return`${head}<div class="panel-body">${spScanBox(c)}<div class="sp-nav" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px"><span class="subtle"><button class="link" data-act="spVai" data-id="${c.id}" data-n="0">${esc(c.sp.nome)}</button>${pila.map((x,i)=>` › <button class="link" data-act="spVai" data-id="${c.id}" data-n="${i+1}">${esc(x.name)}</button>`).join('')}</span>
   ${dirs.length?`<select class="sp-dir" data-change="spDir" data-id="${c.id}" style="width:auto;max-width:100%;padding:6px 8px;font-size:13px"><option value="">Apri una sottocartella (${dirs.length})</option>${dirs.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('')}</select>`:''}</div>
   ${!L||SP.loading[cur.id]?'<p class="subtle" style="margin:8px 0 0">Leggo la cartella…</p>':L.err?`<div class="error">${esc(L.err)}</div>`:!L.items.length?'<p class="subtle" style="margin:8px 0 0">Cartella vuota.</p>':fl.length?`<details class="sp-file" style="margin-top:8px"><summary style="cursor:pointer;font-size:13px;font-weight:600">File in questa cartella (${fl.length})</summary><div style="display:grid;gap:2px;margin-top:6px">${fl.map(x=>`<div style="display:flex;align-items:center;gap:8px;font-size:12px;padding:3px 6px;border-bottom:1px solid var(--line)">${ic('file')}<a style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" href="${spUrl(c.sp.webUrl,[...parti,x.name])}" target="_blank" rel="noopener" title="${esc(x.name)}">${esc(x.name)}</a><span class="subtle">${kb(x.size)}</span>${(c.files||[]).some(f=>f.spId===x.id)?'<span class="tag" title="Già nei Documenti della commessa">✓ nei Documenti</span>':`<button type="button" class="small ghost" data-act="spDocAgg" data-id="${c.id}" data-f="${esc(x.id)}" data-name="${esc(x.name)}" data-url="${esc(spUrl(c.sp.webUrl,[...parti,x.name]))}" title="Aggiunge il file ai Documenti della commessa (resta su OneDrive) e spunta il passaggio collegato">${ic('plus')}Documenti</button>`}</div>`).join('')}</div></details>`:'<p class="subtle" style="margin:8px 0 0;font-size:12px">Nessun file qui: scegli una sottocartella dal menu.</p>'}
   <p class="subtle" style="font-size:11px;margin:8px 0 0">File oltre 1 MB (presentazioni, DWG): mettili con "Apri su OneDrive".</p></div></div>`}
@@ -4316,6 +4376,7 @@ const A={
       onSave:o=>{(async()=>{try{toast('Creo la cartella…');const r=await m365('sharepoint_create_folder',{driveId:R.driveId,parentItemId:R.id,name:o.nome.trim()});const x=spJson(r)[0]||{};const id=x.id||(String(x.uri||'').split('/').pop());c.sp={driveId:R.driveId,id,nome:o.nome.trim(),webUrl:x.webUrl||R.webUrl+'/'+o.nome.trim()};save();
         if(o.sotto)for(const n of spSotto(c)){try{await m365('sharepoint_create_folder',{driveId:R.driveId,parentItemId:id,name:n})}catch(e){}}
         delete SP.cache[id];render.keepScroll=true;render();toast('Cartella creata su OneDrive')}catch(e){openForm({title:'Cartella non creata',values:{},intro:esc(erroreMcp(e)),fields:[],onSave:()=>{}})}})()}})},
+  spOrdine:d=>{const c=commessa(d.id);const R=SP.scan[c.id];if(d.apri&&R&&!R.loading&&!R.err){spOrdineForm(c);return}SP.scan[c.id]=null;spScanAvvia(c,true)},
   spApri:d=>{(ui.spDir=ui.spDir||{})[d.id]=[...(ui.spDir[d.id]||[]),{id:d.dir,name:d.name}];render.keepScroll=true;render()},
   spDocAgg:d=>{const c=commessa(d.id);const TIPI=[...new Set([...Object.values(STEP_DOC),...DOC_TIPI])];const N=String(d.name||'').toUpperCase().replace(/[_.\-]+/g,' ');
     const guess=TIPI.filter(t=>N.includes(t)).sort((a,b)=>b.length-a.length)[0]||'';

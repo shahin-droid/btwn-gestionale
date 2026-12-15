@@ -582,6 +582,16 @@ Per ogni richiesta:
   è limitato a 1 MB: i file più grandi si trascinano a mano nella cartella indicata.
 - Nell'interfaccia si dice **OneDrive** (non SharePoint): riquadro "Cartella del lavoro (OneDrive)". I file già nella
   cartella si portano nei Documenti con "+ Documenti" (`spDocAgg`: collegamento, nessuna copia, spunta il passaggio del tipo).
+- **Metti in ordine la cartella** (titolare 15/12/2026: cartelle e file organizzati e nominati correttamente sono la base). Aprendo la scheda
+  Documenti di una commessa collegata il gestionale controlla la cartella del lavoro (`spScan`, `SP.scan`, riquadro `spScanBox`): **solo dentro
+  la cartella della commessa** (principale + sottocartelle standard o con i nomi vecchi `ALIAS_CARTELLE`; un livello in più per 03_PROGETTO e
+  08_ORDINI per brand; `_ARCHIVIO` e cartelle sconosciute non si toccano). Trova le sottocartelle mancanti e i file nuovi (non collegati, non
+  già visti `c.sp.visti`; quelli caricati dal gestionale si riconoscono dal nome). "Metti in ordine" (`spOrdineForm`): per ogni file il tipo
+  proposto dal nome e dalla cartella (`spIndovina`), modificabile, oppure "decido dopo" / "non è un documento del lavoro" / "collegalo col suo
+  nome"; con Conferma (`spOrdineEsegui`) crea le sottocartelle, **rinomina** col nome standard (`nomeDoc`, + brand se nella sottocartella del
+  brand, " 2" se il nome c'è già) e **sposta** nella sottocartella giusta (`sharepoint_rename_item`, `sharepoint_move_item`), collega ai
+  Documenti (`daOneDrive`) e spunta i passaggi del tipo (`spPassiDi`). Mai rate. Da fare dopo: leggere il contenuto (conferme d'ordine, fatture)
+  e il controllo su tutte le commesse dalla Panoramica.
 
 ## Pubblicare il gestionale in un nuovo account (es. Claude Team BTWN)
 
@@ -592,7 +602,8 @@ Per ogni richiesta:
    - `db` con regola `{path:"", read:"interact", write:"interact"}` (archivio condiviso del team);
    - connettori **Microsoft 365** (outlook_create_draft, outlook_send_mail, outlook_email_search,
      outlook_create_event, outlook_calendar_search, get_me, read_resource, sharepoint_folder_search,
-     sharepoint_create_folder, sharepoint_upload_file) e **Fireflies** (fireflies_get_transcripts);
+     sharepoint_create_folder, sharepoint_upload_file, sharepoint_rename_item, sharepoint_move_item) e **Fireflies** (fireflies_get_transcripts);
+   - `sample` con `images: true`;
    - download di file.
    Poi la versione **prova** allo stesso modo, senza `db`.
 4. Il titolare apre l'ufficiale, fa "Importa backup" e la condivide con l'organizzazione (lo fa lui dal menu
@@ -704,7 +715,7 @@ Per ogni richiesta:
 
 - Gestione e configurazione della **nuova commessa B2B / cantiere**: Design Pack per appartamento fatto (26/11/2026);
   rate per acquirente fatte. Da capire con l'uso come gestire le revisioni della personalizzazione (rev. 2).
-- File messi a mano su OneDrive → riconosciuti dal gestionale per spuntare i passaggi (da fare).
+- File messi a mano su OneDrive: fatto "Metti in ordine la cartella" (15/12/2026); restano la lettura del contenuto e il controllo su tutte le commesse.
 - Pagamenti "una riga per rata": far validare al titolare dopo qualche settimana d'uso.
 - Varianti in cantiere (situazione C): prima versione fatta come cantiere con accordo quadro varianti (03/12/2026); to-do nel cruscotto per le unità da fare.
 - Ricaricare nel Team le skill (profilo BTWN, prontuari Lema/Flou/Gervasoni) se non ancora fatto.
