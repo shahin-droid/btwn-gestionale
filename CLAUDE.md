@@ -111,6 +111,12 @@ Per ogni richiesta:
   Home Book dei lavori (`hbScontoRiga`: importo, soglia, se è già nell'offerta); se non si fa, si mette 0.
 - **Pagina "Oggi"** (titolare 14/12/2026, in cima alla Panoramica, `oggiPanel`): In ritardo · Da fare entro oggi · Appuntamenti di oggi (anche Outlook) ·
   In attesa di altri, e il **memo veloce** (`memoVeloce`: scrivi e Invio = to-do tuo di oggi).
+- **Panoramica** (titolare 15/12/2026): Oggi · **Da fare** · Prossimi 14 giorni (appuntamenti del gestionale + Outlook); "Commesse attive" e
+  "Pipeline" solo all'amministratore. **"Da guardare" tolto** ("o devo fare qualcosa o non ha senso"): i controlli automatici di `alerts()` che chiedono
+  un'azione diventano attività (`avvisiAttivita`, dentro `mieAttivita`) con chi la fa (soldi, brand, fornitori = amministratore; il resto chi segue la
+  commessa) e una scadenza (`entro` sull'avviso, altrimenti oggi o ieri se grave); quelli solo informativi (`avvInfo`: documenti mancanti, segnalazioni
+  in attesa, merce a magazzino) restano nella commessa. **To-do e attività in una lista sola** (`daFarePanel`, id `attPanel`): passaggi delle commesse,
+  controlli e to-do a mano (con la casella), "Più avanti", to-do dati ai colleghi a tendina. Conteggio "in ritardo" uguale ovunque (`nRitardo`).
 - **Primo filtro B2B o B2C** (titolare 14/12/2026): nell'elenco Commesse "Tutti · B2C · privati · B2B · promotori" (`ui.filtroTipo`, ricordato per
   persona); nella nuova commessa la prima scelta è "B2C · Cliente privato" o "B2B · Promotore".
 - **Le tue attività** (cruscotto, `mieAttivita`): di base solo quelle entro `ORIZZONTE` (5 gg) e le scadute; il pulsante "Mostra anche quelle
