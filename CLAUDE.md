@@ -103,7 +103,7 @@ Per ogni richiesta:
   responsabile delle varianti: `respVarB` = chi segue la commessa (migrazione all'apertura).
   Con le varianti gli **impianti** stanno nel lavoro Varianti e li segue chi fa le varianti (confermato dal titolare 14/12/2026); senza varianti stanno negli Arredi.
 - **Fasi arredo B2C nel percorso vero** (titolare 14/12/2026, solo nomi: gli id restano): Presentazione · offerta di massima → **Offerta di massima
-  firmata · acconto 20%** (`firma`, `acconto`) → **Impianti per l'arredo** (dopo l'acconto, prima del rilievo; campo "servono all'impresa entro"
+  firmata** (`firma`, `acconto`; titolare 16/12/2026: nei nomi delle fasi niente pagamenti, stanno in Pagamenti) → **Impianti per l'arredo** (dopo l'acconto, prima del rilievo; campo "servono all'impresa entro"
   sulla riga `impianti` = `c.impEntro`: i promemoria scadono 4/2/0 gg prima per `imp_fatto`/`imp_prog`/`impianti`, `IMP_GG`, in `mk`) → Rilievo →
   **Offerta definitiva (post rilievo)** → Ordine (rata 60% del definitivo − acconto) → Merce in magazzino (saldo prima dell'uscita) → Consegna.
   **Montaggio** (titolare 14/12/2026): il preventivo della squadra si chiede col progetto completo, quando il cliente dice sì all'offerta di massima
