@@ -48,6 +48,9 @@ Per ogni richiesta:
   ci deve sempre essere il caricamento del file (PDF, XML, Excel, foto) con lettura automatica dei dati, da controllare prima di salvare; mai solo
   campi da scrivere a mano. Per le fatture c'è `leggiUnaFattura` (XML/p7m → PDF noti → parole chiave → Claude con `sample`).
 - **Nomi dei clienti sempre in MAIUSCOLO.**
+- **Maiuscole sistemate da sole** (titolare 16/12/2026, `capIndirizzo`, `capNota`, ascoltatore `change` in cattura): uscendo da un campo, gli indirizzi
+  (via, città, luogo, immobile…) diventano "Via Guerzoni 33, Milano" (di/del/della… minuscoli, sigle provincia e numeri romani maiuscoli), i nomi dei
+  clienti MAIUSCOLO, le note con la maiuscola a inizio frase (il resto non si tocca).
 - **Commesse dei clienti di cantiere** (titolare 04/12/2026): nome = sigla del cantiere + unità + cliente, es. "TGO 10.05.25 · ROSSI MARIO",
   "OIKOS B32 · ROSSI" (`nomeCantNuovo`, le commesse vecchie si rinominano da sole all'apertura; anche `aqCrea` e "+ Cliente segnalato").
 - Le opzioni escluse o non pertinenti sono **in grigio o nascoste**, mai cliccabili a vuoto.
