@@ -79,8 +79,7 @@ Per ogni richiesta:
 
 ### Workflow
 - **Vista nuova della commessa** (semplificazione tappa 1, titolare 11/12/2026): nella scheda Workflow interruttore **Vista nuova / Vista classica**
-  (`vistaNuova`, `uiSet({vista})`, per persona; di base nuova; si torna indietro quando si vuole). Vista nuova (`vnView`): riga **Regole del gioco**
-  (`vnRegole`, modello `vnModello`), quattro **spie** (`vnSpie`: soldi, documenti non caricati, chi segue, scadenza/prossima data), scheda **Adesso**
+  (`vistaNuova`, `uiSet({vista})`, per persona; di base nuova; si torna indietro quando si vuole). Vista nuova (`vnView`): (riga **Regole del gioco** `vnRegole` tolta dalla commessa il 16/12/2026: le regole stanno in Configura), quattro **spie** (`vnSpie`: soldi, documenti non caricati, chi segue, scadenza/prossima data), scheda **Adesso**
   (`vnAttivita`: le attività della commessa che non sono attese, max 3, ognuna con spunta, un'azione, Rimanda, "Altro…" = apre il percorso sul
   passaggio `vnVai`), **In attesa di altri** (`VN_ATTESA`: firme del cliente, squadra, brand, merce, conferme), **Percorso** in 5 macro-fasi (`VN_MACRO`)
   + binario varianti, chiuso; "Vedi tutto il percorso" (`ui.vnPerc`) apre il workflow di sempre. In vista nuova barra delle fasi e "Assegnate a parte"

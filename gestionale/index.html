@@ -1375,7 +1375,7 @@ function vnLavori(c,wfDone,wfTot){const W=wfFor(c);const cur=c.fase-1;const st=l
 function vnView(c,wfDone,wfTot){const L=vnAttivita(c);const ora=L.filter(a=>!a.attesa),att=L.filter(a=>a.attesa);const top=ora.slice(0,3);
   const now=`<div class="vn-now"><div class="vn-k">ADESSO</div>${top.length?top.map(a=>vnRiga(c,a)).join(''):`<div style="padding:8px 0;font-size:15px">${c.stato==='Attiva'?'Niente da fare adesso su questa commessa.':'Commessa '+esc(String(c.stato).toLowerCase())+': nessuna attività.'}</div>`}${ora.length>3?`<div class="subtle" style="font-size:13px;padding-top:6px">E altre ${ora.length-3} cose più avanti: le trovi nel percorso.</div>`:''}</div>`;
   const wait=`<div class="vn-box"><b>In attesa di altri:</b> ${att.length?att.map(a=>`<div class="vn-wait"><span style="flex:1">${esc(a.t)} <span class="subtle" style="font-size:12px">· ${esc(vnScad(a))}</span></span>${a.k&&STEP_DOC[a.k]?stepDocHtml(c,a.k):a.k&&STEP_AZIONE[a.k]?azioneBtn(c,a.k):''}<button class="small ghost" data-act="vnVai" data-id="${c.id}" data-k="${esc(a.k||'')}">Sollecita…</button></div>`).join(''):'niente.'}</div>`;
-  return vnRegole(c)+vnSpie(c,L)+now+wait+(c.tipo==='Privato'?vnLavori(c,wfDone,wfTot):vnPercorso(c,wfDone,wfTot))}
+  return vnSpie(c,L)+now+wait+(c.tipo==='Privato'?vnLavori(c,wfDone,wfTot):vnPercorso(c,wfDone,wfTot))}
 function vCommessa(r){
   const c=commessa(r.id);if(!c)return empty('folder','Commessa non trovata','',`<button data-act="nav" data-h="#/commesse">Torna alle commesse</button>`);
   const tab=r.tab||'panoramica', cl=cliente(c.clienteId), n=commessaNumeri(c);
