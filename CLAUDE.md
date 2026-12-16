@@ -617,7 +617,7 @@ Per ogni richiesta:
 ### File e cartelle
 - Contratti del tronco (titolare 16/12/2026): **CONTRATTO HOME BOOK** e **CONTRATTO VARIANTI** (+ FIRMATO); il tipo CONTRATTO INCARICO non si usa più.
 - Nomi dei documenti (`prefissoDoc`, deciso il 25/11/2026): privato **`COGNOME_TIPO`** (mai la città o la via
-  dell'anagrafica); cliente di un cantiere **`SIGLA CANTIERE_UNITÀ_COGNOME_TIPO`** (`c.siglaCantiere`, `c.unitaApt`,
+  dell'anagrafica); un privato con il solo campo "cantiere" (indirizzo dei lavori) resta COGNOME_TIPO (`rilCant`, titolare 16/12/2026); cliente di un cantiere **`SIGLA CANTIERE_UNITÀ_COGNOME_TIPO`** (`c.siglaCantiere`, `c.unitaApt`,
   nella sezione "Cantiere di provenienza" della commessa). B2B: codice commessa_TIPO.
 - **Formato cartelle BTWN** (lavori nuovi, deciso il 24/11/2026), in SharePoint › General › LAVORO:
   cartella `VIA E CIVICO_COGNOME CLIENTE` (cantieri: `CANTIERE/APT_COGNOME`), sottocartelle `SP_SOTTO`:
@@ -629,6 +629,8 @@ Per ogni richiesta:
   è limitato a 1 MB: i file più grandi si trascinano a mano nella cartella indicata.
 - Nell'interfaccia si dice **OneDrive** (non SharePoint): riquadro "Cartella del lavoro (OneDrive)". I file già nella
   cartella si portano nei Documenti con "+ Documenti" (`spDocAgg`: collegamento, nessuna copia, spunta il passaggio del tipo).
+- **Scheda Documenti** (titolare 16/12/2026): in cima l'elenco dei file a tutta larghezza, una riga per file (nome cliccabile, tipo modificabile, data,
+  **Dove**: OneDrive / solo qui con "Copia su OneDrive" `A.spCopiaFile` / non disponibile = file rimasto nel browser di chi l'ha caricato), poi i documenti mancanti, poi la cartella OneDrive.
 - **Metti in ordine la cartella** (titolare 15/12/2026: cartelle e file organizzati e nominati correttamente sono la base). Aprendo la scheda
   Documenti di una commessa collegata il gestionale controlla la cartella del lavoro (`spScan`, `SP.scan`, riquadro `spScanBox`): **solo dentro
   la cartella della commessa** (principale + sottocartelle standard o con i nomi vecchi `ALIAS_CARTELLE`; un livello in più per 03_PROGETTO e
