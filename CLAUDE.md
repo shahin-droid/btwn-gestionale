@@ -520,6 +520,8 @@ Per ogni richiesta:
   su tutti gli appartamenti, anche quelli creati dopo (`rilDaMaster`). Un appartamento può avere una data propria
   (`c.rilevabile.proprio`, "Solo questo appartamento") e tornare alla data del cantiere. Il to-do "casa rilevabile?"
   non scade prima della data prevista. Primo uso: cantiere Blossom (rilevabile dal 10/01/2027).
+  Vale solo per i clienti veri di un cantiere (`rilCant`: cantiere collegato, sigla del cantiere o almeno 2 commesse con la stessa sigla): un privato
+  con il solo campo "cantiere" (indirizzo dei lavori) non vede nulla del cantiere nel rilievo (titolare 16/12/2026, Pedrali).
 
 ### Banca
 - Estratto conto (PDF Banco BPM, CSV dell'home banking o **Excel .xlsx**: Banco BPM "Saldo e Movimenti" non dà il CSV) caricato
