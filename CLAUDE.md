@@ -197,7 +197,7 @@ Per ogni richiesta:
   Design Pack · Leve commerciali · Marketing · Altri servizi), dal trigger e dalla commessa (hb, varianti, `mk`, unità/Design Pack, privato o
   fornitura = Arredi, fee proprietà AQ = Varianti), oppure scelto a mano nella rata (`r.lavoro`). In Pagamenti un riquadro per lavoro
   (`rateLavori`, `lavoroRateBox`: sotto il titolo "N rate da incassare" e l'elenco di cosa manca, rata per rata, con quando si paga, in rosso se in ritardo, titolare 16/12/2026; valore, fatturato, incassato, da incassare, prossima rata, "Manca un pagamento" del solo lavoro); in cima il
-  totale della commessa. **Home Book e varianti si pagano alla firma del loro contratto** (il servizio si paga prima, poi ci si attiva); la fee
+  totale della commessa. Colori dello stato della rata (titolare 16/12/2026): **Da emettere rosso**, Da incassare arancione (rosso se in ritardo), **Incassata verde**. **Home Book e varianti si pagano alla firma del loro contratto** (il servizio si paga prima, poi ci si attiva); la fee
   varianti del privato è cifra o % decisa caso per caso. Con l'incarico unico restano **due rate** (Home Book e varianti), anche in un'unica fattura.
   La **fee di segnalazione** è un costo della commessa: nel riquadro Arredi (`segnCosto`), con il pannello sotto.
 
