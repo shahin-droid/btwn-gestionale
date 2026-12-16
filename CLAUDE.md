@@ -124,10 +124,12 @@ Per ogni richiesta:
 - **Documenti mancanti fin qui** (titolare 16/12/2026, al posto della lista di controllo fissa): passaggi già fatti che chiedevano un documento
   non caricato (`docMancanti`, stessa regola della spia Documenti della vista nuova). Etichetta rossa "Mancano N documenti" negli elenchi delle
   commesse accanto a "Manca un pagamento" (`docBadge`, solo Attiva/Chiusa) e riquadro in cima alla scheda Documenti (`docMancantiBox`).
-  Il tipo del file vale anche se è un equivalente (`DOC_VALE`, `docTipiOk`, titolare 16/12/2026 caso Pedrali): contratto Home Book come incarico,
-  accordo o contratto Home Book; la copia firmata vale anche per "inviato"; il contratto d'incarico vale per l'accordo varianti; la planimetria DWG vale anche per le planimetrie chieste dalle varianti del privato (`var_esecutivi`). Ogni voce del
-  riquadro ha **Carica** (`stepDoc`), **Collega** un file già caricato (`formDocCollega`: lo lega al passaggio, `f.step`, e ne cambia il tipo) e
-  **Non serve** (`formDocNoServe`, `c.docNo[k]` = {il, da, nota}). Il documento del passaggio `firma` è OFFERTA DI MASSIMA FIRMATA.
+  **Contano solo 7 documenti** (titolare 16/12/2026, `DOC_OBBL`): CONTRATTO HOME BOOK FIRMATO (`hb_firma`), CONTRATTO VARIANTI FIRMATO
+  (`var_accordo`), PREVENTIVO DI MASSIMA FIRMATO (`firma`), PREVENTIVO DEFINITIVO FIRMATO post rilievo (`ril_rifirma`), PLANIMETRIA DWG (`dwg`),
+  PREVENTIVO IMPRESA (`var_prev`), SCHEMA IMPIANTI STATO PROGETTO (`imp_prog`). **Niente più "contratto incarico"** come tipo (anche con l'incarico
+  unico si caricano contratto Home Book e contratto varianti; i file vecchi CONTRATTO INCARICO / ACCORDO … restano validi, `DOC_VALE`, `docTipiOk`).
+  Ogni voce del riquadro ha **Carica** (`stepDoc`), **Collega** un file già caricato (`formDocCollega`: `f.step`, cambia il tipo) e **Non serve**
+  (`formDocNoServe`, `c.docNo[k]` = {il, da, nota}). Tolta la migrazione che cambiava CONTRATTO HOME BOOK in CONTRATTO INCARICO.
 - **Primo filtro B2B o B2C** (titolare 14/12/2026): nell'elenco Commesse "Tutti · B2C · privati · B2B · promotori" (`ui.filtroTipo`, ricordato per
   persona); nella nuova commessa la prima scelta è "B2C · Cliente privato" o "B2B · Promotore".
 - **Le tue attività** (cruscotto, `mieAttivita`): di base solo quelle entro `ORIZZONTE` (5 gg) e le scadute; il pulsante "Mostra anche quelle
@@ -446,8 +448,8 @@ Per ogni richiesta:
   (`c.contratti`: '' = incarico unico, 'separati'). Con 'separati' la fase `homebook` si chiama "Incarichi BTWN" e ha per ogni servizio
   contratto, firma e incasso: Home Book `hb_invio/hb_firma/hb_pagato` (rata `hb`), varianti `var_acc_invio/var_accordo/var_pagato`
   (rata `varianti`, `pagTr(k,c)`). Il contratto arredi resta sempre a parte.
-  Documenti (titolare 03/12/2026): con 'separati' i passaggi Home Book chiedono **ACCORDO HOME BOOK** / **ACCORDO HOME BOOK FIRMATO**
-  (`docStep`, cartella 00_INCARICO); le varianti ACCORDO VARIANTI / FIRMATO. Caricando un documento con il tipo scelto in Documenti
+  Documenti (titolare 16/12/2026, sostituisce 03/12): i passaggi Home Book chiedono **CONTRATTO HOME BOOK** / **FIRMATO**
+  (cartella 00_INCARICO); le varianti CONTRATTO VARIANTI / FIRMATO, con incarico unico o separati. Caricando un documento con il tipo scelto in Documenti
   si spunta da solo il passaggio che lo chiede (`uploadDocs`).
 - **DWG nel privato**: spesso non c'è sviluppatore né impresa. Fonte da scegliere: cliente, architetto
   del cliente, impresa, studio di progettazione, oppure **non esiste → rilievo dello stato di fatto**.
@@ -592,7 +594,7 @@ Per ogni richiesta:
   "carica l'Excel delle fatture da Fattura SMART" e "carica il CSV della banca".
 
 ### File e cartelle
-- Contratto del tronco: tipo documento **CONTRATTO INCARICO** (firmato: CONTRATTO INCARICO FIRMATO); comprende i servizi scelti.
+- Contratti del tronco (titolare 16/12/2026): **CONTRATTO HOME BOOK** e **CONTRATTO VARIANTI** (+ FIRMATO); il tipo CONTRATTO INCARICO non si usa più.
 - Nomi dei documenti (`prefissoDoc`, deciso il 25/11/2026): privato **`COGNOME_TIPO`** (mai la città o la via
   dell'anagrafica); cliente di un cantiere **`SIGLA CANTIERE_UNITÀ_COGNOME_TIPO`** (`c.siglaCantiere`, `c.unitaApt`,
   nella sezione "Cantiere di provenienza" della commessa). B2B: codice commessa_TIPO.
