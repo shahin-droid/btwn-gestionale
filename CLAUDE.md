@@ -192,6 +192,7 @@ Per ogni richiesta:
   (`trigFornitura`, `TRIG_STEP`, wrapper di `wfSteps`): niente "Acconto alla firma" e "Saldo", all'ordine "Fattura unica di tutta la merce".
 - **Fatture e verifica incassi vanno all'amministratore** (passaggi `hb_fatt`, `hb_pagato`,
   `var_fatt`, `var_pagato` assegnati via `respStep`); si possono passare a un collega.
+- **Anche le fatture di acconto, ordine e saldo** (`fatt_acconto`, `acc2_rich`, `saldo_rich`) e i loro incassi vanno all'amministratore (titolare 16/12/2026); nel riquadro del lavoro in Pagamenti ogni rata mancante dice chi la fa (`chiRata`: "fattura: …" o "incasso: …").
 - La fee varianti è legata al binario varianti, l'Home Book alla fase Home Book.
 - **Rate per lavoro** (titolare 15/12/2026): ogni rata appartiene a un lavoro (`lavoroRata`, `LAVORI_RATA`: Home Book · Varianti · Arredi ·
   Design Pack · Leve commerciali · Marketing · Altri servizi), dal trigger e dalla commessa (hb, varianti, `mk`, unità/Design Pack, privato o
