@@ -506,7 +506,11 @@ Per ogni richiesta:
   creando la commessa, campo "Data indicativa del rilievo") → `ril_pronto` "Conferma la data del rilievo" (to-do da 7 gg prima, pulsante
   "Confermata" `rilConferma`, "Slitta: cambia la data") → `ril_app` fissa il giorno in cui vai a fare il rilievo (appuntamento, "Cambia la data") →
   `ril_uscita` rilievo fatto, caricalo. **Casa rilevabile**: subito `ril_app` (to-do da quando si sceglie, `c.rilievoDal`) → `ril_uscita`.
-  **Procedura speciale**: i passaggi della procedura speciale. Chi ha dato la data (impresa, cliente…) e la data del cantiere nel form `A.rilevabile`.
+  **Procedura speciale**: i passaggi della procedura speciale.
+  **Riquadro "Adesso · passo N di 4"** in cima alla fase (titolare 16/12/2026, `rilAdesso`): una frase e un pulsante per volta (scrivi la data indicativa →
+  È confermata / Slitta → Fissa il rilievo → Rilievo fatto: carica / **Non era rilevabile**). "Non era rilevabile" (`A.rilNonRil`): siamo andati ma non si
+  poteva rilevare → nuova data indicativa, si tolgono conferma, giorno fissato (anche dall'Agenda) e rinvio, si riparte dalla conferma. Sulle righe già
+  fatte niente pulsanti (stanno nel riquadro); con il sopralluogo insieme alle varianti `var_pronto` non rispunta `ril_pronto` se la data è da confermare. Chi ha dato la data (impresa, cliente…) e la data del cantiere nel form `A.rilevabile`.
 - **Fase Post rilievo** separata (titolare 04/12/2026, `postrilievo` dopo `rilievo`): riquadro "Cruscotto post-rilievo · rev. N" (`diffRilievoBox`)
   e i passaggi riprogetta/listini (`ril_adegua`), salva il cruscotto (`ril_diff`), offerta post-rilievo firmata (`ril_rifirma`); con procedura
   speciale sono facoltativi. Le commesse già oltre il rilievo scalano di una fase una volta sola (`migraPR`, `c.wfpr`, chiamata anche in `avanzaAuto`).
