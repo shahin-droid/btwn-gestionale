@@ -124,7 +124,8 @@ Per ogni richiesta:
   Home Book dei lavori (`hbScontoRiga`: importo, soglia, se è già nell'offerta); se non si fa, si mette 0.
 - **Pagina "Oggi"** (titolare 14/12/2026, in cima alla Panoramica, `oggiPanel`): In ritardo · Da fare entro oggi · Appuntamenti di oggi (anche Outlook) ·
   In attesa di altri, e il **memo veloce** (`memoVeloce`: scrivi e Invio = to-do tuo di oggi).
-- **Panoramica** (titolare 15/12/2026): Oggi · **Da fare** · Prossimi 14 giorni (appuntamenti del gestionale + Outlook); "Commesse attive" e
+- **Cruscotto** (titolare 16/12/2026: la voce del menu a sinistra si chiama Cruscotto, non più Panoramica, perché "Panoramica" è la scheda dentro la commessa; nel codice resta `dashboard`).
+- **Panoramica** (= Cruscotto, titolare 15/12/2026): Oggi · **Da fare** · Prossimi 14 giorni (appuntamenti del gestionale + Outlook); "Commesse attive" e
   "Pipeline" solo all'amministratore. **"Da guardare" tolto** ("o devo fare qualcosa o non ha senso"): i controlli automatici di `alerts()` che chiedono
   un'azione diventano attività (`avvisiAttivita`, dentro `mieAttivita`) con chi la fa (soldi, brand, fornitori = amministratore; il resto chi segue la
   commessa) e una scadenza (`entro` sull'avviso, altrimenti oggi o ieri se grave); quelli solo informativi (`avvInfo`: documenti mancanti, segnalazioni
