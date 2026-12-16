@@ -164,7 +164,7 @@ const conArr=c=>{const sv=c&&c.servizi;return!sv||!sv.length||sv.some(x=>x==='In
 const WF_PRIVATO_OLD=[1,1,2,3,3,3,4,4,4,5,5,6,7,8,9,10,11,12,13,14,15];
 const WF_P15_TO_16=f=>f<=1?1:f+1;
 const RILIEVO_STEPS={
-  attesa:[['ril_rich',"Data indicativa del possibile rilievo (chiedi all'impresa o al cliente quando finiscono i lavori)"],['ril_pronto',"Conferma la data del rilievo"],['ril_app',"Fissa il giorno in cui vai a fare il rilievo"],['ril_uscita',"Rilievo fatto: caricalo"]],
+  attesa:[['ril_rich',"Data indicativa del possibile rilievo"],['ril_pronto',"Conferma la data del rilievo"],['ril_app',"Fissa il giorno in cui vai a fare il rilievo"],['ril_uscita',"Rilievo fatto: caricalo"]],
   rilevabile:[['ril_app',"Fissa il giorno in cui vai a fare il rilievo"],['ril_uscita',"Rilievo fatto: caricalo"]],
   speciale:[['sp_disegni',"Casa non rilevabile: invia al cliente i disegni tecnici"],['sp_obbligo',"Carica la dichiarazione firmata: il cliente si obbliga in solido a far rispettare i disegni"],['sp_spese',"Fai accettare per iscritto che, se la merce non ci sta, le spese sono a carico del cliente"]]
 };
