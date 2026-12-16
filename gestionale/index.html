@@ -597,7 +597,7 @@ function render(){
   const crumbs={richieste:'Richieste',cantiere:'Cantiere',vendite:'Preventivi e ordini',dashboard:'Panoramica',commesse:'Commesse',commessa:'Commesse',clienti:'Clienti',agenda:'Agenda',economia:'Economia',fornitori:'Brand e sconti',impostazioni:'Impostazioni'};
   const ae=document.activeElement, fk=ae&&ae.dataset&&ae.dataset.r&&ae.dataset.f?[ae.dataset.r,ae.dataset.f]:null;
   const u=me();let nAl=0;try{nAl=mieAttivita(u.id,false).filter(a=>daysTo(a.entro)<=0).length+S.todo.filter(t=>t.a===u.id&&t.stato!=='Fatto'&&t.scadenza&&daysTo(t.scadenza)<=0).length}catch(e){}
-  let sub='';if(r.view==='commessa'){const c=commessa(r.id);sub=c?' / <b>'+esc(c.nome)+'</b>':''}
+  let sub='';/* dentro la commessa il nome sta solo nell'intestazione, non due volte (titolare 16/12/2026) */
   if(r.view==='fornitore'){const f=byId('fornitori',r.id);sub=f?' / <b>'+esc(f.nome)+'</b>':''}
   if(r.view==='verbale'){const c=commessa(r.id);sub=c?` / <a href="#/commessa/${c.id}/workflow" style="color:inherit">${esc(c.nome)}</a> / <b>Verbale</b>`:''}
   if(r.view==='postrilievo'){const c=commessa(r.id);sub=c?` / <a href="#/commessa/${c.id}/preventivi" style="color:inherit">${esc(c.nome)}</a> / <b>Cruscotto post-rilievo</b>`:''}
