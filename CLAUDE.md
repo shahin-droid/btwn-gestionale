@@ -522,6 +522,7 @@ Per ogni richiesta:
   `ril_uscita` carica + **"Non era rilevabile"** (`A.rilNonRil`, dopo che il rilievo è fissato): siamo andati ma non si poteva rilevare → nuova data
   indicativa, si tolgono conferma, giorno fissato (anche dall'Agenda) e rinvio, si riparte dalla conferma. Sulle righe già fatte niente pulsanti;
   con il sopralluogo insieme alle varianti `var_pronto` non rispunta `ril_pronto` se la data è da confermare. Chi ha dato la data (impresa, cliente…) e la data del cantiere nel form `A.rilevabile`.
+- **La rev. post rilievo nasce solo a rilievo fatto** (titolare 16/12/2026, `offRilievo`): prima di `ril_uscita` (tranne procedura speciale) il cruscotto non crea la copia dell'offerta firmata; fino ad allora l'offerta attiva è la rev. 1 di massima.
 - **Fase Post rilievo** separata (titolare 04/12/2026, `postrilievo` dopo `rilievo`): riquadro "Cruscotto post-rilievo · rev. N" (`diffRilievoBox`)
   e i passaggi riprogetta/listini (`ril_adegua`), salva il cruscotto (`ril_diff`), offerta post-rilievo firmata (`ril_rifirma`); con procedura
   speciale sono facoltativi. Le commesse già oltre il rilievo scalano di una fase una volta sola (`migraPR`, `c.wfpr`, chiamata anche in `avanzaAuto`).
