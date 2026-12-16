@@ -105,6 +105,13 @@ Per ogni richiesta:
   'esecutivi' (fino agli esecutivi di cantiere: `varWF` toglie i passaggi di cantiere `AQ_CANTIERE`, anche dalle attività). Commesse AQ senza
   responsabile delle varianti: `respVarB` = chi segue la commessa (migrazione all'apertura).
   Con le varianti gli **impianti** stanno nel lavoro Varianti e li segue chi fa le varianti (confermato dal titolare 14/12/2026); senza varianti stanno negli Arredi.
+- **Lista unica del percorso** (titolare 16/12/2026, privato con varianti e arredo, non AQ; `workflowView`, `LU`): niente binari affiancati.
+  Le fasi in ordine di tempo, con i passaggi delle varianti al loro posto: "Varianti · brief" dopo il brief, **"Impianti e varianti"** (impianti,
+  preventivo dell'impresa, presentazione, firma, invio al cantiere: con l'accordo varianti li gestiamo noi) dopo l'offerta di massima firmata e
+  **"Verifica impianti in cantiere"** dopo il rilievo (si fa con il rilievo: se ci sono difformità il progetto arredi si aggiorna solo quando il cantiere
+  conferma che le sistema). Uniche due parti che vanno avanti insieme: progetto/offerta arredi e impianti. Su ogni passaggio chi lo fa (`chiStep`:
+  `respStep`, altrimenti chi segue la fase o il binario) e in cima "Tutti / Solo i miei" (`ui.wfMiei`). I binari restano come regola di assegnazione.
+  Le conferme "Con il cliente" vuote sono una riga sola. Prova approvata: artifact "Lista unica commessa".
 - **Fasi arredo B2C nel percorso vero** (titolare 14/12/2026, solo nomi: gli id restano): Presentazione · offerta di massima → **Offerta di massima
   firmata** (`firma`, `acconto`; titolare 16/12/2026: nei nomi delle fasi niente pagamenti, stanno in Pagamenti) → **Impianti per l'arredo** (dopo l'acconto, prima del rilievo; campo "servono all'impresa entro"
   sulla riga `impianti` = `c.impEntro`: i promemoria scadono 4/2/0 gg prima per `imp_fatto`/`imp_prog`/`impianti`, `IMP_GG`, in `mk`) → Rilievo →
