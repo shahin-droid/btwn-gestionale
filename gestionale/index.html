@@ -2669,7 +2669,7 @@ const baseMont=p=>(p.righe||[]).filter(x=>!x.esclusa&&!x.voucher&&!x.montPerc&&!
    r.listino = listino ufficiale (costo, sconto cliente, offerta); r.listinoCli = listino mostrato al cliente, solo per il totale di listino e
    lo sconto che vede: l'offerta non cambia */
 const listCli=r=>r.listinoCli!=null&&r.listinoCli!==''&&!r.montPerc?+r.listinoCli:null;
-function rigaCalc(r,p){if(r.esclusa)return{L:0,costo:0,offerta:0,marg:0,qRiv:0,Luff:0};const q=(r.qta===''||r.qta==null?1:+r.qta);const Lu=r.montPerc?baseMont(p)*(+r.montPerc)/100:q*(+r.listino||0);const lc=listCli(r);const L=lc!=null?q*lc:Lu;const costo=Lu*(1-pct(r.scAcq));const offerta=Lu*(1-pct(r.scCli));const lordo=offerta-costo;let marg=lordo;
+function rigaCalc(r,p){if(r.esclusa)return{L:0,costo:0,offerta:0,marg:0,qRiv:0,Luff:0};const q=(r.qta===''||r.qta==null?1:+r.qta);const Lu=r.montPerc?baseMont(p)*(+r.montPerc)/100:q*(+r.listino||0);const lc=listCli(r);const L=r.interna?0:lc!=null?q*lc:Lu;/* le righe di costo interno (es. progettazione esterna) non entrano nel listino */const costo=Lu*(1-pct(r.scAcq));const offerta=Lu*(1-pct(r.scCli));const lordo=offerta-costo;let marg=lordo;
   if(p.rivenditore){if(!isServizio(r)&&(p.quotaRivSu!=='sua'||r.acquista==='Partner'))marg=lordo*(100-quotaRivP(p))/100}
   else if(r.acquista==='Partner')marg=lordo*(p.quotaPartner==null?50:+p.quotaPartner)/100;
   return{L,Luff:Lu,costo,offerta,marg,lordo,qRiv:lordo-marg}}
