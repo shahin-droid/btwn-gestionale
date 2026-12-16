@@ -83,9 +83,9 @@ Per ogni richiesta:
   in alto sono nascoste (`vn-hide`). Nessun dato cambia: è solo un altro modo di mostrare la commessa.
 - **Lavori affiancati** (titolare 14/12/2026, commesse private): nella vista nuova al posto delle 5 macro-fasi c'è **Partenza comune**
   (`LV_START`: Contatto · Contratti dei servizi · Brief e documenti) e un riquadro per **lavoro** (`vnLavori`): Varianti (binario, passaggio attuale),
-  Home Book (contratto, fee, presentazione), **Arredi** nelle fasi `LV_ARR` (Progetto e preventivo · Offerta di massima 💶 firma + acconto 20% ·
+  Home Book (contratto, fee, presentazione), **Arredi** nelle fasi `LV_ARR` (Progetto e preventivo · Presentazione · offerta di massima · Offerta di massima firmata 💶 acconto 20%, con il preventivo di montaggio ·
   Impianti per l'arredo · Rilievo e offerta definitiva · Ordine merce 💶 40% · Saldo e consegna 💶 saldo prima dell'uscita · Chiusura), ognuno con chi
-  lo segue (`lvChi`, se manca il responsabile del binario quelli della commessa) e le sue rate (`lvRate`). Solo vista: le fasi di `WF_PRIVATO` restano.
+  lo segue (`lvChi`, se manca il responsabile del binario quelli della commessa) e le sue rate (`lvRate`). Solo vista: le fasi di `WF_PRIVATO` restano. Ogni riga dei lavori si apre con un clic e mostra i suoi passaggi (`lvPassi`, ✓ e data; titolare 16/12/2026).
   TGO senza arredo: "Arredi non attivo, si può proporre più avanti". B2B: restano le 5 macro-fasi.
   **Lavoro Varianti** (titolare 14/12/2026): in cima il modo, "Scelte dal cliente" (privati, OIKOS, Blossom) o "Per incarico della proprietà"
   (TGO: accordo quadro, fee acquirente e proprietà, perimetro); fasi `LV_VAR` (Brief · Progetto e costi 💶 serve la fee incassata · Firma del cliente ·
