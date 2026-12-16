@@ -216,8 +216,8 @@ Per ogni richiesta:
 - Dopo il rilievo: cruscotto semplice (`#/postrilievo/<id>`), differenziale calcolato dal preventivo,
   non avanti e indietro con il workflow.
 - **Listino al cliente** (titolare 16/12/2026, quando al cliente si mostra un listino più alto di quello ufficiale): sotto il listino della riga
-  la casella "al cliente" (`r.listinoCli`, `listCli`; vuota = uguale). In `rigaCalc` costo, sconto cliente e offerta dal listino ufficiale (`Luff`), come
-  nell'Excel del titolare; il listino al cliente cambia solo il totale di listino mostrato (`L`) e lo sconto che il cliente vede (nota "vede −x%").
+  la casella "al cliente" (`r.listinoCli`, `listCli`; vuota = uguale). In `rigaCalc` costo e margine dal listino ufficiale (`Luff`); sconto cliente,
+  offerta e totali mostrati (`L`) dal listino al cliente (= listino caricato, come le celle arancioni dell'Excel); `scMaxMargine` ne tiene conto.
   `SIG` (firma modificata) guarda listino mostrato e offerta, non lo sconto d'acquisto. Nota arancione "al cliente +X" sulla riga, card "Listino al cliente"
   con l'ufficiale sotto (solo amministratore). Offerta e PDF mostrano solo il listino al cliente.
 - Campo "Oggetto" con menu (cucina, mobile bagno, armadio, tavolo, sedie, madia, mobile TV, letto,
