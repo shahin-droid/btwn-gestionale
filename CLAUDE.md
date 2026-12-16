@@ -121,6 +121,9 @@ Per ogni richiesta:
   (`isAtt`: `VN_ATTESA` + `aq_dl`, conferme, merce in arrivo, correzioni dello studio di architettura `ar_attesa`), lista che si apre cliccando il
   riquadro in Oggi (`ui.oggiAtt`, `attesaLista`: cosa, da chi `attChi`, da quanti giorni, quando sollecitare). Un'attesa che tarda (`attScaduta`)
   passa in Da fare su una riga sua con l'etichetta "sollecita: <chi>" e conta tra le cose in ritardo; la merce passa in Da fare il giorno dell'arrivo.
+- **Documenti mancanti fin qui** (titolare 16/12/2026, al posto della lista di controllo fissa): passaggi già fatti che chiedevano un documento
+  non caricato (`docMancanti`, stessa regola della spia Documenti della vista nuova). Etichetta rossa "Mancano N documenti" negli elenchi delle
+  commesse accanto a "Manca un pagamento" (`docBadge`, solo Attiva/Chiusa) e riquadro in cima alla scheda Documenti (`docMancantiBox`).
 - **Primo filtro B2B o B2C** (titolare 14/12/2026): nell'elenco Commesse "Tutti · B2C · privati · B2B · promotori" (`ui.filtroTipo`, ricordato per
   persona); nella nuova commessa la prima scelta è "B2C · Cliente privato" o "B2B · Promotore".
 - **Le tue attività** (cruscotto, `mieAttivita`): di base solo quelle entro `ORIZZONTE` (5 gg) e le scadute; il pulsante "Mostra anche quelle
