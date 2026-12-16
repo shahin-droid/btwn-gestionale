@@ -125,7 +125,7 @@ Per ogni richiesta:
   non caricato (`docMancanti`, stessa regola della spia Documenti della vista nuova). Etichetta rossa "Mancano N documenti" negli elenchi delle
   commesse accanto a "Manca un pagamento" (`docBadge`, solo Attiva/Chiusa) e riquadro in cima alla scheda Documenti (`docMancantiBox`).
   Il tipo del file vale anche se è un equivalente (`DOC_VALE`, `docTipiOk`, titolare 16/12/2026 caso Pedrali): contratto Home Book come incarico,
-  accordo o contratto Home Book; la copia firmata vale anche per "inviato"; il contratto d'incarico vale per l'accordo varianti. Ogni voce del
+  accordo o contratto Home Book; la copia firmata vale anche per "inviato"; il contratto d'incarico vale per l'accordo varianti; la planimetria DWG vale anche per le planimetrie chieste dalle varianti del privato (`var_esecutivi`). Ogni voce del
   riquadro ha **Carica** (`stepDoc`), **Collega** un file già caricato (`formDocCollega`: lo lega al passaggio, `f.step`, e ne cambia il tipo) e
   **Non serve** (`formDocNoServe`, `c.docNo[k]` = {il, da, nota}). Il documento del passaggio `firma` è OFFERTA DI MASSIMA FIRMATA.
 - **Primo filtro B2B o B2C** (titolare 14/12/2026): nell'elenco Commesse "Tutti · B2C · privati · B2B · promotori" (`ui.filtroTipo`, ricordato per
