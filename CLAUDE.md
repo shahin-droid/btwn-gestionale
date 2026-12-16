@@ -65,6 +65,8 @@ Per ogni richiesta:
 - **Finestre allargabili** (titolare 03/12/2026): ogni finestra `openForm` ha "⤢ Allarga / Riduci" in alto (classe `dlg-big`, quasi tutto
   lo schermo); la scelta resta per le finestre successive (`ui.dlgBig`).
 - L'intestazione della commessa resta visibile scorrendo (sticky, senza sfarfallio).
+- Barra in alto (titolare 16/12/2026): dentro una commessa (anche preventivo, post rilievo, verbale) niente "Nuovo contatto" e "Nuova commessa";
+  restano il percorso (BTWN / Commesse / nome, "Commesse" torna all'elenco) e lo stato del salvataggio.
 - Nelle tabelle lunghe l'**intestazione delle colonne resta fissa** scorrendo (classe `dp-scroll`: tabella che scorre
   dentro il riquadro, th sticky). Usata nel Design Pack (Prodotti, Abaco, elenco unità, scheda appartamento);
   anche la barra delle sezioni del Design Pack (`dp-nav`) resta fissa sotto l'intestazione della commessa.
