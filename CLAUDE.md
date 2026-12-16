@@ -503,8 +503,8 @@ Per ogni richiesta:
 - **Fase Rilievo** (titolare 04/12/2026; il rilievo serve all'arredo e sta nel binario arredo): tre scelte in cima (`rilStato` = `c.rilievo`,
   `rilievoMode`), ognuna con i suoi passaggi (`RILIEVO_STEPS`), niente di più articolato:
   **Non rilevabile** (`attesa`, di base): `ril_rich` data indicativa del possibile rilievo (campo data sulla riga, `rilData`; si può scrivere già
-  creando la commessa, campo "Data indicativa del rilievo") → `ril_pronto` "Conferma la data del rilievo" (to-do da 7 gg prima, pulsante
-  "Confermata" `rilConferma`, "Slitta: cambia la data") → `ril_app` fissa il giorno in cui vai a fare il rilievo (appuntamento, "Cambia la data") →
+  creando la commessa, campo "Data indicativa del rilievo") → `ril_pronto` "Conferma la data del rilievo" (to-do da **2 gg prima**, titolare 16/12/2026; "È confermata" e "Slitta" solo nel
+  riquadro Adesso, sulla riga nessun pulsante) → `ril_app` fissa il giorno in cui vai a fare il rilievo (appuntamento, "Cambia la data") →
   `ril_uscita` rilievo fatto, caricalo. **Casa rilevabile**: subito `ril_app` (to-do da quando si sceglie, `c.rilievoDal`) → `ril_uscita`.
   **Procedura speciale**: i passaggi della procedura speciale.
   **Riquadro "Adesso · passo N di 4"** in cima alla fase (titolare 16/12/2026, `rilAdesso`): una frase e un pulsante per volta (scrivi la data indicativa →
