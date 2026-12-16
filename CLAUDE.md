@@ -66,7 +66,7 @@ Per ogni richiesta:
   lo schermo); la scelta resta per le finestre successive (`ui.dlgBig`).
 - L'intestazione della commessa resta visibile scorrendo (sticky, senza sfarfallio).
 - Barra in alto (titolare 16/12/2026): dentro una commessa (anche preventivo, post rilievo, verbale) niente "Nuovo contatto" e "Nuova commessa";
-  restano il percorso (BTWN / Commesse / nome, "Commesse" torna all'elenco) e lo stato del salvataggio. Barra bassa (46px) e meno spazio sopra l'intestazione della commessa (titolare 16/12/2026).
+  restano il percorso (BTWN / Commesse / nome, "Commesse" torna all'elenco) e lo stato del salvataggio. Barra bassa (46px) e meno spazio sopra l'intestazione della commessa (titolare 16/12/2026). "Fissa l'appuntamento" senza la casella Durata (1 ora di base, titolare 16/12/2026).
   Intestazione della commessa: nome + stato (etichetta piccola), sotto solo unità (B2B) e "consegna entro il"; niente cliente né luogo (titolare 16/12/2026); tolta la riga "Assegnate a parte" (chi segue una fase si vede e si cambia sulla fase nel Workflow); codice solo B2B.
 - Nelle tabelle lunghe l'**intestazione delle colonne resta fissa** scorrendo (classe `dp-scroll`: tabella che scorre
   dentro il riquadro, th sticky). Usata nel Design Pack (Prodotti, Abaco, elenco unità, scheda appartamento);
