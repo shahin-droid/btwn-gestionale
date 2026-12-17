@@ -252,7 +252,7 @@ Per ogni richiesta:
   dividono un oggetto per riga. Totale = "Listino Lema". Nella finestra ogni prodotto ha **"Va sulla riga"**: proposta da sola la riga con lo stesso
   oggetto e brand (aggiornata, listino vecchio nello storico), altrimenti "+ riga nuova" sotto con lo stesso ambiente; si cambia a mano o "non metterlo".
 - **Lucchetto sulle righe del preventivo** (titolare 17/12/2026, `lockRiga`, `r.lock`, `rigaCompleta`, `rigaBloccaHtml`): una riga completa (brand, descrizione,
-  listino, sconto cliente) si blocca da sola quando passi a un'altra riga; 🔒 = bloccata (caselle in sola lettura, niente elimina), clic = si sblocca
+  listino, sconto cliente) si blocca da sola quando passi a un'altra riga; 🔒 = bloccata (icona piena arancione; aperta = lucchetto verde vuoto con l'arco alzato, `lkIco`) (caselle in sola lettura, niente elimina), clic = si sblocca
   per modificarla e si riblocca uscendo dalla riga. Servizi e montaggio in % solo a mano.
 - **Il collaboratore vede tutte le colonne del preventivo** (titolare 17/12/2026, Matteo vedeva solo il listino): nella tabella delle righe
   (`prev-all`) sconto d'acquisto, costo e margine si vedono anche ai collaboratori; il resto `adm` resta solo all'amministratore.
