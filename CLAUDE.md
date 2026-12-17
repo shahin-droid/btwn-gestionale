@@ -211,7 +211,12 @@ Per ogni richiesta:
 - Ruoli utente: Amministratore, Collaboratore.
 
 ### Offerte, preventivi, ordini
-- Al cliente **non si mostra il prezzo per singola voce**.
+- Al cliente **non si mostra il prezzo per singola voce**, tranne quando si sceglie l'offerta "Righe con listino e offerta".
+- **Prepara offerta cliente** (titolare 17/12/2026, `formTipoOff`, `TIPI_OFF`, `p.tipoOff`, in `stampaOfferta`): prima di aprire l'offerta si sceglie il tipo:
+  1 righe con listino e offerta + totale listino e totale offerta (`righe`) · 2 niente prezzi sulle voci, totale listino e totale offerta (`totLO`) ·
+  3 totale offerta senza trasporto e montaggio (`soloProd`: le righe dei servizi non compaiono) · 4 totale offerta con trasporto e montaggio (`chiavi`, di base) ·
+  5 come la 4 ma IVA inclusa (`ivato`); le altre sono IVA esclusa. Avviso se il montaggio è ancora a 0. Con montaggio incluso la frase della nota
+  "Resta escluso il servizio di trasporto e montaggio…" si toglie da sola (`noteOffertaEff`). Le personalizzazioni usano ancora il menu "Totali" (`vistaTot`).
 - Revisioni: l'ordine segue sempre l'**ultima revisione accettata** (`syncOrdini`), una riga per brand,
   i riordini a parte.
 - Dopo il rilievo: cruscotto semplice (`#/postrilievo/<id>`), differenziale calcolato dal preventivo,
