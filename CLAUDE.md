@@ -75,7 +75,7 @@ Per ogni richiesta:
   dentro il riquadro, th sticky). Usata nel Design Pack (Prodotti, Abaco, elenco unità, scheda appartamento);
   anche la barra delle sezioni del Design Pack (`dp-nav`) resta fissa sotto l'intestazione della commessa.
 - Le fasi completate si chiudono (`details.fase-chiusa`); anche le **fasi non ancora iniziate** (dopo quella attuale, nessun passaggio spuntato) sono chiuse con "non ancora" e si aprono con un clic (`fase-futura`, titolare 16/12/2026); i binari arredi/varianti scorrono separati.
-- **Passaggi fatti** (titolare 16/12/2026): testo grigio chiaro, senza riga sopra (niente barrato), spunta verde (`.check-row.done`); i passaggi da fare hanno la casella col bordo rosso. Cerchio del numero della fase: verde = fatta, rosso = superata con passaggi mancanti, **arancione = avviata** (almeno un passaggio spuntato), bianco = non iniziata.
+- **Passaggi fatti** (titolare 16/12/2026): testo grigio chiaro, senza riga sopra (niente barrato), spunta verde (`.check-row.done`); i passaggi da fare hanno la casella col bordo rosso. Cerchio del numero della fase: verde = fatta, **arancione = avviata** (almeno un passaggio spuntato, anche se la fase è superata con passaggi mancanti: titolare 17/12/2026), rosso = superata senza nessun passaggio fatto, bianco = non iniziata.
 
 ### Workflow
 - **Vista nuova della commessa** (semplificazione tappa 1, titolare 11/12/2026): nella scheda Workflow interruttore **Vista nuova / Vista classica**
