@@ -244,6 +244,9 @@ Per ogni richiesta:
   di salvare; il listino di prima va nello storico della riga, il PDF resta collegato (`r.progPdf`). Formati letti: riepilogo del configuratore Lema
   (`progConfig`: "Listino Lema / Conferma / Concordato", riquadro finiture, L×H×P), conferma o preventivo cucina Cubo Design / Binova (`progCucina`:
   "Totale lordo", "LISTINO APPLICATO", testata Modello/Colore frontale/Struttura/Top); gli altri li legge Claude (`sample`), se no a mano.
+  **PDF con più prodotti** (fattura, conferma o preventivo del brand; primo: Gervasoni, `progArticoli`, `pdfRigaArticoli`): finestra "Prodotti dal PDF"
+  con l'elenco da spuntare (fodere di protezione spente); il primo va sulla riga, gli altri diventano righe nuove sotto con lo stesso ambiente:
+  oggetto dalla descrizione, codice in Modello, q.tà, listino unitario, sconto d'acquisto della scheda del brand (se manca, quello del PDF, es. 50+15).
 - **Lucchetto sulle righe del preventivo** (titolare 17/12/2026, `lockRiga`, `r.lock`, `rigaCompleta`, `rigaBloccaHtml`): una riga completa (brand, descrizione,
   listino, sconto cliente) si blocca da sola quando passi a un'altra riga; 🔒 = bloccata (caselle in sola lettura, niente elimina), clic = si sblocca
   per modificarla e si riblocca uscendo dalla riga. Servizi e montaggio in % solo a mano.

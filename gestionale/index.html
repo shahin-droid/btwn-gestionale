@@ -532,6 +532,20 @@ function progCucina(T){const la=T.match(/LISTINO\s+APPLICATO\s*:\s*([A-Za-z][\w 
   const eld=Object.entries(per).map(([b,l])=>l.join(', ')+' '+b).join('; ');
   const d=['Cucina'+(mod?' '+finNice(mod):''),f('Colore Frontale')&&'frontali '+f('Colore Frontale')+(ap?' con apertura '+ap:''),f('Colore Struttura')&&'struttura '+f('Colore Struttura'),f('Top')&&'top '+f('Top').replace(/\s*\([a-z]\)/i,'').replace(/h\.?\s*(\d+)\.(\d+)\s*cm/i,'$1,$2 cm'),f('Cassetti\\/cestoni')&&'cassetti '+f('Cassetti\\/cestoni'),eld&&'elettrodomestici: '+eld].filter(Boolean);
   return{listino:n2it(tl[1]),modello:finNice(mod),descrizione:d.join(' · '),brand:finNice(brand)}}
+/* documento con più prodotti (fattura, conferma o preventivo del brand; primo: Gervasoni, titolare 17/12/2026):
+   "riga codice descrizione q.tà prezzo-unitario sconto1" e sotto "sconto2 importo-scontato codice-iva"; i componenti (riga 0, senza prezzo) si saltano */
+const OGG_DA=[['DIVANO','Divano'],['POLTRONA','Poltrona'],['TAVOLINO','Tavolino'],['POUFF','Pouf'],['TAVOLO','Tavolo'],['SEDIA','Sedie'],['SEDUT','Sedie'],['LAMPADA','Lampada'],['LETTO','Letto'],['COMODINO','Comodino'],['MADIA','Madia'],['ARMADIO','Armadio'],['SCRIVANIA','Scrivania'],['FODERA','Fodera'],['TAPPETO','Tappeto'],['LIBRERIA','Libreria'],['SPECCHIO','Specchio']];
+function progArticoli(T){const L=String(T||'').split('\n');const out=[];let cur=null;
+  const reIt=/^\s*(\d+)\s+([A-Z0-9][A-Z0-9#\-\/.]{3,})\s+(.+?)\s+(\d+,\d{2,3})\s+([\d.]+,\d{2})(?:\s+([\d+,.]+))?\s*$/;
+  for(let i=0;i<L.length;i++){const r=L[i];const m=r.match(reIt);
+    if(m&&+m[1]>0){const nx=(L[i+1]||'').match(/^\s*([\d+,.]+)\s+([\d.]+,\d{2})\s+\d{1,3}\s*$/);let sc=m[6]||'';if(nx){sc=sc?sc+'+'+nx[1]:nx[1];i++}
+      cur={codice:m[2],desc:m[3].replace(/\s*#\s*$/,'').trim(),qta:n2it(m[4]),unit:n2it(m[5]),sc:sc.replace(/,/g,'.'),imp:nx?n2it(nx[2]):null,attr:[]};out.push(cur);continue}
+    if(/^\s*0\s+[A-Z0-9]{4,}\s/.test(r)){cur=cur&&{...cur,_comp:1,_of:cur};continue}
+    const a=r.match(/^\s*([A-Za-zÀ-ú .]{3,20}):\s*(.+)$/);if(a&&cur&&!cur._comp&&!/made in|customs|rifer|ddt/i.test(r))cur.attr.push([a[1].replace(/\s+/g,'').toLowerCase(),a[2].trim()]);
+    if(/^\s*(SEGUE|Importo Merce)/.test(r))cur=null;if(cur&&cur._comp&&/^\s*\d+\s+[A-Z0-9]{4,}\s/.test(r)&&!/^\s*0\s/.test(r))cur=null}
+  return out.map(x=>{const o=(OGG_DA.find(([k])=>x.desc.toUpperCase().includes(k))||[])[1]||'';
+    const d=[x.desc.toLowerCase().replace(/^./,c=>c.toUpperCase()).replace(/cat\. ([a-z])\b/,(m,c)=>'cat. '+c.toUpperCase()),...x.attr.map(([k,v])=>k.replace(/^strutt\w*/,'struttura')+' '+finNice(v))].join(' · ');
+    return{oggetto:o,codice:x.codice,qta:x.qta||1,listino:x.unit,sc:x.sc,imp:x.imp,descrizione:d}})}
 function progDaTesto(txt){const T=String(txt||'');{const c=progConfig(T)||progCucina(T);if(c&&c.listino)return c}const righe=T.split(/\n/).map(x=>x.trim()).filter(Boolean);
   const num='(\\d{1,3}(?:[.\\s]\\d{3})*(?:,\\d{1,2})?|\\d+(?:[.,]\\d{1,2})?)';
   let L=0;for(const re of [new RegExp('totale\\s*(?:listino|prezzo|generale|complessivo)?[^\\d\\n]{0,30}'+num,'gi'),new RegExp('(?:listino|prezzo)[^\\d\\n]{0,30}'+num,'gi')]){let m;while((m=re.exec(T)))L=Math.max(L,n2it(m[1]));if(L)break}
@@ -540,12 +554,23 @@ function progDaTesto(txt){const T=String(txt||'');{const c=progConfig(T)||progCu
   const fin=righe.filter(r=>/finitur|laccat|rovere|noce|frassino|vetro|anta|maniglia|colore|opaco|lucido|melamin|impiallacc/i.test(r)).slice(0,3);
   return{listino:L,modello:mod,descrizione:[dim?'Dimensioni '+dim:'',...fin].filter(Boolean).join(' · ').slice(0,300)}}
 async function leggiPdfProgetto(f,row){let txt='',r={};const img=/^image\//.test(f.type);
-  try{if(!img){txt=await pdfText(f);r=progDaTesto(txt)}}catch(e){}
+  try{if(!img){txt=await pdfText(f);r=progDaTesto(txt);if(!r.listino){const it=progArticoli(txt);if(it.length){const b=/gervasoni/i.test(txt)?'Gervasoni':/very\s*wood/i.test(txt)?'Very Wood':'';return{articoli:it,brand:b,come:it.length+(it.length===1?' prodotto letto':' prodotti letti')+' dal PDF'+(b?' ('+b+')':'')}}}}}catch(e){}
   if(r.listino&&r.descrizione&&r.brand)return{...r,come:'letto dal riepilogo del configuratore '+r.brand};
   if(SAMPLE)try{const ask=`Questo è il riepilogo prodotto da un programma di progettazione di arredi (es. configuratore di un armadio o di una cucina${row&&row.brand?', brand '+row.brand:''}). Rispondi SOLO con un JSON su una riga: {"modello":"","listino":0,"descrizione":""}. listino = prezzo totale di listino in euro (numero con il punto decimale; se ci sono IVA esclusa e inclusa usa quello che il documento chiama listino o totale, senza sconti). modello = nome del modello o della collezione. descrizione = sintesi di massima in italiano, al massimo 200 caratteri: tipo di mobile, dimensioni (L x P x H), finiture principali (struttura, ante, maniglie) e poco altro; niente codici articolo né prezzi.`;
     const {text}=await SAMPLE(img?ask:ask+'\n\nTesto del PDF:\n'+String(txt).slice(0,15000),img?{images:[f],modelTier:'default'}:{modelTier:'default'});const j=JSON.parse((String(text).match(/\{[\s\S]*\}/)||['{}'])[0]);
     if(j&&(j.listino||j.descrizione))return{listino:+j.listino||r.listino||0,modello:j.modello||r.modello||'',descrizione:j.descrizione||r.descrizione||'',come:'letto da Claude'}}catch(e){}
   return{...r,come:r.listino?'letto dal testo del PDF':'non letto: compila a mano'}}
+function pdfRigaArticoli(p,r,x,f,fid){const A=x.articoli;const tot=A.reduce((a,y)=>a+y.qta*y.listino,0);
+  const sel=`<div style="grid-column:1/-1;max-height:46vh;overflow:auto"><table class="edit-table" style="font-size:12px"><thead><tr><th></th><th>Oggetto</th><th>Descrizione</th><th>Q.tà</th><th class="right-txt">Listino unit.</th><th class="adm">Sc. acq.</th></tr></thead><tbody>${A.map((y,i)=>`<tr><td><input type="checkbox" name="pdfIt" value="${i}" ${/^Fodera/.test(y.oggetto)?'':'checked'}></td><td>${esc(y.oggetto||'—')}</td><td>${esc(y.descrizione)}</td><td>${String(y.qta).replace('.',',')}</td><td class="right-txt">${eur2(y.listino)}</td><td class="adm">${esc(String(y.sc||'').replace(/\./g,','))}</td></tr>`).join('')}</tbody></table></div>`;
+  openForm({title:'Prodotti dal PDF',intro:`File: <b>${esc(f.name)}</b> · ${esc(x.come)}, listino totale ${eur2(tot)}. Spunta i prodotti da mettere nel preventivo: il primo va sulla riga ${esc(r.oggetto||r.ambiente||'')}, gli altri diventano righe nuove subito sotto, con lo stesso ambiente. Le fodere di protezione sono spente: spuntale se le vendi.`,
+    values:{brand:x.brand||r.brand||''},fields:[{k:'brand',l:'Brand',type:'select',opts:fornOpts(x.brand||r.brand||'')},{k:'h',type:'html',html:sel,wide:true}],okLabel:'Metti nel preventivo',
+    onSave:v=>{const ii=[...document.querySelectorAll('#mf input[name="pdfIt"]:checked')].map(e=>+e.value);if(!ii.length)return;const fo=fornByName(v.brand);const at=p.righe.findIndex(z=>z.id===r.id);
+      ii.forEach((k,n)=>{const y=A[k];const t=n===0?r:{id:uid(),ambiente:r.ambiente||'',acquista:r.acquista||'BTWN',scCli:r.scCli??null};
+        if(n===0&&+t.listino&&+t.listino!==y.listino)(t.storico=t.storico||[]).push({data:today(),listino:+t.listino,nota:'prima del PDF '+f.name});
+        Object.assign(t,{oggetto:y.oggetto||t.oggetto||'',brand:fo?fo.nome:(v.brand||t.brand||''),modello:y.codice,descrizione:y.descrizione,qta:y.qta,listino:y.listino});
+        const sb=fo&&scontoBrand(fo,t,p);const sc=sb!=null&&sb!==''?sb:y.sc;if(sc){t.scAcqF=/\+/.test(String(sc))?String(sc):null;t.scAcq=scontoEff(sc)}
+        if(fid){t.progPdf=fid;t.progPdfNome=f.name}if(n>0)p.righe.splice(at+n,0,t)});
+      save();render.keepScroll=true;render();toast(ii.length===1?'Prodotto messo sulla riga':ii.length+' prodotti messi nel preventivo')}})}
 function rigaBloccaHtml(h){return h.replace(/<input /g,'<input readonly tabindex="-1" ').replace(/<textarea /g,'<textarea readonly ').replace(/<select /g,'<select disabled ').replace(/(<button [^>]*data-act="(?:oggMenu|delRiga|sostRiga|aggRilievo|pdfRiga)")/g,'$1 disabled')}
 function rigaCompleta(r){return!!(r&&!isServizio(r)&&!r.montPerc&&r.brand&&String(r.descrizione||'').trim()&&+r.listino>0&&r.scCli!=null&&r.scCli!=='')}
 document.addEventListener('focusout',e=>{const tr=e.target&&e.target.closest&&e.target.closest('tr[data-riga]');if(!tr||tr.classList.contains('riga-lock'))return;if(e.relatedTarget&&tr.contains(e.relatedTarget))return;
@@ -4433,6 +4458,7 @@ const A={
         Object.assign(r,{listino:pr,scCli:0,scAcq:co!=null&&pr?Math.round((1-co/pr)*10000)/100:0,costoSq:co,stima:!!v.stima,descrizione:v.stima?'Stima, da confermare con la quotazione della squadra di montaggio':'Quotato dalla squadra di montaggio'});if(!me)p.righe.push(r)}save();render.keepScroll=true;render()}})},
   pdfRiga:d=>{const p=byId('preventivi',d.p);const r=p&&(p.righe||[]).find(x=>x.id===d.r);if(!r)return;const inp=document.createElement('input');inp.type='file';inp.accept='.pdf,application/pdf,image/*';
     inp.onchange=async()=>{const f=inp.files[0];if(!f)return;toast('Leggo il PDF… (può volerci un minuto)');const x=await leggiPdfProgetto(f,r);let fid=null;try{fid=await putFile(f,f.name)}catch(e){}
+      if(x.articoli)return pdfRigaArticoli(p,r,x,f,fid);
       openForm({title:'Dati dal PDF del progetto',intro:`File: <b>${esc(f.name)}</b> · ${esc(x.come)}. Controlla e correggi prima di salvare: i dati vanno sulla riga ${esc(r.oggetto||r.ambiente||'')}${r.listino?` (oggi listino ${eur2(+r.listino)})`:''}.`,
         values:{listino:x.listino||null,modello:x.modello||'',descrizione:x.descrizione||''},
         fields:[{k:'listino',l:'Prezzo di listino €',type:'number'},{k:'modello',l:'Modello'},{k:'descrizione',l:'Descrizione (sintesi: dimensioni, finiture)',type:'textarea',wide:true}],okLabel:'Metti sulla riga',
