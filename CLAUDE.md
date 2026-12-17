@@ -215,8 +215,16 @@ Per ogni richiesta:
 - **Prepara offerta cliente** (titolare 17/12/2026, `formTipoOff`, `TIPI_OFF`, `p.tipoOff`, in `stampaOfferta`): prima di aprire l'offerta si sceglie il tipo:
   1 righe con listino e offerta + totale listino e totale offerta (`righe`) · 2 niente prezzi sulle voci, totale listino e totale offerta (`totLO`) ·
   3 totale offerta senza trasporto e montaggio (`soloProd`: le righe dei servizi non compaiono) · 4 totale offerta con trasporto e montaggio (`chiavi`, di base) ·
-  5 come la 4 ma IVA inclusa (`ivato`); le altre sono IVA esclusa. Avviso se il montaggio è ancora a 0. Con montaggio incluso la frase della nota
+  5 come la 4 ma IVA inclusa (`ivato`); le altre sono IVA esclusa.
+  **Grafica dell'offerta** (titolare 17/12/2026, `CSS_OFF`, `copertinaOff`, `testataOff`): copertina con logo BTWN, titolo, cliente, riferimento,
+  luogo dei lavori, referente, **rev. N, data e "valida fino al"**; pagine interne con intestazione e piè di pagina (dati aziendali di Impostazioni:
+  ragione sociale, sede, P.IVA, email, telefono, PEC, sito). In fondo le **Condizioni generali di vendita** su due colonne con le firme e
+  l'approvazione specifica artt. 1341-1342 (`cgvHtml`); si caricano dal PDF in Impostazioni → Offerta al cliente (`cgvPdf` → `cgvPulisci`,
+  `S.azienda.cgvTxt`, "Correggi il testo", "Vedi come escono"). Il testo delle CGV sta solo nei dati, mai nel codice. In "Prepara offerta cliente"
+  la spunta "Allega le condizioni generali" (`p.noCgv`). Avviso se il montaggio è ancora a 0. Con montaggio incluso la frase della nota
   "Resta escluso il servizio di trasporto e montaggio…" si toglie da sola (`noteOffertaEff`). Le personalizzazioni usano ancora il menu "Totali" (`vistaTot`).
+- **Confronta le rev.** (titolare 17/12/2026, `A.confrontaRev`, `revConfronto`): accanto a "Nuova revisione"; scegli due revisioni e vedi i totali
+  (listino, offerta, margine solo amministratore) e solo le voci aggiunte, tolte o cambiate (q.tà, listino, sconto cliente, brand). Non modifica niente.
 - Revisioni: l'ordine segue sempre l'**ultima revisione accettata** (`syncOrdini`), una riga per brand,
   i riordini a parte.
 - Dopo il rilievo: cruscotto semplice (`#/postrilievo/<id>`), differenziale calcolato dal preventivo,
