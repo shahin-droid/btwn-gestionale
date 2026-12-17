@@ -222,6 +222,10 @@ Per ogni richiesta:
   al cliente mostrato un totale di listino più alto di 2.000 (+1.000 su cucina e armadio).
   `SIG` (firma modificata) guarda listino mostrato e offerta, non lo sconto d'acquisto. Nota arancione "al cliente +X" sulla riga, card "Listino al cliente"
   con l'ufficiale sotto (solo amministratore). Offerta e PDF mostrano solo il listino al cliente.
+- **Brand a listino IVA inclusa** (es. Lema, titolare 17/12/2026, `ivaNet`, `scDaVisto`, `scVistoDi`): al cliente il listino si mostra **+ IVA** come
+  tutti gli altri (1.000 ivato = 819,67 + IVA) e lo **sconto cliente si scrive come lo vede il cliente**: il gestionale lo trasforma nello sconto vero sul
+  listino ivato (30% visto = 42,6% vero) e mostra costo e margine reali. Vale per i preventivi nuovi e le bozze (`p.ivaNetto`), non per le offerte già
+  inviate o firmate. Tolto il pulsante "Sconto visibile al cliente". Anche "Sconto cliente su tutte" e "Prezzo obiettivo" ragionano in sconto visto.
 - Campo "Oggetto" con menu (cucina, mobile bagno, armadio, tavolo, sedie, madia, mobile TV, letto,
   comodino, scrivania) e testo libero.
 - Riordini: Binova dal portale, Lema via mail. Nessuna trattenuta al cliente.
