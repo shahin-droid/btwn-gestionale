@@ -345,6 +345,12 @@ Per ogni richiesta:
   del pack); le voci in più sono righe nuove ("aggiunta", da 0), quelle tolte restano a favore del cliente (non si rimborsano). `persVoci`/`persVociHtml`:
   tabella listino nel pack → listino nuovo → differenza, nel preventivo e nell'offerta al cliente ("Differenze rispetto al Design Pack", solo listini,
   mai il prezzo per voce). Eliminando la voce nuova torna quella del pack. Differenziale totale → sconto → upgrade.
+  **Pagina in due parti** (titolare 17/12/2026, `packBloccato`, `persDiffTxt`): in alto **🔒 Design Pack di partenza** bloccato (voci del pack con il
+  listino del pack, "Con il cliente": come nel pack / cambiata / tolta; pulsanti **Cambia** = `sostRiga`, **Togli** `A.packTogli`, **Torna come nel pack**
+  `A.packRipristina`); sotto **Personalizzazione del cliente** con le voci nuove (nate da Cambia o "Aggiungi riga") e la colonna "Differenza di listino"
+  calcolata da sola; in fondo "Conti della personalizzazione" (differenziale, sconto sul differenziale, upgrade, montaggio extra, totale). Nella
+  personalizzazione niente sconto cliente per riga, "Sconto cliente su tutte" e "Prezzo obiettivo": lo sconto è sul differenziale.
+  Montaggio in più in % sulle voci cambiate: **ancora da decidere** (titolare 17/12/2026, né A né B per ora).
   **Montaggio extra** (`A.montExtra`, riga servizio `montExtra`; scelta C del titolare 14/12/2026): nessuna formula, si scrive a mano la quotazione
   della squadra (costo e prezzo al cliente); se non è ancora arrivata si può mettere una stima spuntando "È una stima". Si somma al totale da pagare.
 - **Totali che vede il cliente nell'offerta** (titolare 14/12/2026, `p.vistaTot`, `VISTE_TOT`, `totaliOfferta`; menu "Totali:" accanto a "Offerta cliente"
