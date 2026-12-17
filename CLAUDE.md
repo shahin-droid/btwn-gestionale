@@ -239,6 +239,11 @@ Per ogni richiesta:
   tutti gli altri (1.000 ivato = 819,67 + IVA) e lo **sconto cliente si scrive come lo vede il cliente**: il gestionale lo trasforma nello sconto vero sul
   listino ivato (30% visto = 42,6% vero) e mostra costo e margine reali. Vale per i preventivi nuovi e le bozze (`p.ivaNetto`), non per le offerte già
   inviate o firmate. Tolto il pulsante "Sconto visibile al cliente". Anche "Sconto cliente su tutte" e "Prezzo obiettivo" ragionano in sconto visto.
+- **Lucchetto sulle righe del preventivo** (titolare 17/12/2026, `lockRiga`, `r.lock`, `rigaCompleta`, `rigaBloccaHtml`): una riga completa (brand, descrizione,
+  listino, sconto cliente) si blocca da sola quando passi a un'altra riga; 🔒 = bloccata (caselle in sola lettura, niente elimina), clic = si sblocca
+  per modificarla e si riblocca uscendo dalla riga. Servizi e montaggio in % solo a mano.
+- **Il collaboratore vede tutte le colonne del preventivo** (titolare 17/12/2026, Matteo vedeva solo il listino): nella tabella delle righe
+  (`prev-all`) sconto d'acquisto, costo e margine si vedono anche ai collaboratori; il resto `adm` resta solo all'amministratore.
 - Campo "Oggetto" con menu (cucina, mobile bagno, armadio, tavolo, sedie, madia, mobile TV, letto,
   comodino, scrivania) e testo libero.
 - Riordini: Binova dal portale, Lema via mail. Nessuna trattenuta al cliente.
