@@ -130,8 +130,10 @@ Per ogni richiesta:
 - **Home Book scontato se il cliente compra l'arredo** (titolare 14/12/2026: di solito sì, non sempre): è il "ritorno" Home Book già presente
   (Configura → Condizioni: `hbRitorno` % o `hbRitornoFisso`, soglia `hbSoglia`; scalato nell'offerta arredi come credito). Si vede nella scheda
   Home Book dei lavori (`hbScontoRiga`: importo, soglia, se è già nell'offerta); se non si fa, si mette 0.
-  **Entra da solo** (titolare 17/12/2026, `hbCreditoMetti`, `p.hbAuto`): nelle nuove revisioni, nell'offerta post rilievo e nelle bozze il credito Home Book
-  si scrive dalla regola della commessa se nel preventivo è a 0 (una volta sola: se poi lo azzeri a mano resta 0). L'offerta già firmata non si tocca.
+  **Il credito entra sempre e solo nell'offerta post rilievo** (titolare 17/12/2026, `hbCreditoMetti` in `creaPostRil`, `p.hbAuto`): lì si scrive da solo dalla
+  regola della commessa (una volta: se lo azzeri a mano resta 0). Preventivi nuovi e revisioni prima del rilievo hanno credito 0; nelle card dell'offerta
+  (solo amministratore) "Dopo il credito Home Book" mostra il margine che resterà (`hbCreditoRegola`). Una revisione normale non diventa più post rilievo
+  da sola (`collegaRevRilievo` non converte più).
 - **Pagina "Oggi"** (titolare 14/12/2026, in cima alla Panoramica, `oggiPanel`): In ritardo · Da fare entro oggi · Appuntamenti di oggi (anche Outlook) ·
   In attesa di altri, e il **memo veloce** (`memoVeloce`: scrivi e Invio = to-do tuo di oggi).
 - **Cruscotto** (titolare 16/12/2026: la voce del menu a sinistra si chiama Cruscotto, non più Panoramica, perché "Panoramica" è la scheda dentro la commessa; nel codice resta `dashboard`).
