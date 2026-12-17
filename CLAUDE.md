@@ -231,6 +231,9 @@ Per ogni richiesta:
 - Riordini: Binova dal portale, Lema via mail. Nessuna trattenuta al cliente.
 - Nel preventivo "Sconto cliente su tutte" (`scontoTutte`) e "Prezzo obiettivo" (`obiettivoPrev`) usano `openForm` con offerta e margine
   calcolati mentre scrivi (prima usavano `prompt`, che dentro Claude non funziona; 10/12/2026).
+  Stanno vicini, dopo "+ Montaggio" (titolare 17/12/2026). **Si attivano e si disattivano**: applicati, il pulsante è colorato con ✓
+  (`p.scBak` = sconti di prima, `scBakMetti`/`scBakTogli`); ricliccandolo tornano gli sconti cliente di prima. Cambiare a mano lo sconto di una riga
+  chiude l'attivazione (si tiene quello che hai scritto).
 
 ### Brand e sconti d'acquisto (titolare 09/12/2026)
 - Gli sconti riservati a BTWN stanno **nella scheda del brand** (voce **Brand e sconti** nel menu a sinistra, `#/fornitori`, `S.fornitori`): sconto standard (`scontoAcqF`,
