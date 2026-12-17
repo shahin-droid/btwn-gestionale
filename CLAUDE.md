@@ -221,7 +221,7 @@ Per ogni richiesta:
   ragione sociale, sede, P.IVA, email, telefono, PEC, sito). In fondo le **Condizioni generali di vendita** su due colonne con le firme e
   l'approvazione specifica artt. 1341-1342 (`cgvHtml`); si caricano dal PDF in Impostazioni → Offerta al cliente (`cgvPdf` → `cgvPulisci`,
   `S.azienda.cgvTxt`, "Correggi il testo", "Vedi come escono"). Il testo delle CGV sta solo nei dati, mai nel codice. In "Prepara offerta cliente"
-  la spunta "Allega le condizioni generali" (`p.noCgv`). Avviso se il montaggio è ancora a 0. Con montaggio incluso la frase della nota
+  la spunta "Allega le condizioni generali" (`p.noCgv`). Nell'offerta post rilievo **niente sezione "Adeguamenti dopo il rilievo"** (titolare 17/12/2026): il cliente legge solo i prodotti nuovi, mai vecchio e nuovo. Avviso se il montaggio è ancora a 0. Con montaggio incluso la frase della nota
   "Resta escluso il servizio di trasporto e montaggio…" si toglie da sola (`noteOffertaEff`). Le personalizzazioni usano ancora il menu "Totali" (`vistaTot`).
 - **Confronta le rev.** (titolare 17/12/2026, `A.confrontaRev`, `revConfronto`): accanto a "Nuova revisione"; scegli due revisioni e vedi i totali
   (listino, offerta, margine solo amministratore) e solo le voci aggiunte, tolte o cambiate (q.tà, listino, sconto cliente, brand). Non modifica niente.
