@@ -822,6 +822,12 @@ Per ogni richiesta:
   Verifica sulle 113 commesse (11/12/2026): le regole d'ingaggio iniziali sono 5 (servizi + chi fa il progetto, contratti, accordo sopra,
   fonte dei documenti, chi paga — quest'ultima comanda i soldi, non i passaggi); spiegano 90 percorsi su 113. Le altre differenze sono scelte prese
   durante il lavoro (esito del primo incontro AQ, difetti nel verbale, pianta di massima): restano dentro il loro blocco, non si chiedono all'inizio.
+- **Condizioni generali di vendita per casistica** (titolare 17/12/2026, punto dedicato da fare): almeno due versioni, **privato senza cantiere**
+  e **privato in un cantiere**, dove le parti sono tre: la proprietà del cantiere, l'impresa del cantiere (che riceve impianti e specifiche
+  decise con noi e con il cliente) e il cliente finale che riceve gli arredi. Base: le CGV caricate e corrette il 17/12 (7.1 senza "solo i prezzi
+  della conferma d'ordine sono vincolanti", blocco prezzi 4 mesi, caparra "nella misura indicata nei termini di pagamento dell'offerta",
+  tolto il rimando al 2.5), più le altre versioni del titolare. Poi il gestionale sceglie da solo le CGV giuste in base alla commessa.
+  Aperte: firma e timbro BTWN già stampati nell'offerta (proposto, in attesa di risposta).
 - **Fattura SMART**: richiesta API/integrazione inviata al commercialista il 24/11/2026 (da girare a
   Wolters Kluwer). In attesa di risposta: se c'è un accesso, collegamento automatico dopo lo sgancio.
 
