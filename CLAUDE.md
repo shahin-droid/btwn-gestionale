@@ -216,7 +216,7 @@ Per ogni richiesta:
   1 righe con listino e offerta + totale listino e totale offerta (`righe`) · 2 niente prezzi sulle voci, totale listino e totale offerta (`totLO`) ·
   3 totale offerta senza trasporto e montaggio (`soloProd`: le righe dei servizi non compaiono) · 4 totale offerta con trasporto e montaggio (`chiavi`, di base) ·
   5 come la 4 ma IVA inclusa (`ivato`); le altre sono IVA esclusa.
-  **Grafica dell'offerta** (titolare 17/12/2026, `CSS_OFF`, `copertinaOff`, `testataOff`): copertina con logo BTWN, titolo, cliente, riferimento,
+  **Grafica dell'offerta** (titolare 17/12/2026, `CSS_OFF`, `copertinaOff`, `testataOff`): copertina con il logo BTWN vero (`LOGO_BTWN`, PNG incorporato; anche piccolo nell'intestazione delle pagine), titolo, cliente, riferimento,
   luogo dei lavori, referente, **rev. N, data e "valida fino al"**; pagine interne con intestazione e piè di pagina (dati aziendali di Impostazioni:
   ragione sociale, sede, P.IVA, email, telefono, PEC, sito). In fondo le **Condizioni generali di vendita** su due colonne con le firme e
   l'approvazione specifica artt. 1341-1342 (`cgvHtml`); si caricano dal PDF in Impostazioni → Offerta al cliente (`cgvPdf` → `cgvPulisci`,
