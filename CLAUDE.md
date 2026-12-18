@@ -53,6 +53,7 @@ Per ogni richiesta:
   clienti MAIUSCOLO, le note con la maiuscola a inizio frase (il resto non si tocca).
 - **Commesse dei clienti di cantiere** (titolare 04/12/2026): nome = sigla del cantiere + unità + cliente, es. "TGO 10.05.25 · ROSSI MARIO",
   "OIKOS B32 · ROSSI" (`nomeCantNuovo`, le commesse vecchie si rinominano da sole all'apertura; anche `aqCrea` e "+ Cliente segnalato").
+- **Caselle dei numeri senza frecce** (titolare 18/12/2026): niente frecce su/giù, la rotella e i tasti freccia non cambiano la cifra; la cifra si scrive a mano e deve leggersi tutta (listino della riga 92px, "al cliente" 86px).
 - Le opzioni escluse o non pertinenti sono **in grigio o nascoste**, mai cliccabili a vuoto.
 - Dopo un'azione **resta sulla stessa pagina e nello stesso punto** (`render.keepScroll=true`): dopo il salvataggio di
   una finestra `openForm` lo fa da solo se la pagina non cambia, e `render` ripristina anche lo scorrimento dei binari.
