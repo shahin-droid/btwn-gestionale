@@ -3340,7 +3340,7 @@ function vPostRil(r){const c=commessa(r.id);if(!c)return empty('calc','Commessa 
   const tb=prevCalc(b),tn=prevCalc(p),d=c.diffRil||{},st=c.steps||{};const sg=v=>`${v>=0.5?'+':v<=-0.5?'−':''}${eur(Math.abs(v))}`;
   const want=d.cliente!=null&&d.cliente!==''?+d.cliente:null;const chiuso=['Accettato','Superato','Rifiutato'].includes(p.stato);const conf=!!p.rilConf||chiuso;
   const abbL=(p.righe||[]).filter(r=>r.abbRil&&!r.esclusa).reduce((x,r)=>x+(+r.listino||0)*(+r.qta||1),0);
-  const tot=`<div class="table-wrap"><table><thead><tr><th></th><th class="right-txt">Prima del rilievo (rev. ${b.rev})</th><th class="right-txt">Dopo il rilievo</th><th class="right-txt">Differenza</th></tr></thead><tbody>${[['Listino del progetto',tb.L,tn.L-abbL],['<b>Prezzo al cliente</b> (IVA esclusa)',tb.netto,tn.netto],['Costo merce',tb.costo,tn.costo,1],['Margine BTWN',tb.margNetto,tn.margNetto,1]].map(([l,a,n,adm])=>`<tr class="${adm?'adm':''}"><td>${l}</td><td class="amount right-txt">${eur(a)}</td><td class="amount right-txt">${eur(n)}</td><td class="amount right-txt"><b>${sg(n-a)}</b></td></tr>`).join('')}</tbody></table></div>`;
+  const tot=rilTotHtml(b,p,tb,tn,sg);
   const diffBox=rilDiffBox(c,p,DR,chiuso);
   const pre=(p.preRilievo||{}).righe||{};
   if(!conf){const dlO=`<datalist id="dl-ogg">${OGGETTI.map(a=>`<option value="${a}">`).join('')}</datalist>`;
@@ -3398,8 +3398,7 @@ function rilPanel(p,c){if(!p||!c||!p.postRilievo)return'';const b=rilBase(p,c);i
   const chk=(k,l,extra)=>`<label class="check-row ${st[k]?'done':''}" style="align-items:center"><input type="checkbox" data-change="step" data-id="${c.id}" data-k="${k}" data-f="${fi}" ${st[k]?'checked':''}><span style="flex:1">${l}</span>${extra||''}</label>`;
   const nCamb=DR.righe.length;
   return`<div class="panel" id="rilPanel" style="border:2px solid var(--lime)"><div class="panel-head"><h2>Prima e dopo il rilievo · rev. ${b.rev}${b.stato==='Accettato'||b.accettatoIl?' firmata':''} → rev. ${p.rev}</h2><span class="tag ${nCamb?'amber':'gray'}">${nCamb} voci cambiate</span></div><div class="panel-body">
-  <div class="table-wrap"><table><thead><tr><th></th><th class="right-txt">Prima (rev. ${b.rev})</th><th class="right-txt">Dopo il rilievo (rev. ${p.rev})</th><th class="right-txt">Differenza</th></tr></thead><tbody>
-  ${riga('Listino del progetto',tb.L,tn.L-(p.righe||[]).filter(r=>r.abbRil&&!r.esclusa).reduce((x,r)=>x+(+r.listino||0)*(+r.qta||1),0))}${riga('<b>Prezzo al cliente</b> (IVA esclusa)',tb.netto,tn.netto)}${riga('Costo merce',tb.costo,tn.costo,1)}${riga('Margine BTWN',tb.margNetto,tn.margNetto,1)}</tbody></table></div>
+  ${rilTotHtml(b,p,tb,tn,sg)}
   ${rilDiffBox(c,p,DR,chiuso)}
   <h3 style="margin:16px 0 6px">Passaggi (si aggiornano anche nel workflow)</h3>
   ${chk('ril_adegua','Progetto e preventivo adeguati al rilievo',`<span class="subtle">${nCamb?'si spunta da solo quando cambi una voce':''}</span>`)}
@@ -3419,12 +3418,17 @@ const SIG=r=>JSON.stringify([r.oggetto||'',r.descrizione||'',listCli(r)??(+r.lis
 function firmaModificata(p){if(!p||p.stato!=='Accettato'||p.postRilievo&&!p.firmata)return false;if(p.firmata){const a=(p.firmata.righe||[]).filter(r=>!r.abbRil).map(SIG).join('|'),b=(p.righe||[]).filter(r=>!r.abbRil).map(SIG).join('|');return a!==b}if(p.preRilievo){const D=deltaRilievo(p);return!!(D&&D.righe.length)}return false}
 function prevRil(c){const P=prevDi(c.id).filter(p=>!p.capitolato);return P.find(p=>p.postRilievo&&p.stato!=='Superato'&&p.stato!=='Rifiutato')||P.find(p=>p.preRilievo&&p.stato!=='Superato'&&p.stato!=='Rifiutato')||P.find(p=>p.stato==='Accettato')||P.filter(p=>p.stato!=='Superato'&&p.stato!=='Rifiutato').slice(-1)[0]}
 function snapPreRilievo(p){if(!p||p.preRilievo)return;const R={};(p.righe||[]).forEach(r=>{if(r.interna)return;R[r.id]={oggetto:r.oggetto||'',ambiente:r.ambiente||'',listino:+r.listino||0,descrizione:r.descrizione||'',offerta:rigaCalc(r,p).offerta,esclusa:!!r.esclusa}});p.preRilievo={data:today(),righe:R}}
+/* titolare 18/12/2026: trasporto e montaggio non entrano nel differenziale del rilievo (prima non era quotato, si dice al cliente con l'offerta definitiva) */
+const rilServ=r=>!!(r&&(r.montPerc||r.montaggio||isServizio(r)));
+function rilParti(p){const o={L:0,Lu:0,arr:0,serv:0};(p.righe||[]).forEach(r=>{if(r.esclusa||r.interna)return;const x=rigaCalc(r,p);if(!r.abbRil&&rilServ(r)){o.serv+=x.offerta;return}if(!r.abbRil){o.L+=x.L;o.Lu+=(x.Luff??x.L)}o.arr+=x.offerta});return o}
+function rilTotHtml(b,p,tb,tn,sg){const pb=rilParti(b),pn=rilParti(p);const rows=[['Listino degli arredi'+(Math.abs(pb.Lu-pb.L)>0.5||Math.abs(pn.Lu-pn.L)>0.5?' <small style="display:inline" class="subtle">(come lo vede il cliente)</small>':''),pb.L,pn.L],...(Math.abs(pb.Lu-pb.L)>0.5||Math.abs(pn.Lu-pn.L)>0.5?[['Listino vero degli arredi',pb.Lu,pn.Lu,1]]:[]),['Prezzo degli arredi al cliente',pb.arr,pn.arr],['Trasporto e montaggio <small style="display:inline" class="subtle">(prima del rilievo non quotato: si dice ora)</small>',pb.serv,pn.serv]];if(tb.credito||tn.credito)rows.push(['Credito Home Book',-(tb.credito||0),-(tn.credito||0)]);rows.push(['<b>Prezzo totale al cliente</b> (IVA esclusa)',tb.netto,tn.netto],['Costo (merce e montaggio)',tb.costo,tn.costo,1],['Margine BTWN',tb.margNetto,tn.margNetto,1]);
+  return`<div class="table-wrap"><table><thead><tr><th></th><th class="right-txt">Prima del rilievo (rev. ${b.rev})</th><th class="right-txt">Dopo il rilievo</th><th class="right-txt">Differenza</th></tr></thead><tbody>${rows.map(([l,a,n,adm])=>`<tr class="${adm?'adm':''}"><td>${l}</td><td class="amount right-txt">${eur(a)}</td><td class="amount right-txt">${eur(n)}</td><td class="amount right-txt"><b>${sg(n-a)}</b></td></tr>`).join('')}</tbody></table></div>`}
 function deltaRilievo(p){const pr=p&&p.preRilievo;if(!pr)return null;const out=[];let dL=0,dO=0;const ids=new Set();
-  let abb=0;(p.righe||[]).forEach(r=>{if(r.interna)return;if(r.abbRil){if(!r.esclusa)abb+=rigaCalc(r,p).offerta;return}ids.add(r.id);const a=pr.righe[r.id];const x=rigaCalc(r,p);const nowO=r.esclusa?0:x.offerta,nowL=r.esclusa?0:(+r.listino||0)*(+r.qta||1);
+  let abb=0;(p.righe||[]).forEach(r=>{if(r.interna)return;if(r.abbRil){if(!r.esclusa)abb+=rigaCalc(r,p).offerta;return}ids.add(r.id);if(rilServ(r))return;const a=pr.righe[r.id];const x=rigaCalc(r,p);const nowO=r.esclusa?0:x.offerta,nowL=r.esclusa?0:(+r.listino||0)*(+r.qta||1);
     if(!a){if(!r.esclusa){out.push({r,nuova:true,dL:nowL,dO:nowO});dL+=nowL;dO+=nowO}return}
     const preO=a.esclusa?0:a.offerta,preL=a.esclusa?0:a.listino*(+r.qta||1);const descr=(a.descrizione||'')!==(r.descrizione||'');
     if(Math.abs(nowL-preL)>0.5||Math.abs(nowO-preO)>0.5||descr){out.push({r,a,dL:nowL-preL,dO:nowO-preO,descr,preL,nowL});dL+=nowL-preL;dO+=nowO-preO}});
-  Object.entries(pr.righe).forEach(([id,a])=>{if(!ids.has(id)&&!a.esclusa){out.push({tolta:true,a,dL:-a.listino,dO:-a.offerta});dL-=a.listino;dO-=a.offerta}});
+  Object.entries(pr.righe).forEach(([id,a])=>{if(!ids.has(id)&&!a.esclusa&&!rilServ(a)){out.push({tolta:true,a,dL:-a.listino,dO:-a.offerta});dL-=a.listino;dO-=a.offerta}});
   return{righe:out,dL,dO,abb,dC:dO+abb,data:pr.data,base:pr.base}}
 /* ---------- Casa rilevabile: chi la conferma, quando, solleciti ---------- */
 /* Data master del cantiere (S.rilCantiere[sigla]): scende su tutti gli appartamenti del cantiere, salvo quelli con data propria (c.rilevabile.proprio) */
