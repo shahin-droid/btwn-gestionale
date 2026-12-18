@@ -269,7 +269,7 @@ Per ogni richiesta:
 - **Il collaboratore vede tutte le colonne del preventivo** (titolare 17/12/2026, Matteo vedeva solo il listino): nella tabella delle righe
   (`prev-all`) sconto d'acquisto, costo e margine si vedono anche ai collaboratori; il resto `adm` resta solo all'amministratore.
 - Campo "Oggetto" con menu (cucina, mobile bagno, armadio, tavolo, sedie, madia, mobile TV, letto,
-  comodino, scrivania) e testo libero.
+  comodino, scrivania) e testo libero. Un solo menu a tendina: il pulsante ▾ (`oggMenu`), niente elenco del browser (titolare 18/12/2026).
 - Riordini: Binova dal portale, Lema via mail. Nessuna trattenuta al cliente.
 - Nel preventivo "Sconto cliente su tutte" (`scontoTutte`) e "Prezzo obiettivo" (`obiettivoPrev`) usano `openForm` con offerta e margine
   calcolati mentre scrivi (prima usavano `prompt`, che dentro Claude non funziona; 10/12/2026).
