@@ -670,6 +670,11 @@ Per ogni richiesta:
   dopo le 10:00. Restano sempre al titolare: invio allo SdI, mail ai clienti, pagamenti, conferma degli incassi.
   Nel giro della banca l'agente legge anche le **RiBa passive** in scadenza dall'home banking e le confronta con i pagamenti ai fornitori
   del gestionale (to-do se mancano fatture, importi diversi o scadenza entro 7 giorni); mai autorizzarle o pagarle.
+- **Cosa succede sui pagamenti quando si ordina** (titolare 19/12/2026, `previsioneOrdine`, `previsioneHtml`, `previsionePanel`): nella finestra
+  "Invia ordine" il riquadro con i termini (dell'ordine o della scheda del brand), quando arriva la fattura (alla spedizione, o proforma/acconto
+  prima), RiBa (addebito automatico, provvista sul conto, avviso degli effetti per mail) e le scadenze stimate. In Amministrazione › Pagamenti ai
+  fornitori la **Previsione dei prossimi mesi** (uscite ai fornitori, di cui RiBa e stime, entrate dalle rate, differenza) e le **fatture dei
+  fornitori in arrivo** (ordini inviati senza fattura). Avviso all'amministratore per gli ordini inviati senza termini di pagamento.
 - **Fatture dei fornitori** (02/12/2026): riquadro sempre visibile in Economia con "Carica fattura fornitore (PDF o XML)". Il PDF
   (es. Cubo Design / Binova) si legge con `fatturaDaPdf` (numero, data, fornitore, totale, IVA, scadenze "gg.mm.aaaa RB importo",
   "Riferimento"); l'XML con `fattureDaXmlFull` (scadenze con `MP_MODO`, MP12 = RiBa). Le scadenze delle fatture non legate a un ordine
