@@ -638,6 +638,15 @@ Per ogni richiesta:
   gestionale. Legge XML/p7m/PDF, propone le rate per importo (una, o la somma di 2-3) o per descrizione delle righe (`trigDaDescr`: varianti,
   Home Book…), crea la rata se manca, segna la rata **Fatturata** (numero, data, `fatturaId`), spunta i passaggi di fattura e, se lasciato
   spuntato, contratto inviato e firmato. L'incasso resta da confermare a parte.
+- **Amministrazione** (titolare 19/12/2026): la voce Economia si chiama **Amministrazione** ed è divisa in schede (`ammTab`, `#/economia/<scheda>`):
+  Panoramica · **Da fatturare · Fattura SMART** · Incassi · Pagamenti ai fornitori · Fatture emesse · Banca. Nelle commesse i pagamenti
+  restano come passaggi del workflow; la gestione operativa è qui.
+- **Coda Fattura SMART** (titolare 19/12/2026, `r.fs`, `codaFsPanel`, `FS_ST`): "Prepara fattura" sulla rata (`formFatturaXml(r,true)`,
+  controlla CF/P.IVA, indirizzo, codice destinatario o PEC, importi) → `coda` → **Claude nel browser** crea la **bozza** in Fattura SMART
+  e la bozza della mail al cliente con il PDF di Fattura SMART → `bozza` → "Ho mandato la mail" → `cliente` → dopo **5 giorni** (`FS_GG`,
+  modificabile) promemoria → "Ok, invia allo SdI" → `sdi` → Claude invia → `inviata` (rata Fatturata). "Annulla la bozza" prima dello SdI
+  → `annulla` → Claude la cancella → `annullata`: **nessuna nota di credito**. Mai invio allo SdI senza l'ok. Protocollo dell'agente:
+  `gestionale/AGENTE-FATTURE.md` (anche giro settimanale: import, confronto, proforma e RiBa dalla posta).
 - **Fatture dei fornitori** (02/12/2026): riquadro sempre visibile in Economia con "Carica fattura fornitore (PDF o XML)". Il PDF
   (es. Cubo Design / Binova) si legge con `fatturaDaPdf` (numero, data, fornitore, totale, IVA, scadenze "gg.mm.aaaa RB importo",
   "Riferimento"); l'XML con `fattureDaXmlFull` (scadenze con `MP_MODO`, MP12 = RiBa). Le scadenze delle fatture non legate a un ordine
