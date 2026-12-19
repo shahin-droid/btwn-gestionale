@@ -864,8 +864,10 @@ Per ogni richiesta:
   della conferma d'ordine sono vincolanti", blocco prezzi 4 mesi, caparra "nella misura indicata nei termini di pagamento dell'offerta",
   tolto il rimando al 2.5), più le altre versioni del titolare. Poi il gestionale sceglie da solo le CGV giuste in base alla commessa.
   Aperte: firma e timbro BTWN già stampati nell'offerta (proposto, in attesa di risposta).
-- **Fattura SMART**: richiesta API/integrazione inviata al commercialista il 24/11/2026 (da girare a
-  Wolters Kluwer). In attesa di risposta: se c'è un accesso, collegamento automatico dopo lo sgancio.
+- **Fattura SMART** (risposta di Wolters Kluwer, dicembre 2026): Fattura SMART **non ha API** né export automatici. Due strade:
+  **Genya Smart Hub** (servizio aggiuntivo: carica XML FatturaPA prodotti da altri programmi, li firma e li manda allo SdI
+  **mantenendo la nostra numerazione**, gestisce gli esiti, riceve le passive, download locale; caricamento a mano dal portale, niente API)
+  oppure **Arca Evolution** (ERP con API pubbliche: elenco fatture con XML, stati SdI, creazione fatture). Decisione del titolare in sospeso.
 
 - Gestione e configurazione della **nuova commessa B2B / cantiere**: Design Pack per appartamento fatto (26/11/2026);
   rate per acquirente fatte. Da capire con l'uso come gestire le revisioni della personalizzazione (rev. 2).
