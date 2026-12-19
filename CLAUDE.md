@@ -647,6 +647,16 @@ Per ogni richiesta:
   modificabile) promemoria → "Ok, invia allo SdI" → `sdi` → Claude invia → `inviata` (rata Fatturata). "Annulla la bozza" prima dello SdI
   → `annulla` → Claude la cancella → `annullata`: **nessuna nota di credito**. Mai invio allo SdI senza l'ok. Protocollo dell'agente:
   `gestionale/AGENTE-FATTURE.md` (anche giro settimanale: import, confronto, proforma e RiBa dalla posta).
+- **Ritardi delle rate** (titolare 19/12/2026, `rataScad`): due cose diverse. **Fattura in ritardo** = rata Prevista con la data passata
+  e non ancora in coda Fattura SMART (dovevi emettere la fattura). **Pagamento scaduto** = fattura emessa, scadenza (data della rata o
+  vista fattura dalla data fattura) + **5 giorni di tolleranza** (`INC_TOLL`, `S.azienda.incToll`) per vedere il bonifico in banca.
+  Etichette "Da emettere · in ritardo" / "Pagamento scaduto", avvisi separati, filtri "Fatture in ritardo" e "Pagamenti scaduti" in Incassi.
+  "Scaduto" parla sempre del gestionale, non di Fattura SMART.
+- **Nomi delle rate** (titolare 19/12/2026): piano privati **Acconto 1 · Acconto 2 · Saldo** (20/40/40). I nomi vecchi "Acconto alla firma" /
+  "Acconto all'ordine" valgono uguali (`nomeRata`, `RATA_NOMI`) e si rinominano da soli all'apertura nelle commesse col piano 20/40/40.
+- **Bozza o proforma** in Fattura SMART: il numero della fattura nasce solo all'invio allo SdI; al primo giro l'agente verifica le due strade
+  e il titolare sceglie (`AGENTE-FATTURE.md`). Giri dell'agente: coda e posta a inizio e fine di ogni giorno lavorativo; banca ogni 3 giorni
+  dopo le 10:00. Restano sempre al titolare: invio allo SdI, mail ai clienti, pagamenti, conferma degli incassi.
 - **Fatture dei fornitori** (02/12/2026): riquadro sempre visibile in Economia con "Carica fattura fornitore (PDF o XML)". Il PDF
   (es. Cubo Design / Binova) si legge con `fatturaDaPdf` (numero, data, fornitore, totale, IVA, scadenze "gg.mm.aaaa RB importo",
   "Riferimento"); l'XML con `fattureDaXmlFull` (scadenze con `MP_MODO`, MP12 = RiBa). Le scadenze delle fatture non legate a un ordine

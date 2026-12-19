@@ -14,6 +14,22 @@ Nessun dato vero in questo file: è nel repository pubblico.
 - Scrivere sempre con `if_version` (la versione letta), aggiornando il campo `j` intero (JSON compatto, stesso ordine dei campi).
   Se la versione è cambiata: rileggere e rifare. Non toccare altri campi.
 
+## Primo giro: scegliere tra bozza e proforma (da fare una volta)
+
+Il numero definitivo della fattura deve nascere **solo all'invio allo SdI** (niente buchi di numerazione se una fattura
+si annulla). Al primo giro, prima di creare fatture vere, l'agente verifica in Fattura SMART le due strade e riferisce
+al titolare quale è più sicura da automatizzare:
+
+- **(a) Bozza senza numero definitivo**: la fattura salvata come bozza non consuma il numero; si può cancellare senza
+  nota di credito; il PDF della bozza è presentabile al cliente (senza scritte tipo "bozza" ben visibili, o va bene così).
+- **(b) Proforma / preventivo** di Fattura SMART: documento separato, con numerazione sua, PDF per il cliente;
+  verificare che si trasformi in fattura con un clic (stessi dati) e che la proforma non vada allo SdI.
+
+Si sceglie la strada che (1) non consuma il numero della fattura prima dell'ok, (2) dà un PDF giusto per il cliente,
+(3) si trasforma in fattura vera con meno passaggi. Esito scritto in `S.azienda.fsModo` (`bozza` o `proforma`) dal
+titolare; finché non è deciso l'agente si ferma dopo la verifica. Con la proforma `fs.numero` è il numero della proforma
+e il numero della fattura si scrive solo in `inviata`.
+
 ## Stati della coda (`r.fs.stato`)
 
 | Stato | Chi lo mette | Cosa fa l'agente |
@@ -50,7 +66,13 @@ Nessun dato vero in questo file: è nel repository pubblico.
    Poi `fs.stato='annullata'`, `fs.fine` (oggi). La rata resta "Prevista".
 5. Alla fine: riepilogo al titolare (create, inviate, annullate, errori).
 
-## Giro settimanale (lunedì)
+## Giro di ogni giorno lavorativo (inizio e fine giornata)
+
+Il giro della coda qui sopra e quello qui sotto girano **a inizio e a fine di ogni giorno lavorativo**
+(non solo il lunedì). La banca (estratto conto) ogni 3 giorni, non prima delle 10:00: l'agente prepara
+l'abbinamento, il titolare conferma gli incassi dal telefono.
+
+### Fatture e posta
 
 1. Fattura SMART: scaricare gli XML delle fatture **emesse** e **ricevute** dall'ultimo giro e l'elenco con lo stato SdI.
 2. Caricarli nel gestionale (Amministrazione › Fatture emesse › "Da Fattura SMART"; fatture ricevute dallo stesso pulsante)
@@ -64,6 +86,7 @@ Nessun dato vero in questo file: è nel repository pubblico.
 
 ## Regole
 
+- Restano sempre al titolare: **invio allo SdI, mail ai clienti, pagamenti, conferma degli incassi della banca**.
 - Solo le azioni scritte qui. Niente invii allo SdI, mail inviate, pagamenti o cancellazioni fuori da questi stati.
 - Se Fattura SMART chiede di rifare l'accesso o una conferma: fermarsi e chiedere al titolare.
 - Se una schermata di Fattura SMART è cambiata e non è chiaro cosa fare: `errore` con spiegazione, non tentare.
