@@ -115,6 +115,19 @@ A ogni giro leggere la posta arrivata dall'ultimo giro (casella del titolare e, 
 5. Mai rispondere alle mail, mai pagare, mai cancellare mail. Nessuna lettura automatica dei dati nel gestionale
    (ordine, fatture fornitori): la fa il titolare dai Documenti, controllando.
 
+### Banca (ogni 3 giorni, non prima delle 10:00)
+
+1. Home banking, **sola lettura**: scaricare l'estratto conto (Excel o CSV) dall'ultimo giro e prepararlo per
+   Amministrazione › Banca (l'abbinamento agli incassi lo conferma il titolare).
+2. **RiBa passive**: nella sezione RiBa / effetti in scadenza dell'home banking leggere quelle dei prossimi 30 giorni
+   (fornitore, importo, scadenza, riferimento della fattura). Confrontarle con "Pagamenti ai fornitori" del gestionale
+   (scadenze delle fatture ricevute, `c_fattureRic`):
+   - RiBa che corrisponde a una scadenza: niente da fare (se manca la fattura nel gestionale, to-do "manca la fattura di …");
+   - RiBa senza fattura o con importo diverso: to-do all'amministratore "verifica RiBa <fornitore> <importo> del <data>";
+   - RiBa in scadenza entro 7 giorni: to-do "RiBa in scadenza: controlla di avere la provvista sul conto".
+   Mai autorizzare, richiamare o pagare RiBa: lo fa il titolare.
+3. Notifica al telefono del titolare con il riepilogo (movimenti da confermare, RiBa in scadenza).
+
 ## Regole
 
 - Restano sempre al titolare: **invio allo SdI, mail ai clienti, pagamenti, conferma degli incassi della banca**.
