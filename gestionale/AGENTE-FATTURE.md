@@ -84,6 +84,29 @@ l'abbinamento, il titolare conferma gli incassi dal telefono.
    (pagamenti prima della fattura) e gli avvisi di RiBa: per ognuna un to-do all'amministratore con fornitore, importo,
    scadenza e riferimento all'ordine, se non c'è già.
 
+### Pagamenti scaduti: controllo e sollecito
+
+Per ogni rata `Fatturata` con pagamento scaduto (scadenza o data fattura + 5 giorni, come nel gestionale):
+1. cercare il bonifico nell'ultimo estratto conto caricato (Amministrazione › Banca) e nella banca online (sola lettura);
+2. se il bonifico c'è: **non** segnare incassato; to-do all'amministratore "bonifico trovato, conferma l'incasso" con data e importo;
+3. se non c'è: preparare in Outlook una **bozza** di mail di sollecito al cliente (cortese, numero e data della fattura,
+   importo, IBAN, PDF della fattura allegato se c'è). **Non inviarla**: la manda il titolare. Annotare in `r.sollecito`
+   `{il, bozza:true}` per non rifarla prima di 7 giorni.
+
+### Posta in arrivo: fatture, conferme d'ordine, ordini
+
+A ogni giro leggere la posta arrivata dall'ultimo giro (casella del titolare e, se accessibile, info@):
+1. Mail con allegati di **brand, fornitori, rivenditori, squadre di montaggio**: fatture, conferme d'ordine, ordini, proforma,
+   richieste di acconto, avvisi RiBa, preventivi di montaggio.
+2. Riconoscere la **commessa** (nome del cliente, riferimento, numero d'ordine del gestionale, `c_ordini`) e il **tipo** di documento.
+3. Salvare l'allegato nella **cartella OneDrive della commessa**, sottocartella giusta (08_ORDINI/<BRAND> per conferme e ordini,
+   10_AMMINISTRAZIONE per fatture e proforma, 09_MONTAGGIO per i preventivi della squadra), con il nome standard
+   (`COGNOME_TIPO`, vedi CLAUDE.md "File e cartelle"). Se la commessa non si riconosce: cartella `LAVORO/_DA SMISTARE`.
+4. Scrivere un to-do all'amministratore (collezione `c_todo`): "Da verificare: <tipo> di <fornitore> per <commessa>",
+   con il link al file. Nel gestionale "Metti in ordine" / "Leggi" nella scheda Documenti collega il file e lo legge
+   (conferma d'ordine → ordine del brand; fattura → fatture fornitori), sempre da controllare prima di salvare.
+5. Mai rispondere alle mail, mai pagare, mai cancellare mail. Un documento già salvato (stesso nome o stesso numero) non si duplica.
+
 ## Regole
 
 - Restano sempre al titolare: **invio allo SdI, mail ai clienti, pagamenti, conferma degli incassi della banca**.

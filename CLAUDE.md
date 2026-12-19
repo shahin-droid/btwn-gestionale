@@ -652,8 +652,13 @@ Per ogni richiesta:
   vista fattura dalla data fattura) + **5 giorni di tolleranza** (`INC_TOLL`, `S.azienda.incToll`) per vedere il bonifico in banca.
   Etichette "Da emettere · in ritardo" / "Pagamento scaduto", avvisi separati, filtri "Fatture in ritardo" e "Pagamenti scaduti" in Incassi.
   "Scaduto" parla sempre del gestionale, non di Fattura SMART.
-- **Nomi delle rate** (titolare 19/12/2026): piano privati **Acconto 1 · Acconto 2 · Saldo** (20/40/40). I nomi vecchi "Acconto alla firma" /
-  "Acconto all'ordine" valgono uguali (`nomeRata`, `RATA_NOMI`) e si rinominano da soli all'apertura nelle commesse col piano 20/40/40.
+- **Nomi delle rate** (titolare 19/12/2026, ripensamento dello stesso giorno): piano privati **Acconto alla firma · Acconto all'ordine · Saldo**
+  (20/40/40); Home Book e varianti **tutto alla firma**. I nomi "Acconto 1/2" (usati un giorno) tornano da soli ai nomi di sempre (`RATA_NOMI`, `nomeRata`).
+- **Sollecito dei pagamenti scaduti**: l'agente controlla la banca; se il bonifico c'è crea il to-do "conferma l'incasso", se no prepara la
+  **bozza** della mail di sollecito in Outlook. La mail la manda il titolare.
+- **Posta dei fornitori**: l'agente legge la posta a ogni giro, salva fatture, conferme d'ordine, ordini, proforma nella cartella OneDrive della
+  commessa (sottocartella e nome standard, altrimenti `LAVORO/_DA SMISTARE`) con un to-do "da verificare"; nel gestionale si collegano con
+  "Metti in ordine" / "Leggi".
 - **Bozza o proforma** in Fattura SMART: il numero della fattura nasce solo all'invio allo SdI; al primo giro l'agente verifica le due strade
   e il titolare sceglie (`AGENTE-FATTURE.md`). Giri dell'agente: coda e posta a inizio e fine di ogni giorno lavorativo; banca ogni 3 giorni
   dopo le 10:00. Restano sempre al titolare: invio allo SdI, mail ai clienti, pagamenti, conferma degli incassi.
