@@ -656,9 +656,11 @@ Per ogni richiesta:
   (20/40/40); Home Book e varianti **tutto alla firma**. I nomi "Acconto 1/2" (usati un giorno) tornano da soli ai nomi di sempre (`RATA_NOMI`, `nomeRata`).
 - **Sollecito dei pagamenti scaduti**: l'agente controlla la banca; se il bonifico c'è crea il to-do "conferma l'incasso", se no prepara la
   **bozza** della mail di sollecito in Outlook. La mail la manda il titolare.
-- **Posta dei fornitori**: l'agente legge la posta a ogni giro, salva fatture, conferme d'ordine, ordini, proforma nella cartella OneDrive della
-  commessa (sottocartella e nome standard, altrimenti `LAVORO/_DA SMISTARE`) con un to-do "da verificare"; nel gestionale si collegano con
-  "Metti in ordine" / "Leggi".
+- **Documenti dalla posta** (titolare 19/12/2026; **OneDrive non si tocca**, le cartelle saranno un lavoro a parte): l'agente legge la posta
+  a ogni giro e carica fatture, conferme d'ordine, ordini, proforma, RiBa, preventivi di montaggio nell'**archivio file del gestionale**
+  (capability `assets`, `{upload:"interact"}`) con una riga in `S.arrivi` (`c_arrivi`). Se è sicuro del cliente (`a.sicura`) il documento va da
+  solo nei Documenti della commessa (`arriviAuto`, file con `asset`/`assetUrl`, "archivio condiviso"); altrimenti in Amministrazione ›
+  **Dalla posta** (`arriviPanel`): Vedi (anteprima), Assegna (commessa + tipo), Scarta, Cambia. Avviso all'amministratore finché ce ne sono.
 - **Bozza o proforma** in Fattura SMART: il numero della fattura nasce solo all'invio allo SdI; al primo giro l'agente verifica le due strade
   e il titolare sceglie (`AGENTE-FATTURE.md`). Giri dell'agente: coda e posta a inizio e fine di ogni giorno lavorativo; banca ogni 3 giorni
   dopo le 10:00. Restano sempre al titolare: invio allo SdI, mail ai clienti, pagamenti, conferma degli incassi.

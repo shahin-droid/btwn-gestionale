@@ -95,17 +95,25 @@ Per ogni rata `Fatturata` con pagamento scaduto (scadenza o data fattura + 5 gio
 
 ### Posta in arrivo: fatture, conferme d'ordine, ordini
 
+**OneDrive non si tocca** (titolare 19/12/2026: le cartelle saranno un lavoro a parte). I documenti vanno nel gestionale.
+
 A ogni giro leggere la posta arrivata dall'ultimo giro (casella del titolare e, se accessibile, info@):
 1. Mail con allegati di **brand, fornitori, rivenditori, squadre di montaggio**: fatture, conferme d'ordine, ordini, proforma,
-   richieste di acconto, avvisi RiBa, preventivi di montaggio.
-2. Riconoscere la **commessa** (nome del cliente, riferimento, numero d'ordine del gestionale, `c_ordini`) e il **tipo** di documento.
-3. Salvare l'allegato nella **cartella OneDrive della commessa**, sottocartella giusta (08_ORDINI/<BRAND> per conferme e ordini,
-   10_AMMINISTRAZIONE per fatture e proforma, 09_MONTAGGIO per i preventivi della squadra), con il nome standard
-   (`COGNOME_TIPO`, vedi CLAUDE.md "File e cartelle"). Se la commessa non si riconosce: cartella `LAVORO/_DA SMISTARE`.
-4. Scrivere un to-do all'amministratore (collezione `c_todo`): "Da verificare: <tipo> di <fornitore> per <commessa>",
-   con il link al file. Nel gestionale "Metti in ordine" / "Leggi" nella scheda Documenti collega il file e lo legge
-   (conferma d'ordine → ordine del brand; fattura → fatture fornitori), sempre da controllare prima di salvare.
-5. Mai rispondere alle mail, mai pagare, mai cancellare mail. Un documento già salvato (stesso nome o stesso numero) non si duplica.
+   avvisi RiBa, preventivi di montaggio. Saltare quelle già caricate (stesso `mailId` + nome del file in `c_arrivi`).
+2. Caricare l'allegato nell'**archivio file del gestionale**: prima `Artifact` `action:"read"` sull'artifact ufficiale (una volta
+   per sessione), poi `Artifact` publish con `url` dell'ufficiale, `file_path` dell'allegato salvato in locale e `asset:true`.
+   Il risultato dà `id` e `url` del file.
+3. Riconoscere la **commessa** (nome del cliente, riferimento, numero d'ordine, `c_commesse`, `c_ordini`) e il **tipo**
+   (`FATTURA`, `CONFERMA D'ORDINE`, `ORDINE`, `PROFORMA`, `AVVISO RIBA`, `PREVENTIVO MONTAGGIO`, `ALTRO`).
+4. Scrivere una riga nella collezione `c_arrivi` (documento con id = id della riga, campi `j` = JSON compatto e `o` = Date.now()):
+   `{id, il (oggi), da (mittente), oggetto, mailId, tipo, fornitore, numero, importo, asset (id), url, nome (nome del file), mime, size,
+   commessaId, sicura, stato:"nuovo", nota}`.
+   - `sicura:true` solo se la commessa è certa (cliente e riferimento coincidono): il gestionale la mette da solo nei Documenti
+     della commessa. Se c'è un dubbio: `commessaId` come proposta e `sicura:false`, oppure vuoto: la assegna il titolare in
+     Amministrazione › Dalla posta, guardando il documento.
+   - Se in `meta/main` il campo `__arrays` non contiene `"arrivi"`, aggiungerlo (senza toccare altro).
+5. Mai rispondere alle mail, mai pagare, mai cancellare mail. Nessuna lettura automatica dei dati nel gestionale
+   (ordine, fatture fornitori): la fa il titolare dai Documenti, controllando.
 
 ## Regole
 
