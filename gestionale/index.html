@@ -623,7 +623,7 @@ function alerts(){
   fsAttive().forEach(r=>{const c=commessa(r.commessaId),d=r.fs.dati||{},chi=d.cognome?((d.nome||'')+' '+d.cognome).trim():d.den||'';
     if(r.fs.stato==='bozza')out.push({sev:2,icon:'euro',t:`Fattura pronta in Fattura SMART: mandala a ${chi}`,s:`${c.nome} · ${r.descrizione}${r.fs.numero?' · bozza n. '+r.fs.numero:''} · bozza della mail in Outlook`,go:'#/economia/fatturare'});
     if(fsPronta(r))out.push({sev:2,icon:'euro',t:`Puoi inviare allo SdI la fattura di ${chi}`,s:`${c.nome} · mandata al cliente il ${fd(r.fs.mailIl)} · dai l'ok in Amministrazione`,go:'#/economia/fatturare'});
-    if(r.fs.stato==='errore')out.push({sev:3,icon:'euro',t:`Fattura SMART: errore sulla fattura di ${chi}`,s:`${c.nome} · ${r.fs.err||''}`,go:'#/economia'})});
+    if(r.fs.stato==='errore')out.push({sev:3,icon:'euro',t:`Fattura SMART: errore sulla fattura di ${chi}`,s:`${c.nome} · ${r.fs.err||''}`,go:'#/economia/fatturare'})});
   S.rate.forEach(r=>{
     if(r.stato==='Incassata'||!r.scadenza)return;const d=daysTo(r.scadenza);const c=commessa(r.commessaId);if(!c)return;const u=r.unitaId&&byId('unita',r.unitaId);
     if(d<0)out.push({entro:r.scadenza,sev:d<-60?3:2,icon:'euro',t:`${r.descrizione}${u?' · '+u.codice:''} scaduta da ${-d} gg`,s:`${c.nome} · ${eur(r.importo)}${d<-60?' · oltre 60 gg: valutare diffida ex art. 1454 c.c.':''}`,go:`#/commessa/${c.id}/pagamenti`});
