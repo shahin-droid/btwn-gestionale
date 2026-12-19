@@ -661,6 +661,10 @@ Per ogni richiesta:
   (capability `assets`, `{upload:"interact"}`) con una riga in `S.arrivi` (`c_arrivi`). Se è sicuro del cliente (`a.sicura`) il documento va da
   solo nei Documenti della commessa (`arriviAuto`, file con `asset`/`assetUrl`, "archivio condiviso"); altrimenti in Amministrazione ›
   **Dalla posta** (`arriviPanel`): Vedi (anteprima), Assegna (commessa + tipo), Scarta, Cambia. Avviso all'amministratore finché ce ne sono.
+  **RiBa e insoluti dei fornitori** (titolare 19/12/2026, oggi Cubo Design per Binova e Miton): l'avviso degli effetti emessi (`AVVISO RIBA`,
+  `a.effetti`) e la lettera di insoluto (`INSOLUTO`, `a.importo`, `a.iban`) non sono di una commessa (`arrAmm`, stato `amministrazione`):
+  riquadro a parte in Dalla posta; avvisi "RiBa … il …" 7 giorni prima e "Insoluto … da pagare" (ordini e consegne bloccati, premi a rischio)
+  finché non si segna "Pagato" (`a.pagato`). Il bonifico lo fa il titolare.
 - **Bozza o proforma** in Fattura SMART: il numero della fattura nasce solo all'invio allo SdI; al primo giro l'agente verifica le due strade
   e il titolare sceglie (`AGENTE-FATTURE.md`). Giri dell'agente: coda e posta a inizio e fine di ogni giorno lavorativo; banca ogni 3 giorni
   dopo le 10:00. Restano sempre al titolare: invio allo SdI, mail ai clienti, pagamenti, conferma degli incassi.

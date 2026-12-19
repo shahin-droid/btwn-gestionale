@@ -112,6 +112,16 @@ A ogni giro leggere la posta arrivata dall'ultimo giro (casella del titolare e, 
      della commessa. Se c'è un dubbio: `commessaId` come proposta e `sicura:false`, oppure vuoto: la assegna il titolare in
      Amministrazione › Dalla posta, guardando il documento.
    - Se in `meta/main` il campo `__arrays` non contiene `"arrivi"`, aggiungerlo (senza toccare altro).
+   - **Documenti dell'amministrazione** (non di una commessa): `amm:true`, `commessaId:""`, `sicura:true` → il gestionale li mette in
+     Amministrazione › Dalla posta › "RiBa e insoluti dei fornitori", con gli avvisi giusti. Oggi (dicembre 2026) le RiBa sono con
+     **Cubo Design** (Binova, Miton), che manda per mail due PDF:
+     - **avviso degli effetti emessi** (file tipo `R_LETT_INC_PAG_*.pdf`, "abbiamo emesso gli effetti come di seguito indicati"):
+       `tipo:"AVVISO RIBA"`, `fornitore`, `effetti:[{scad:"AAAA-MM-GG", importo, fatture:[{n, data, importo}]}]` (uno per "Effetto RI.BA.").
+       Controllare che le fatture elencate ci siano tra le fatture ricevute (`c_fattureRic`): se ne manca una, scriverlo in `nota`.
+     - **lettera di insoluto** (file tipo `R_INSOLUTI_LETTERA_*.pdf`, "comunicazione di insoluto"): `tipo:"INSOLUTO"`, `fornitore`,
+       `importo` (importo totale), `iban` (quello indicato per il saldo), `fatture:[{n, data, importo, scad}]`.
+       Il gestionale mostra l'avviso rosso "ordini e consegne bloccati"; il bonifico lo fa il titolare, poi segna "Pagato".
+   - Per questi due documenti non creare to-do: gli avvisi li fa il gestionale (RiBa entro 7 giorni, insoluto da pagare).
 5. Mai rispondere alle mail, mai pagare, mai cancellare mail. Nessuna lettura automatica dei dati nel gestionale
    (ordine, fatture fornitori): la fa il titolare dai Documenti, controllando.
 
