@@ -69,8 +69,8 @@ e il numero della fattura si scrive solo in `inviata`.
 ## Giro di ogni giorno lavorativo (inizio e fine giornata)
 
 Il giro della coda qui sopra e quello qui sotto girano **a inizio e a fine di ogni giorno lavorativo**
-(non solo il lunedì). La banca (estratto conto) ogni 3 giorni, non prima delle 10:00: l'agente prepara
-l'abbinamento, il titolare conferma gli incassi dal telefono.
+(non solo il lunedì). La banca (estratto conto) ogni 3 giorni, non prima delle 10:00: l'agente inserisce i
+movimenti e abbina da solo gli incassi sicuri; quelli dubbi li assegna al titolare con un to-do (titolare 20/12/2026).
 
 ### Fatture e posta
 
@@ -88,7 +88,8 @@ l'abbinamento, il titolare conferma gli incassi dal telefono.
 
 Per ogni rata `Fatturata` con pagamento scaduto (scadenza o data fattura + 5 giorni, come nel gestionale):
 1. cercare il bonifico nell'ultimo estratto conto caricato (Amministrazione › Banca) e nella banca online (sola lettura);
-2. se il bonifico c'è: **non** segnare incassato; to-do all'amministratore "bonifico trovato, conferma l'incasso" con data e importo;
+2. se il bonifico c'è: se il giro banca l'ha già abbinato (movimento `abbinato` con la fattura in `fatturaIds`) non serve nulla;
+   se è rimasto "da abbinare", il to-do al titolare lo crea il giro banca (non duplicarlo);
 3. se non c'è: preparare in Outlook una **bozza** di mail di sollecito al cliente (cortese, numero e data della fattura,
    importo, IBAN, PDF della fattura allegato se c'è). **Non inviarla**: la manda il titolare. Annotare in `r.sollecito`
    `{il, bozza:true}` per non rifarla prima di 7 giorni.
@@ -127,20 +128,30 @@ A ogni giro leggere la posta arrivata dall'ultimo giro (casella del titolare e, 
 
 ### Banca (ogni 3 giorni, non prima delle 10:00)
 
-1. Home banking, **sola lettura**: scaricare l'estratto conto (Excel o CSV) dall'ultimo giro e prepararlo per
-   Amministrazione › Banca (l'abbinamento agli incassi lo conferma il titolare).
-2. **RiBa passive**: nella sezione RiBa / effetti in scadenza dell'home banking leggere quelle dei prossimi 30 giorni
+1. Home banking, **sola lettura**: leggere i movimenti dall'ultimo giro e salvarli in CSV in `Documenti/BTWN-agente/banca`.
+2. **Incassi nel gestionale** (titolare 20/12/2026: li inserisce e li abbina l'agente, non il titolare). Le **entrate** vanno
+   nella collezione `c_banca`, con lo stesso formato di "Carica estratto conto" (documento `{j, o}`; movimento
+   `{id:"<data>|<importo 2 decimali>|<prime 40 lettere della descrizione in maiuscolo>", data, importo, desc, cerca:"", stato, importato}`;
+   doc_id = id con i caratteri non ammessi sostituiti da `_`). Non usare il pulsante: preseleziona da solo le conferme.
+   - entrate che non sono pagamenti dei clienti (mutui e finanziamenti, rimborsi assicurativi, giroconti, storni): `ignorato`;
+   - bonifico di un cliente **sicuro** (stesso importo della fattura emessa ±1 € e nome del cliente o numero di fattura che
+     coincidono): movimento `abbinato` con `fatturaIds` e `nota` "Fattura n. … · CLIENTE"; sulla fattura `incasso`
+     `{data, come:"Bonifico", nota:"Riconciliata con bonifico del … (abbinato da Claude, giro banca)", da, il}`; le rate in
+     `rataIds` non ancora incassate diventano `Incassata` con `dataIncasso`;
+   - **dubbio** (importo diverso, più fatture possibili, nessuna fattura, pagamento parziale o cumulativo): movimento
+     `da abbinare` e to-do al titolare "Abbina bonifico <nome> <importo> € del <data>" con nella nota cosa si è trovato.
+3. **RiBa passive**: nella sezione RiBa / effetti in scadenza dell'home banking leggere quelle dei prossimi 30 giorni
    (fornitore, importo, scadenza, riferimento della fattura). Confrontarle con "Pagamenti ai fornitori" del gestionale
    (scadenze delle fatture ricevute, `c_fattureRic`):
    - RiBa che corrisponde a una scadenza: niente da fare (se manca la fattura nel gestionale, to-do "manca la fattura di …");
    - RiBa senza fattura o con importo diverso: to-do all'amministratore "verifica RiBa <fornitore> <importo> del <data>";
    - RiBa in scadenza entro 7 giorni: to-do "RiBa in scadenza: controlla di avere la provvista sul conto".
    Mai autorizzare, richiamare o pagare RiBa: lo fa il titolare.
-3. Notifica al telefono del titolare con il riepilogo (movimenti da confermare, RiBa in scadenza).
+4. Notifica al telefono del titolare con il riepilogo (incassi abbinati, bonifici lasciati a lui con il motivo, RiBa in scadenza).
 
 ## Regole
 
-- Restano sempre al titolare: **invio allo SdI, mail ai clienti, pagamenti, conferma degli incassi della banca**.
+- Restano sempre al titolare: **invio allo SdI, mail ai clienti, pagamenti, incassi dubbi della banca** (quelli sicuri li abbina l'agente).
 - Solo le azioni scritte qui. Niente invii allo SdI, mail inviate, pagamenti o cancellazioni fuori da questi stati.
 - Se Fattura SMART chiede di rifare l'accesso o una conferma: fermarsi e chiedere al titolare.
 - Se una schermata di Fattura SMART è cambiata e non è chiaro cosa fare: `errore` con spiegazione, non tentare.
