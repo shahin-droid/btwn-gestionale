@@ -609,6 +609,9 @@ Per ogni richiesta:
   in **Economia**, anche più file insieme → `movimentiDaFile` (`movimentiDaTesto` / `movimentiDaCsv` / `movimentiDaXlsx`, il .xls vecchio no) → `candidatiRata` (importo con/senza IVA o totale fattura, nome cliente, n. fattura) →
   `formBanca`: **propone, l'amministratore conferma** (mai incassi automatici). Movimenti in `S.banca`
   (abbinato / ignorato / da abbinare). Mai committare estratti conto o dati bancari veri.
+- **Agente banca** (titolare 20/12/2026): il giro banca programmato (Claude in Chrome, vedi `gestionale/AGENTE-FATTURE.md` › Banca)
+  scrive da solo le entrate in `c_banca` e abbina i bonifici sicuri (movimento `abbinato` + `fatturaIds`, `f.incasso`, rate `Incassata`);
+  i dubbi restano "da abbinare" con un to-do al titolare. La regola "mai incassi automatici" vale per il gestionale (`formBanca`), non per l'agente.
 - **Riconciliazione fatture ↔ banca** (titolare 03/12/2026, Economia, `riconcilia`/`riconciliaPanel`): abbina fatture emesse e bonifici in entrata
   (stesso importo + nome o numero di fattura in causale; un bonifico per più fatture; una fattura in più bonifici; stesso nome con importo
   diverso = "da chiarire"). Mostra fatture non pagate con i giorni dall'emissione, bonifici senza fattura, incassate senza bonifico
