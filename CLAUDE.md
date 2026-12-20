@@ -792,6 +792,14 @@ Per ogni richiesta:
   (`caricaOutlook`, `outlook_calendar_search`, 60 giorni avanti o indietro), in grigio con l'etichetta "Outlook", solo lettura, non salvati
   nell'archivio; quelli già presenti nel gestionale (stesso giorno e titolo) non si ripetono. Interruttore "Mostra anche il mio calendario Outlook".
 
+## Mac del titolare: Chrome + Claude (titolare 20/12/2026)
+
+- Guida e testi delle attività in `gestionale/MAC-CLAUDE-CHROME.md`. Profilo Chrome **"Claude – lavoro"** con la mail di lavoro btwn.it
+  (Gmail personale solo nel profilo personale; Safari per le ricerche personali); Claude in Chrome con l'account del Team BTWN. **I preferiti non si toccano.**
+- Siti con "Consenti sempre" dopo l'accesso fatto dal titolare: Fattura SMART, Outlook/M365, claude.ai, GitHub, Fireflies, ClickUp, Lovable, home banking (solo lettura).
+- Attività programmate dell'app Claude: "Agente fatture e posta BTWN" lun–ven 8:40 e 18:10; "Banca BTWN" ogni 3 giorni alle 10:20.
+- **Il Mac non si accende né lavora da solo prima che arrivi il titolare**: niente `pmset`, niente "tieni sveglio"; i giri saltati si recuperano alla riattivazione.
+
 ## Dove vive il gestionale (dal 24/11/2026)
 
 - Il gestionale in uso è nell'account **Claude Team "Btwn"**: artifact "BTWN · Bussola – ufficiale" (archivio
