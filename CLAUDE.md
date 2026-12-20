@@ -797,7 +797,8 @@ Per ogni richiesta:
 - Guida e testi delle attività in `gestionale/MAC-CLAUDE-CHROME.md`. Profilo Chrome **"Claude – lavoro"** con la mail di lavoro btwn.it
   (Gmail personale solo nel profilo personale; Safari per le ricerche personali); Claude in Chrome con l'account del Team BTWN. **I preferiti non si toccano.**
 - Siti con "Consenti sempre" dopo l'accesso fatto dal titolare: Fattura SMART, Outlook/M365, claude.ai, GitHub, Fireflies, ClickUp, Lovable, home banking (solo lettura).
-- Attività programmate dell'app Claude: "Agente fatture e posta BTWN" lun–ven 8:40 e 18:10; "Banca BTWN" ogni 3 giorni alle 10:20.
+- Attività dell'app Claude (sezione **Pianificate**, create il 20/12/2026): "Agente fatture e posta BTWN (mattina)" lun–ven 8:40 e "(sera)" 18:10;
+  "Banca BTWN" ogni giorno alle 10:20, con il giro vero solo ogni 3 giorni (file `ultimo-giro-banca.txt`). Profilo di lavoro riusato e rinominato.
 - **Il Mac non si accende né lavora da solo prima che arrivi il titolare**: niente `pmset`, niente "tieni sveglio"; i giri saltati si recuperano alla riattivazione.
 
 ## Dove vive il gestionale (dal 24/11/2026)

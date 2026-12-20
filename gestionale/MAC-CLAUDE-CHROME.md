@@ -20,6 +20,9 @@ Nessun dato vero in questo file (è nel repository pubblico): il link dell'uffic
 3. Chiudi la scheda. La Gmail personale resta nel profilo personale: non toglierla.
 
 ### Creare il profilo
+> Fatto il 20/12/2026: **riusato** il profilo di lavoro che c'era già (con l'account Google della mail btwn.it), rinominato
+> "Claude – lavoro". Va bene così: basta che dentro ci sia solo lavoro (le cose personali vanno nel profilo personale).
+
 1. In Chrome clicca sul tondo del profilo in alto a destra → **Aggiungi** (o "Altri profili" → "Aggiungi").
 2. Strada A: **"Continua senza un account"**. Strada B o account già esistente: **"Accedi"** con la mail di lavoro.
 3. Nome del profilo: **Claude – lavoro**. Scegli un colore diverso (es. arancione), così lo riconosci subito.
@@ -51,6 +54,8 @@ alla domanda dell'estensione scegli **"Consenti sempre"** (oppure: icona Claude 
 | Lovable | `lovable.dev` |
 | Home banking | l'indirizzo che vedi nella barra **dopo** l'accesso (Banco BPM) |
 
+- Il "Consenti sempre" lo clicchi **tu**: l'estensione non può approvare i propri permessi né usare i menu di Chrome.
+  Arriva alla prima prova ("Esegui ora"), sito per sito. Fireflies, ClickUp e Lovable: quando Claude ci lavora la prima volta.
 - **Non** dare "Consenti sempre" alle pagine di accesso (login Microsoft, Google, banca): l'accesso lo fai sempre tu.
 - Home banking: Chrome non ha un "solo lettura" per sito; il limite (solo leggere e scaricare l'estratto conto e le RiBa)
   sta nelle istruzioni dell'agente. Se la banca chiede una conferma (codice, app, SMS) l'agente si ferma e ti avvisa.
@@ -63,14 +68,15 @@ alla domanda dell'estensione scegli **"Consenti sempre"** (oppure: icona Claude 
 
 ## 3 · Attività programmate dell'app Claude sul Mac
 
-App **Claude** → **Attività programmate** (Scheduled) → **Nuova attività**. Per ognuna: nome, orario, testo (sotto),
+App **Claude** → **Pianificate** (nell'app si chiama così) → **Nuova attività**. Per ognuna: nome, orario, testo (sotto),
 cartella di lavoro `Documenti/BTWN-agente` (creala in Finder) e **notifiche attive** (al telefono).
+Il **permesso sulla cartella** si dà a mano in ogni attività (clic sul ⚠️ accanto alla cartella).
 Prima di salvare, nella sezione Connettori/strumenti dell'attività lascia attivi **Claude in Chrome**, **Microsoft 365**
 e l'accesso agli **artifact** (archivio del gestionale).
 
 ### A · "Agente fatture e posta BTWN"
-- Quando: **giorni lavorativi (lun–ven) alle 8:40** e **alle 18:10**. Se l'app permette un solo orario per attività,
-  crea due attività con lo stesso testo: "… (mattina)" e "… (sera)".
+- Quando: **giorni lavorativi (lun–ven) alle 8:40** e **alle 18:10**. L'app permette un solo orario per attività:
+  sono **due attività** con lo stesso testo, "Agente fatture e posta BTWN (mattina)" e "… (sera)".
 - Testo da incollare (sostituisci `<LINK DELL'UFFICIALE>` con il link del gestionale):
 
 ```
@@ -91,8 +97,8 @@ Se un sito chiede di rifare l'accesso o una conferma (codice, SMS, app): fermati
 ```
 
 ### B · "Banca BTWN"
-- Quando: **ogni 3 giorni alle 10:20**. Se l'app non ha "ogni 3 giorni": imposta **ogni giorno alle 10:20**;
-  il testo controlla da solo se sono passati 3 giorni.
+- Quando: **ogni giorno alle 10:20** (nell'app "ogni 3 giorni" non si imposta in modo affidabile);
+  il testo legge `ultimo-giro-banca.txt` e si ferma se sono passati meno di 3 giorni.
 - Testo da incollare:
 
 ```
@@ -115,16 +121,18 @@ Mai bonifici, mai autorizzare o richiamare RiBa, mai confermare incassi, mai cam
 - Le attività saltate mentre il Mac dorme partono con **un giro di recupero** quando lo riattivi al mattino
   (un recupero per attività, l'ultimo orario mancato): es. il giro delle 18:10 saltato parte alla riattivazione;
   quello delle 8:40 parte all'orario se sei già al Mac, altrimenti appena lo riattivi.
+- Controllo veloce: nel **Terminale** scrivi `pmset -g sched` (solo lettura): se non compare nessuna riga di accensione
+  o riattivazione, è tutto a posto. Se compare qualcosa, non toglierlo da solo: chiedi.
 - Controllo: Impostazioni di Sistema → Batteria / Risparmio energia → "Riattiva per l'accesso alla rete" può restare
   com'è, ma **"Avvia o riattiva" programmato** (Programma) deve essere spento.
 
 ### Dove vedere se un giro è saltato o recuperato
-App Claude → **Attività programmate** → clic sull'attività → **Cronologia** (Esecuzioni): ogni giro con data e ora;
+App Claude → **Pianificate** → clic sull'attività → **Cronologia** (Esecuzioni): ogni giro con data e ora;
 quelli di recupero partono all'ora della riattivazione, non all'orario previsto. Clic su un giro = la sua conversazione
 con il riepilogo.
 
 ### Prova del primo giorno
-1. Dopo aver creato le attività, apri "Agente fatture e posta BTWN" → **Esegui ora**: deve fare il **Primo giro**
+1. Dopo aver creato le attività, apri "Agente fatture e posta BTWN (mattina)" → **Esegui ora**: deve fare il **Primo giro**
    (verifica bozza o proforma, nessuna fattura vera) e riferire.
 2. Sera: lascia il Mac in stop prima delle 18:10. Mattina dopo: riattivalo e guarda in Cronologia che il giro delle 18:10
    sia partito come recupero (uno solo).
