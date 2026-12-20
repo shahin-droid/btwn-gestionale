@@ -138,6 +138,8 @@ A ogni giro leggere la posta arrivata dall'ultimo giro (casella del titolare e, 
      coincidono): movimento `abbinato` con `fatturaIds` e `nota` "Fattura n. … · CLIENTE"; sulla fattura `incasso`
      `{data, come:"Bonifico", nota:"Riconciliata con bonifico del … (abbinato da Claude, giro banca)", da, il}`; le rate in
      `rataIds` non ancora incassate diventano `Incassata` con `dataIncasso`;
+   - **mai sicuro se lo stesso cliente ha due o più rate o fatture aperte con lo stesso importo** (±1 €), anche se il nome
+     coincide: senza il numero di fattura nella causale è sempre un dubbio (titolare 20/12/2026);
    - **dubbio** (importo diverso, più fatture possibili, nessuna fattura, pagamento parziale o cumulativo): movimento
      `da abbinare` e to-do al titolare "Abbina bonifico <nome> <importo> € del <data>" con nella nota cosa si è trovato.
 3. **RiBa passive**: nella sezione RiBa / effetti in scadenza dell'home banking leggere quelle dei prossimi 30 giorni

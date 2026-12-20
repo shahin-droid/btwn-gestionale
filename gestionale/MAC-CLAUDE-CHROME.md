@@ -107,7 +107,7 @@ Prima controlla il file Documenti/BTWN-agente/ultimo-giro-banca.txt: se contiene
 Segui la sezione "Banca" di gestionale/AGENTE-FATTURE.md (repository shahin-droid/btwn-gestionale). Gestionale: <LINK DELL'UFFICIALE> (dati con lo strumento ArtifactData).
 Banca: Banco BPM, YouBusiness Web. Se la sessione non è aperta e la banca chiede l'accesso o un codice: fermati, non toccare i campi di accesso, avvisa e non scrivere la data del giro.
 1. Home banking, SOLA LETTURA: movimenti dall'ultimo giro, salvati in CSV in Documenti/BTWN-agente/banca.
-2. Inserisci tu le entrate nel gestionale (c_banca) e abbina tu i bonifici sicuri a cliente, fattura e commessa (fattura incassata, rate incassate), come da protocollo; entrate che non sono dei clienti → ignorato; nel dubbio lascia "da abbinare" e assegna un to-do a Shahin con il motivo.
+2. Inserisci tu le entrate nel gestionale (c_banca) e abbina tu i bonifici sicuri a cliente, fattura e commessa (fattura incassata, rate incassate), come da protocollo; entrate che non sono dei clienti → ignorato; se lo stesso cliente ha due o più rate o fatture aperte con lo stesso importo e la causale non dice il numero di fattura, è sempre un dubbio; nel dubbio lascia "da abbinare" e assegna un to-do a Shahin con il motivo.
 3. RiBa passive dei prossimi 30 giorni: confrontale con i Pagamenti ai fornitori del gestionale (c_fattureRic) e crea i to-do previsti dal protocollo (manca la fattura, importo diverso, scadenza entro 7 giorni: controlla la provvista).
 4. Scrivi la data di oggi in Documenti/BTWN-agente/ultimo-giro-banca.txt.
 5. Riepilogo per il telefono: incassi abbinati, bonifici lasciati a te con il motivo, RiBa in scadenza, cose da controllare.
