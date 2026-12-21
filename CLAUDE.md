@@ -702,8 +702,8 @@ Per ogni richiesta:
 - **Service per rivenditore** (titolare 02/12/2026): merce comprata con il nostro sconto per un rivenditore (oggi **MO1950**, `rivService`)
   e **rifatturata solo al costo, a vista fattura**. Collegando la fattura del fornitore a "Service per rivenditore" nasce il riaddebito
   (`f.service`, `f.riaddebito`: Da fatturare → "Dati fattura" da copiare in Fattura SMART + numero/data → Fatturata → "Incassata" confermata a mano).
-  Riquadro "Service per rivenditore · MO1950" (`serviceRivPanel`); avvisi all'amministratore: fattura da emettere, e rivenditore che non ha
-  pagato a 5 giorni da una RiBa. Non entra nei costi o margini delle commesse.
+  Dal 21/12/2026 sostituito dal **Conto con il rivenditore** (sopra): le voci si rifatturano insieme quando decide il titolare; resta l'avviso
+  del rivenditore che non ha pagato a 5 giorni da una RiBa. Non entra nei costi o margini delle commesse.
 
 ### Costi di BTWN e conto economico (titolare 03/12/2026)
 - Obiettivo: capire quanto costa BTWN rispetto a quanto guadagna (oggi il margine è solo quello delle commesse).
