@@ -57,6 +57,8 @@ Per ogni richiesta:
 - **Commesse dei clienti di cantiere** (titolare 04/12/2026): nome = sigla del cantiere + unità + cliente, es. "TGO 10.05.25 · ROSSI MARIO",
   "OIKOS B32 · ROSSI" (`nomeCantNuovo`, le commesse vecchie si rinominano da sole all'apertura; anche `aqCrea` e "+ Cliente segnalato").
   Cambiando cantiere o unità da "Configura" (titolare 21/12/2026, `spostaUnitaCant`) l'unità passa al cantiere nuovo e lascia il vecchio se nessun'altra commessa la usa; la nuova commessa ha sempre la data di creazione (`creata`).
+  Nella finestra "Nuova commessa" (titolare 21/12/2026) ci sono anche **telefono ed email** del cliente (`nuovoTel`, `nuovoEmail`): il cliente nuovo nasce in rubrica con i contatti; se si sceglie un cliente già in rubrica completano la sua scheda solo dove mancano.
+  **Cliente società** (es. una SRL che firma per l'acquirente, titolare 21/12/2026): nei nomi dei file il cognome si prende dal nome della commessa (`prefissoDoc`: SIGLA_UNITÀ_ROSSI_TIPO, non …_SRL_…).
 - **Caselle dei numeri senza frecce** (titolare 18/12/2026): niente frecce su/giù, la rotella e i tasti freccia non cambiano la cifra; la cifra si scrive a mano e deve leggersi tutta (listino della riga 92px, "al cliente" 86px).
 - Le opzioni escluse o non pertinenti sono **in grigio o nascoste**, mai cliccabili a vuoto.
 - Dopo un'azione **resta sulla stessa pagina e nello stesso punto** (`render.keepScroll=true`): dopo il salvataggio di
