@@ -687,6 +687,7 @@ Per ogni richiesta:
   prima), RiBa (addebito automatico, provvista sul conto, avviso degli effetti per mail) e le scadenze stimate. In Amministrazione › Pagamenti ai
   fornitori la **Previsione dei prossimi mesi** (uscite ai fornitori, di cui RiBa e stime, entrate dalle rate, differenza) e le **fatture dei
   fornitori in arrivo** (ordini inviati senza fattura). Avviso all'amministratore per gli ordini inviati senza termini di pagamento.
+- **Pagamenti ai fornitori nella commessa** (titolare 21/12/2026, `fornPagCommessa`): nella scheda Pagamenti, sotto le rate del cliente, il riquadro con le scadenze ai fornitori della commessa (da ordini e fatture, stessi pulsanti Pagato/Addebitata di Amministrazione), il confronto incassato dal cliente / pagato / da pagare (IVA inclusa), l'avviso se entro 30 giorni paghi più di quanto hai incassato e gli ordini senza termini di pagamento.
 - **Fatture dei fornitori** (02/12/2026): riquadro sempre visibile in Economia con "Carica fattura fornitore (PDF o XML)". Il PDF
   (es. Cubo Design / Binova) si legge con `fatturaDaPdf` (numero, data, fornitore, totale, IVA, scadenze "gg.mm.aaaa RB importo",
   "Riferimento"); l'XML con `fattureDaXmlFull` (scadenze con `MP_MODO`, MP12 = RiBa). Le scadenze delle fatture non legate a un ordine
