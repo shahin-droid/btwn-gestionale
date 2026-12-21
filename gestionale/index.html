@@ -3131,6 +3131,12 @@ function formPrev(p,cid){
     onSave:o=>{const pl=pianoGet(o.piano);if(o.ratePerc&&!parsePerc(o.ratePerc,pl.rate.length)){$('#formErr').innerHTML=`<div class="error">Percentuali non valide: servono ${pl.rate.length} valori che sommano 100 (es. ${pl.rate.map(r=>r[0]).join('/')})</div>`;return false}if(isNew){const n={id:uid(),commessaId:cid,rev:1,stato:'Bozza',righe:[],ivaNetto:true,...o};S.preventivi.push(n);setTimeout(()=>go('#/preventivo/'+n.id),0)}else Object.assign(p,o)}});
 }
 function dlPronto(){return !!DLCAP}
+/* Se il browser blocca la finestra nuova (dentro Claude o pop-up bloccati), il documento si apre dentro la pagina (titolare 21/12/2026) */
+function apriInPagina(html,soloVedi){const old=document.getElementById('docOverlay');if(old)old.remove();if(!soloVedi)window.__stampa=html;
+  const ov=document.createElement('div');ov.id='docOverlay';ov.style.cssText='position:fixed;inset:0;z-index:9999;background:rgba(20,20,20,.55);display:flex;flex-direction:column;padding:16px';
+  ov.innerHTML=`<div style="display:flex;gap:8px;align-items:center;background:var(--panel,#fff);padding:8px 12px;border-radius:10px 10px 0 0"><b style="flex:1">Anteprima</b>${soloVedi?'':`<button class="small primary" data-x="pdf">Stampa / salva PDF</button><button class="small" data-x="dl">Scarica</button>`}<button class="small ghost" data-x="chiudi">Chiudi</button></div><iframe style="flex:1;width:100%;border:0;background:#fff;border-radius:0 0 10px 10px"></iframe>`;
+  document.body.appendChild(ov);const fr=ov.querySelector('iframe');fr.srcdoc=String(html).replace(/<div class="noprint">[\s\S]*?<\/div>/,'');
+  ov.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;const x=b.dataset.x;if(x==='chiudi')ov.remove();else if(x==='dl')scaricaStampa();else if(x==='pdf'){try{fr.contentWindow.focus();fr.contentWindow.print()}catch(err){scaricaStampa()}}})}
 function offertaHTML(p){let h='';const o=window.open;window.open=()=>({document:{write:x=>h+=x,close(){}},focus(){},print(){}});try{stampaOfferta(p)}finally{window.open=o}return h}
 function offertaDaStampare(p){const h=offertaHTML(p);return h.replace(/<div class="noprint">[\s\S]*?<\/div>/,'<div class="noprint" style="font:13px sans-serif;color:#777;margin-bottom:12px">Si apre la stampa: scegli <b>Salva come PDF</b> come stampante.</div>').replace('</body>','<script>window.addEventListener("load",()=>setTimeout(()=>print(),500))<\/script></body>')}
 function scaricaStampa(){const h=window.__stampa;if(!h)return;const tit=((h.match(/<title>([^<]*)<\/title>/)||[])[1]||'Offerta BTWN').trim();
@@ -3267,7 +3273,7 @@ function stampaOfferta(p){
   ${t.credito?`<p class="small">Il totale include ${t.creditoFisso?'il credito':'lo sconto del '+t.creditoPerc+'% del compenso'} Home Book (−${eur2(t.credito)}).</p>`:''}
   <div class="cond"><h3>Condizioni specifiche dell'offerta</h3>${(()=>{const n=noteOffertaEff(p);return n?`<p>${esc(n).replace(/\n/g,'<br>')}</p>`:''})()}<p>${p.postRilievo?(()=>{const d=c&&c.steps&&c.steps.ril_uscita;const dd=typeof d==='string'&&/^\d{4}-\d{2}-\d{2}/.test(d)?' del '+fd(d):'';return tOffH('postRil',{data:dd},1)+tOffH('postPiatt',{},1)})():`${/piattaforma/i.test(noteOffertaEff(p))?'':tOffH('piattaforma',{},1)}${tOffH('rilievoMod',{},1)}${tOffH('rilievoCond',{},1)}`}${p.consegna?tOffH('consegna',{consegna:p.consegna},1):''}${[tOffH('validita',{giorni:String(p.validita||10)}),tOffH('cgv',{allegate:(S.azienda||{}).cgvTxt&&!p.noCgv?', allegate a questa offerta':''})].filter(Boolean).join(' ')}</p>${piano?`<p><b>${tOffH('pagTit')}</b><br>${pagOffHtml(p,c,piano,ovp,t)}</p>`:''}</div>
   <div class="sign"><div>${tOffH('firma')}</div><div>Data</div></div></td></tr></tbody></table>${p.noCgv?'':cgvHtml(p,cl,a)}</body></html>`;
-  const w=window.open('','_blank');if(!w){toast('Consenti i pop-up per aprire l\'offerta');return}window.__stampa=html;w.document.write(html);w.document.close();
+  const w=window.open('','_blank');window.__stampa=html;if(!w){apriInPagina(html);return}w.document.write(html);w.document.close();
 }
 
 
@@ -3402,7 +3408,7 @@ document.getElementById("reset").onclick=function(){if(confirm("Azzerare tutte l
 var lb=document.getElementById("lb");document.addEventListener("click",function(e){var i=e.target.closest("[data-zoom]");if(i){lb.querySelector("img").src=i.src;lb.querySelector("img").alt=i.alt;lb.classList.add("on")}else if(e.target.closest("#lb"))lb.classList.remove("on")});document.addEventListener("keydown",function(e){if(e.key==="Escape")lb.classList.remove("on")});
 sum()})();<\/script></body></html>`;
 }
-function apriPagina(p){const w=window.open('','_blank');if(!w){toast('Consenti i pop-up per vedere l\'anteprima');return}w.document.write(paginaHTML(p,true));w.document.close()}
+function apriPagina(p){const w=window.open('','_blank');if(!w){apriInPagina(paginaHTML(p,true),1);return}w.document.write(paginaHTML(p,true));w.document.close()}
 async function scaricaPagina(p){const slug=((p.pagina&&p.pagina.titolo)||'pagina-cliente').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
   const refs=new Set();(p.righe||[]).forEach(r=>String(r.img||'').split('\n').forEach(x=>{if(x.trim().startsWith('idb:'))refs.add(x.trim().slice(4))}));String((p.pagina||{}).planimetria||'').split('\n').forEach(x=>{if(x.trim().startsWith('idb:'))refs.add(x.trim().slice(4))});
   const map={};for(const id of refs){const f=FILES.get(id);if(f)map[id]=await blobToDataURL(f.blob)}
@@ -4283,7 +4289,7 @@ function stampaLivelli(c){
   ${lv}
   <p style="margin-top:26px">Vi chiediamo di indicarci quale dei tre livelli di servizio ritenete maggiormente coerente con le vostre esigenze, così da poter definire correttamente attività, deliverable, tempistiche e compenso.</p>
   <footer><span>Between Contract &amp; Design · ${esc(a.sede||'')}</span><span>P.IVA ${esc(a.piva||'')} · ${esc(a.pec||'')}</span></footer></body></html>`;
-  const w=window.open('','_blank');if(!w){toast('Consenti i pop-up per aprire la proposta');return}window.__stampa=html;w.document.write(html);w.document.close();
+  const w=window.open('','_blank');window.__stampa=html;if(!w){apriInPagina(html);return}w.document.write(html);w.document.close();
 }
 
 
@@ -4813,7 +4819,7 @@ const A={
   genRate:d=>formGenRate(d.id,d.u),newRata:d=>formRata(null,d.id),editRata:d=>formRata(byId('rate',d.id)),
   newPrev:d=>formPrev(null,d.id),editPrev:d=>formPrev(byId('preventivi',d.id)),
   setStatoPrev:d=>{const p=byId('preventivi',d.id);if(d.s===p.stato)return;if(d.s==='Accettato'){A.accettaPrev({id:p.id});return}p.stato=d.s;if(d.s==='Inviato'&&!p.inviatoIl)p.inviatoIl=today();save();render.keepScroll=true;render();toast('Preventivo: '+d.s)},
-  printPrev:d=>{const p=byId('preventivi',d.id);if(!p.personalizzazione&&!d.ok){formTipoOff(p);return}if(p.stato==='Bozza'&&confirm("Stai preparando l'offerta per il cliente.\nLa segno come Inviato?")){p.stato='Inviato';p.inviatoIl=today();save();render.keepScroll=true;render()}stampaOfferta(p)},
+  printPrev:d=>{const p=byId('preventivi',d.id);if(!p.personalizzazione&&!d.ok){formTipoOff(p);return}stampaOfferta(p)},
   delPrev:d=>{const p=byId('preventivi',d.id);if(!confirm('Eliminare il preventivo rev.'+p.rev+'?'))return;S.preventivi=S.preventivi.filter(x=>x.id!==p.id);
     const sib=S.preventivi.filter(x=>x.commessaId===p.commessaId&&x.titolo===p.titolo).sort((a,b)=>b.rev-a.rev);
     if(sib.length&&!sib.some(x=>x.stato!=='Superato'&&x.stato!=='Rifiutato')){const x=sib[0];x.stato=x.accettatoIl?'Accettato':x.inviatoIl?'Inviato':'Bozza'}
@@ -5129,7 +5135,7 @@ const A={
   newUser:()=>formUser(),editUser:d=>formUser(byId('users',d.id)),
   editAzienda:()=>openForm({title:'Dati aziendali',intro:'Vanno nella copertina e nel piè di pagina delle offerte al cliente.',values:S.azienda||{},fields:[{k:'ragione',l:'Ragione sociale',wide:true},{k:'piva',l:'P.IVA'},{k:'pec',l:'PEC'},{k:'sede',l:'Sede legale',wide:true},{k:'email',l:'Email'},{k:'tel',l:'Telefono'},{k:'sito',l:'Sito'}],onSave:o=>{S.azienda=Object.assign(S.azienda||{},o)}}),
   cgvModifica:()=>openForm({title:'Condizioni generali di vendita',intro:'Testo letto dal PDF. Ogni articolo comincia con "Art. N –", i commi con "N.N", i punti con "•". Una riga vuota separa i paragrafi. Le firme si aggiungono da sole.',values:{t:S.azienda.cgvTxt||''},fields:[{k:'t',l:'Testo',type:'textarea',wide:true}],onSave:o=>{S.azienda.cgvTxt=o.t;S.azienda.cgvIl=today()}}),
-  cgvVedi:()=>{const a=S.azienda||{};const html=`<!doctype html><html lang="it"><head><meta charset="utf-8"><title>Condizioni generali di vendita</title><style>${CSS_OFF}</style></head><body>${cgvHtml({rev:'',data:today()},null,a)}</body></html>`;const w=window.open('','_blank');if(!w){toast('Consenti i pop-up');return}window.__stampa=html;w.document.write(html);w.document.close()},
+  cgvVedi:()=>{const a=S.azienda||{};const html=`<!doctype html><html lang="it"><head><meta charset="utf-8"><title>Condizioni generali di vendita</title><style>${CSS_OFF}</style></head><body>${cgvHtml({rev:'',data:today()},null,a)}</body></html>`;const w=window.open('','_blank');window.__stampa=html;if(!w){apriInPagina(html);return}w.document.write(html);w.document.close()},
   newFile:d=>{const c=commessa(d.id);openForm({title:'Collega documento',values:{data:today()},fields:[{k:'nome',l:'Nome documento',req:true,wide:true},{k:'url',l:'Link (Drive, Dropbox, …)',type:'url',wide:true},{k:'tipo',l:'Tipo',ph:'es. Contratto, DWG, Verbale'},{k:'data',l:'Data',type:'date'}],onSave:o=>{(c.files=c.files||[]).push(o)}})},
   sendDoc:async d=>{const c=commessa(d.id),f=c.files[+d.i],cl=cliente(c.clienteId);const F=f.fileId&&FILES.get(f.fileId);
     const cosa=F?`in allegato trovi ${/presentaz|home ?book/i.test(f.nome+' '+(f.tipo||''))?'la presentazione del progetto':'il documento'} «${f.nome}»`:`qui trovi «${f.nome}»: ${f.url}\n\nIl documento è`;
@@ -5233,7 +5239,7 @@ const A={
       <h2>3. Note generali</h2>${righe(3)}
       <h2>4. Firme</h2><table><tr><td style="width:50%">Cliente (nome e firma)<div class="firma"></div></td><td>Per BTWN / squadra di montaggio (nome e firma)<div class="firma"></div></td></tr></table>
       <p><small>Il cliente dichiara di aver controllato gli arredi insieme a chi firma per BTWN o per la squadra di montaggio. I difetti segnalati verranno gestiti da BTWN secondo le condizioni del contratto.</small></p></body></html>`;
-    window.__stampa=html;const w=window.open('','_blank');if(!w){toast('Consenti i pop-up per aprire il verbale');return}w.document.write(html);w.document.close()},
+    window.__stampa=html;const w=window.open('','_blank');if(!w){apriInPagina(html);return}w.document.write(html);w.document.close()},
   gestDifetto:d=>{const c=commessa(d.c),x=(c.difetti||[]).find(y=>y.id===d.d);if(x)formDifetto(c,x)},
   difRisolto:d=>{const c=commessa(d.c),x=(c.difetti||[]).find(y=>y.id===d.d);if(!x)return;x.stato='risolto';x.risoltoIl=today();(S.todo||[]).filter(t=>t.difettoId===x.id&&t.stato!=='Fatto').forEach(t=>{t.stato='Fatto';t.fattoIl=today()});save();render.keepScroll=true;render();toast('Difetto risolto')},
   apriFoto:d=>{const F=FILES.get(d.f);if(!F)return;let w=null;try{w=window.open(F.url,'_blank')}catch(e){}if(!w)download(F.name||'foto.jpg',F.blob,F.type)},

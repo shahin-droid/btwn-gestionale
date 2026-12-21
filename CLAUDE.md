@@ -67,6 +67,7 @@ Per ogni richiesta:
   (`mailOutlook`, conversione base64 manuale, `scaricaStampa`/`dlPronto`).
   Anche le chiamate a siti esterni sono bloccate (es. ricerca indirizzi OpenStreetMap in `wireIndirizzo`):
   dentro Claude l'indirizzo si scrive a mano e resta il link "Vedi su Google Maps" (Street View da lì).
+- **Documenti da stampare dentro la pagina** (titolare 21/12/2026, `apriInPagina`): se il browser blocca la finestra nuova (offerta, proposta, verbale, condizioni generali, pagina cliente) il documento si apre in un riquadro sopra la pagina con "Stampa / salva PDF", "Scarica" e "Chiudi", invece del messaggio "Consenti i pop-up". Aprire l'anteprima dell'offerta non la segna più come Inviato (il `confirm` dentro Claude rispondeva sempre sì).
 - **ESC disattivato** (26/11/2026): non chiude le finestre né fa uscire dalla pagina (si perdeva il lavoro); chiude solo
   menu e ingrandimenti. Le finestre si chiudono con Annulla o Salva.
 - **Finestre allargabili** (titolare 03/12/2026): ogni finestra `openForm` ha "⤢ Allarga / Riduci" in alto (classe `dlg-big`, quasi tutto
