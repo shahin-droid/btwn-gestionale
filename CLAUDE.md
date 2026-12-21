@@ -242,6 +242,7 @@ Per ogni richiesta:
   (listino, offerta, margine solo amministratore) e solo le voci aggiunte, tolte o cambiate (q.tà, listino, sconto cliente, brand). Non modifica niente.
 - **Verifica prodotti della conferma d'ordine** (titolare 21/12/2026, `formVerificaProdotti`): si spuntano **solo i prodotti difformi** con la nota di cosa non corrisponde; quelli non spuntati sono conformi. Sull'ordine "Verifica prodotti" / "Prodotti conformi ✓" / "N prodotti difformi" (in rosso, e avviso "segnalalo al fornitore") (`statoProdotti`: `fatta`, `diff`).
 - **Importo della conferma diverso dal preventivo** (titolare 21/12/2026, `formImpOk`, `A.impOk`, `o.impOk` = {diff, il, da, nota}): accanto a "importo da verificare" il pulsante "✓ Va bene così" con il motivo; l'ordine diventa "✓ differenza verificata" (`verificaOrdine` → ok, spunta `conf_ver` se tutte ok). Se cambia la differenza l'avviso torna.
+- **Ordine già dato fuori dal gestionale** (titolare 21/12/2026, `ordInviato`): se lo stato è oltre "Da ordinare" l'ordine conta come inviato (data = `inviatoIl`, altrimenti passaggio `ordinato`, altrimenti data della conferma): "Ordinato il …" e "Reinvia" invece di "Invia ordine".
 - Revisioni: l'ordine segue sempre l'**ultima revisione accettata** (`syncOrdini`), una riga per brand,
   i riordini a parte.
 - Dopo il rilievo: cruscotto semplice (`#/postrilievo/<id>`), differenziale calcolato dal preventivo,
