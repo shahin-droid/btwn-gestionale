@@ -313,7 +313,9 @@ function pagTermini(str){const s=String(str||'').toLowerCase();if(!s.trim())retu
   const m=s.match(/(\d{2,3}(?:\s*\/\s*\d{2,3})*)\s*(?:gg|giorni|gg\.)/);if(m)t.gg=m[1].split('/').map(x=>+x.trim());
   if(/vista fattura|a vista|v\.f\.|ricevimento fattura/.test(s)&&!t.gg.length)t.gg=[0];if(/contrassegno/.test(s))t.gg=[];return t}
 const fineMese=d=>{const x=new Date(d+'T12:00');return iso(new Date(x.getFullYear(),x.getMonth()+1,0))};
-function scadenzeOrdine(o){const f=fornByName(o.fornitore);const term=o.pagamento||(f&&f.pagamento)||'';const t=pagTermini(term);const tot=(+o.importo||+o.previsto||0)*1.22;if(!t||!tot)return[];
+function scadenzeOrdine(o){/* fattura del fornitore collegata all'ordine con le sue scadenze (titolare 21/12/2026): valgono quelle vere, non la stima */
+  {const FR=o.fatturaId&&(S.fattureRic||[]).find(x=>x.id===o.fatturaId);if(FR&&(FR.scad||[]).length){const pag=o.pagati||{};return FR.scad.filter(x=>x.data&&+x.importo).map((x,i,A)=>({k:'f'+i,data:x.data,importo:+x.importo,cosa:A.length>1?`rata ${i+1}/${A.length}`:'',stima:false,modo:x.modo||'',pagato:pag['f'+i]||'',o,term:o.pagamento||'',fattura:FR.numero}))}}
+  const f=fornByName(o.fornitore);const term=o.pagamento||(f&&f.pagamento)||'';const t=pagTermini(term);const tot=(+o.importo||+o.previsto||0)*1.22;if(!t||!tot)return[];
   const out=[];const pag=o.pagati||{};const add=(k,data,imp,cosa,stima)=>out.push({k,data,importo:imp,cosa,stima:!!stima,modo:t.modo,pagato:pag[k]||'',o,term});
   const prima=o.carico||(o.arrivo?addDays(o.arrivo,-3):'')||o.data||today();
   let resto=tot;
