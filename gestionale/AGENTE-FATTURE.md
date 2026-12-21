@@ -149,7 +149,18 @@ A ogni giro leggere la posta arrivata dall'ultimo giro (casella del titolare e, 
    - RiBa senza fattura o con importo diverso: to-do all'amministratore "verifica RiBa <fornitore> <importo> del <data>";
    - RiBa in scadenza entro 7 giorni: to-do "RiBa in scadenza: controlla di avere la provvista sul conto".
    Mai autorizzare, richiamare o pagare RiBa: lo fa il titolare.
-4. Notifica al telefono del titolare con il riepilogo (incassi abbinati, bonifici lasciati a lui con il motivo, RiBa in scadenza).
+4. **Pagamenti ai fornitori già usciti dal conto** (titolare 21/12/2026: "Segna addebitata" lo fa l'agente). Per ogni **uscita**
+   dall'ultimo giro che è una RiBa addebitata (descrizione con RIBA, EFFETTI, ADDEBITO EFFETTI…) o un bonifico a un fornitore, cercare
+   nel gestionale la scadenza non pagata corrispondente (stesso calcolo di "Pagamenti ai fornitori"): importo uguale ±1 €, data entro
+   5 giorni dalla scadenza, nome del fornitore nella descrizione se c'è.
+   - **sicuro** (una sola scadenza possibile): segnarla pagata con la data del movimento:
+     scadenza di un ordine (`c_ordini`) → `pagati[k] = data`, con `k` = `f0`, `f1`… se l'ordine ha la fattura collegata (`fatturaId`,
+     scadenze della fattura), altrimenti `r0`, `r1`… (scadenze stimate dai termini); scadenza di una fattura ricevuta non legata a un
+     ordine (`c_fattureRic`) → `pagati["f"+i] = data`. Le uscite non vanno in `c_banca` (è solo per le entrate).
+   - **dubbio** (più scadenze con lo stesso importo, importo diverso, nessuna scadenza): niente spunta, to-do all'amministratore
+     "Controlla pagamento <fornitore> <importo> € del <data>" con cosa si è trovato.
+   Solo segnare quello che è già uscito dal conto: mai pagare, autorizzare o richiamare.
+5. Notifica al telefono del titolare con il riepilogo (incassi abbinati, bonifici lasciati a lui con il motivo, RiBa in scadenza, pagamenti ai fornitori segnati).
 
 ## Regole
 

@@ -620,7 +620,7 @@ Per ogni richiesta:
   (abbinato / ignorato / da abbinare). Mai committare estratti conto o dati bancari veri.
 - **Agente banca** (titolare 20/12/2026): il giro banca programmato (Claude in Chrome, vedi `gestionale/AGENTE-FATTURE.md` › Banca)
   scrive da solo le entrate in `c_banca` e abbina i bonifici sicuri (movimento `abbinato` + `fatturaIds`, `f.incasso`, rate `Incassata`);
-  i dubbi restano "da abbinare" con un to-do al titolare. Sempre dubbio se lo stesso cliente ha più rate/fatture aperte con lo stesso importo e la causale non dice il numero. La regola "mai incassi automatici" vale per il gestionale (`formBanca`), non per l'agente.
+  i dubbi restano "da abbinare" con un to-do al titolare. Sempre dubbio se lo stesso cliente ha più rate/fatture aperte con lo stesso importo e la causale non dice il numero. Segna anche i **pagamenti ai fornitori già usciti dal conto** (RiBa addebitate, bonifici: `pagati` sull'ordine o sulla fattura ricevuta, titolare 21/12/2026); i dubbi diventano to-do. La regola "mai incassi automatici" vale per il gestionale (`formBanca`), non per l'agente.
 - **Riconciliazione fatture ↔ banca** (titolare 03/12/2026, Economia, `riconcilia`/`riconciliaPanel`): abbina fatture emesse e bonifici in entrata
   (stesso importo + nome o numero di fattura in causale; un bonifico per più fatture; una fattura in più bonifici; stesso nome con importo
   diverso = "da chiarire"). Mostra fatture non pagate con i giorni dall'emissione, bonifici senza fattura, incassate senza bonifico
