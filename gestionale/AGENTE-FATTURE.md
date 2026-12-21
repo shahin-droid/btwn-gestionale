@@ -123,6 +123,15 @@ A ogni giro leggere la posta arrivata dall'ultimo giro (casella del titolare e, 
        `importo` (importo totale), `iban` (quello indicato per il saldo), `fatture:[{n, data, importo, scad}]`.
        Il gestionale mostra l'avviso rosso "ordini e consegne bloccati"; il bonifico lo fa il titolare, poi segna "Pagato".
    - Per questi due documenti non creare to-do: gli avvisi li fa il gestionale (RiBa entro 7 giorni, insoluto da pagare).
+   - **Merce del brand per un rivenditore** (oggi **MO1950**, titolare 21/12/2026): fatture Cubo Design / Binova il cui cliente
+     (riga "Ordine … - NOME", riferimento) **non** è una commessa di BTWN sono del conto del rivenditore: `commessaId:""`,
+     `sicura:false`, `nota:"Conto MO1950"`. Il titolare le collega al "Conto con MO1950" dalle fatture dei fornitori (non da solo).
+   - **Omaggio in garanzia** ("cessione gratuita senza rivalsa", "Omaggio Assistenza in garanzia", riferimento ASSISTENZA MOC…):
+     ricambio mandato gratis dal brand per un ticket di assistenza. **Niente da pagare, niente to-do di pagamento, niente da
+     abbinare in banca.** Tipo `FATTURA`, `nota:"Omaggio in garanzia · ticket <riferimento>"`; se è di un cliente del rivenditore
+     anche "Conto MO1950". Collegandola, il gestionale segna il ticket "ricambio arrivato".
+   - **Fattura mensile della consulente** (consulenze, più righe, ognuna con il nome del cliente): `nota:"Da dividere per righe"`,
+     `commessaId:""`. La divisione (commesse di BTWN / conto MO1950 / costi di BTWN) la fa il titolare con "Dividi per righe".
 5. Mai rispondere alle mail, mai pagare, mai cancellare mail. Nessuna lettura automatica dei dati nel gestionale
    (ordine, fatture fornitori): la fa il titolare dai Documenti, controllando.
 
