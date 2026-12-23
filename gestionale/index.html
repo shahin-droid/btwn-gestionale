@@ -4017,7 +4017,7 @@ function cofLeggi(fogli){
   fogli.forEach(F=>{const R=F.righe,riep=/riepilog/i.test(F.nome);
     R.forEach(r=>r.forEach(x=>{const s=String(x||'');let m;if(!o.rif&&(m=s.match(/^\s*(\d{4,})\s*\/\s*(\d{2})\.(\d{2})\.(\d{4})/))){o.rif=m[1];o.data=`${m[4]}-${m[3]}-${m[2]}`}if(!o.nome&&(m=s.match(/^(.+?)_Riepilogo offerta\s*(.*)$/i)))o.nome=(m[1]+' · '+m[2]).trim()}));
     if(riep){R.forEach(r=>{const nums=r.map(cofNum).filter(v=>v!==null);if(!nums.length)return;const v=nums[nums.length-1];const lab=(r.map(x=>String(x??'').trim()).find(x=>x&&cofNum(x)===null)||'').split('\n')[0];
-      if(/traspor|montagg|movimentaz/i.test(lab))o.trasp+=v;else if(/sconto/i.test(lab))o.sconto+=v;else if(/^totale/i.test(lab)&&!/iva|piano/i.test(lab))o.tot=v});return}
+      if(/^totale/i.test(lab)){if(!/iva|piano/i.test(lab))o.tot=v}else if(/traspor|montagg|movimentaz/i.test(lab))o.trasp+=v;else if(/sconto/i.test(lab))o.sconto+=v});return}
     const hi=R.findIndex(r=>r.some(x=>/^codice$/i.test(String(x).trim()))&&r.some(x=>/quantit/i.test(String(x))));if(hi<0)return;
     const H=R[hi].map(x=>String(x??'').trim().toLowerCase());const ix=re=>H.findIndex(h=>re.test(h));
     const cC=ix(/^codice$/),cD=ix(/descriz/),cU=ix(/unitario/),cQ=ix(/quantit/);let cT=-1;H.forEach((h,i)=>{if(/^tot/.test(h))cT=i});
@@ -4029,7 +4029,7 @@ function cofLeggi(fogli){
       if(cod&&q===null&&t===null)area=cod});
     if(tot===null)tot=o.voci.filter(v=>v.piano===F.nome).reduce((a,v)=>a+v.tot,0);
     o.piani.push({nome:F.nome,tot})});
-  if(o.tot===null)o.tot=o.piani.reduce((a,p)=>a+p.tot,0)+o.trasp+o.sconto;
+  const calc=o.piani.reduce((a,p)=>a+p.tot,0)+o.trasp+o.sconto;if(o.tot===null||o.tot<o.piani.reduce((a,p)=>a+p.tot,0)-1)o.tot=calc;
   return o}
 const cofOff=o=>{const N=+((o.netto||{}).tot)||0,P=+((o.cli||{}).tot)||0;return{N,P,diff:P-N,perc:N?(P-N)/N*100:0}};
 function cofCalc(c){const C=c.cof||{},O=C.offerte||[];const att=O.filter(o=>!['superata','persa'].includes(o.stato)),acc=O.filter(o=>o.stato==='accettata');
