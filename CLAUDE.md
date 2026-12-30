@@ -932,12 +932,14 @@ Per ogni richiesta:
   Verifica sulle 113 commesse (11/12/2026): le regole d'ingaggio iniziali sono 5 (servizi + chi fa il progetto, contratti, accordo sopra,
   fonte dei documenti, chi paga — quest'ultima comanda i soldi, non i passaggi); spiegano 90 percorsi su 113. Le altre differenze sono scelte prese
   durante il lavoro (esito del primo incontro AQ, difetti nel verbale, pianta di massima): restano dentro il loro blocco, non si chiedono all'inizio.
-- **Condizioni generali di vendita per casistica** (titolare 17/12/2026, punto dedicato da fare): almeno due versioni, **privato senza cantiere**
-  e **privato in un cantiere**, dove le parti sono tre: la proprietà del cantiere, l'impresa del cantiere (che riceve impianti e specifiche
-  decise con noi e con il cliente) e il cliente finale che riceve gli arredi. Base: le CGV caricate e corrette il 17/12 (7.1 senza "solo i prezzi
-  della conferma d'ordine sono vincolanti", blocco prezzi 4 mesi, caparra "nella misura indicata nei termini di pagamento dell'offerta",
-  tolto il rimando al 2.5), più le altre versioni del titolare. Poi il gestionale sceglie da solo le CGV giuste in base alla commessa.
-  Aperte: firma e timbro BTWN già stampati nell'offerta (proposto, in attesa di risposta).
+- **Condizioni generali di vendita per casistica** (titolare 17/12 e 30/12/2026, FATTO 30/12): due versioni in Impostazioni › Offerta al cliente
+  (`S.azienda.cgvV.privato` / `.cantiere`, `CGV_TIPI`, testi solo nei dati, mai nel codice): **privato senza cantiere** (impresa/artigiani scelti dal
+  cliente) e **privato in un cantiere** (tre parti: Proprietà che vende l'unità e incarica l'Impresa del Cantiere, Impresa del Cantiere, cliente che
+  compra gli arredi; scadenze varianti della proprietà, accesso prima delle chiavi solo con autorizzazione della proprietà, contestazioni sull'unità verso
+  la proprietà). Base: CGV v5 con le correzioni del 17/12. Il gestionale sceglie da solo (`cgvAuto`: modello "cantiere", cantiere collegato o cliente di
+  cantiere → cantiere; altrimenti privato); in "Prepara l'offerta" si può cambiare (`p.cgvTipo`). Testi da far rileggere al titolare (ed eventualmente al legale).
+  **Firma e timbro BTWN stampati** (titolare 30/12/2026, `S.azienda.firmaImg`, `timbroOk`): nell'offerta accanto alla firma del cliente e nelle condizioni
+  ("Il fornitore"); si caricano in Impostazioni, si tolgono offerta per offerta (`p.noFirma`).
 - **Fattura SMART** (risposta di Wolters Kluwer, dicembre 2026): Fattura SMART **non ha API** né export automatici. Due strade:
   **Genya Smart Hub** (servizio aggiuntivo: carica XML FatturaPA prodotti da altri programmi, li firma e li manda allo SdI
   **mantenendo la nostra numerazione**, gestisce gli esiti, riceve le passive, download locale; caricamento a mano dal portale, niente API)
