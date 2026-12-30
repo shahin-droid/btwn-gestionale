@@ -932,7 +932,7 @@ Per ogni richiesta:
   Verifica sulle 113 commesse (11/12/2026): le regole d'ingaggio iniziali sono 5 (servizi + chi fa il progetto, contratti, accordo sopra,
   fonte dei documenti, chi paga — quest'ultima comanda i soldi, non i passaggi); spiegano 90 percorsi su 113. Le altre differenze sono scelte prese
   durante il lavoro (esito del primo incontro AQ, difetti nel verbale, pianta di massima): restano dentro il loro blocco, non si chiedono all'inizio.
-- **Condizioni generali di vendita per casistica** (titolare 17/12 e 30/12/2026, FATTO 30/12): due versioni in Impostazioni › Offerta al cliente
+- **Condizioni generali di vendita per casistica** (titolare 17/12 e 30/12/2026, FATTO 30/12; **tre versioni** dal 30/12: `capitolato` = cantiere con arredo a capitolato della proprietà, Design Pack e personalizzazioni, le modifiche al capitolato sono varianti regolate dalla proprietà; `cantiere` = cliente segnalato da un cantiere senza arredo a capitolato, compra tutto l'arredo da noi; `privato` = privato nella sua casa. `cgvAuto(c,p)`: `p.dp`/personalizzazione o `isDP`/`capFormula` → capitolato; cantiere → cantiere; altrimenti privato). In origine due versioni in Impostazioni › Offerta al cliente
   (`S.azienda.cgvV.privato` / `.cantiere`, `CGV_TIPI`, testi solo nei dati, mai nel codice): **privato senza cantiere** (impresa/artigiani scelti dal
   cliente) e **privato in un cantiere** (tre parti: Proprietà che vende l'unità e incarica l'Impresa del Cantiere, Impresa del Cantiere, cliente che
   compra gli arredi; scadenze varianti della proprietà, accesso prima delle chiavi solo con autorizzazione della proprietà, contestazioni sull'unità verso
